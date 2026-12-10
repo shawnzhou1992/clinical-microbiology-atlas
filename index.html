@@ -164,7 +164,7 @@ h3 { font-size: 1rem; }
 }
 .nav-link[aria-current="location"] { color: var(--sidebar-focus); font-weight: 680; }
 .nav-link[aria-current] .nav-icon { color: inherit; }
-.organism-tree summary, .reference-tree summary, .profile-disclosure > summary { cursor: pointer; list-style: none; }
+.nav-tree summary, .profile-disclosure > summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .nav-disclosure {
   grid-column: 3;
@@ -181,10 +181,9 @@ summary::-webkit-details-marker { display: none; }
   border-right: 1.5px solid;
   transform: rotate(45deg);
 }
-.organism-tree details[open] > summary .nav-disclosure::before,
-.reference-tree details[open] > summary .nav-disclosure::before,
+.nav-tree details[open] > summary .nav-disclosure::before,
 .profile-disclosure[open] > summary::after { transform: translateY(-2px) rotate(135deg); }
-.organism-tree { margin-block: .125rem .25rem; }
+.nav-tree { margin-block: .125rem .25rem; }
 .tree-family {
   grid-template-columns: .75rem var(--nav-column) minmax(0,1fr);
   gap: .375rem;
@@ -207,9 +206,9 @@ summary::-webkit-details-marker { display: none; }
 .tree-branch .nav-row { grid-template-columns: minmax(0,1fr); }
 .tree-branch .nav-label { grid-column: 1; }
 .tree-family-link, .nav-disclosure { color: var(--sidebar-muted); }
-.reference-subbranch > .tree-family { grid-template-columns: .75rem minmax(0,1fr); gap: .375rem; padding-inline-start: .375rem; }
-.reference-subbranch > .tree-family .nav-label { grid-column: 2; }
-.reference-subbranch > .tree-branch { margin-inline-start: .625rem; padding-inline-start: .5rem; }
+.tree-subbranch > .tree-family { position: relative; grid-template-columns: minmax(0,1fr); padding-inline-start: var(--nav-inset); }
+.tree-subbranch > .tree-family .nav-disclosure { position: absolute; inset-inline-start: 0; }
+.tree-subbranch > .tree-branch { margin-inline-start: .625rem; padding-inline-start: .5rem; }
 [id^="reference-"][tabindex="-1"] { scroll-margin-top: calc(var(--toolbar-height) + 12px); }
 
 .top {
@@ -1011,11 +1010,11 @@ html[lang='zh-CN'] .facts dd { line-height: 1.65; }
           <h2 class="nav-section-label" id="nav-heading-atlas">Atlas</h2>
           <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">Overview</span></a>
           <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">Organisms</span></a>
-          <div class="organism-tree" id="organism-tree"></div>
+          <div class="nav-tree" id="organism-tree"></div>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-clinical">
-          <h2 class="nav-section-label" id="nav-heading-clinical">Laboratory reference</h2>
-          <div class="reference-tree" id="reference-tree"></div>
+          <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">Laboratory reference</span></a>
+          <div class="nav-tree" id="reference-tree"></div>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-personal">
           <h2 class="nav-section-label" id="nav-heading-personal">Personal</h2>
@@ -1065,11 +1064,11 @@ html[lang='zh-CN'] .facts dd { line-height: 1.65; }
           <h2 class="nav-section-label" id="nav-heading-atlas">图谱</h2>
           <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">概览</span></a>
           <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">病原体目录</span></a>
-          <div class="organism-tree" id="organism-tree"></div>
+          <div class="nav-tree" id="organism-tree"></div>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-clinical">
-          <h2 class="nav-section-label" id="nav-heading-clinical">检验参考</h2>
-          <div class="reference-tree" id="reference-tree"></div>
+          <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">检验参考</span></a>
+          <div class="nav-tree" id="reference-tree"></div>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-personal">
           <h2 class="nav-section-label" id="nav-heading-personal">个人资料</h2>
@@ -1280,7 +1279,7 @@ const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways"]);
-const navigationNames = {overview:"Overview",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Clinical pathways",library:"Library",search:"Search"};
+const navigationNames = {reference:"Laboratory reference",overview:"Overview",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Clinical pathways",library:"Library",search:"Search"};
 const commonOrganismViews = [
   {id:"clinical", label:"Clinical significance", sections:["diagnosis","clinical"]},
   {id:"identification", label:"Identification", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -1342,20 +1341,22 @@ const link = entry => `<a href="${href(entry)}">${title(entry)}</a>`;
 const button = (label, action, id = "", primary = false) => `<button type="button" class="button${primary ? " primary" : ""}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
 const chipLinks = ids => `<div class="chips related">${ids.map(id => {const entry=byId.get(id);return `<a class="chip" href="${href(entry)}">${title(entry)}</a>`;}).join("")}</div>`;
 const empty = message => `<p class="empty">${esc(message)}</p>`;
+function navBranch({attributes,icon,label}, contents) {
+  return `<details ${attributes}>
+    <summary class="nav-row tree-family">
+      <span class="nav-disclosure" aria-hidden="true"></span>
+      ${icon ? `<span class="nav-icon icon-${icon}" aria-hidden="true"></span>` : ""}
+      <span class="nav-label">${esc(label)}</span>
+    </summary>
+    <div class="tree-branch">${contents}</div>
+  </details>`;
+}
 function organismTree() {
   return familyNames.map(family => {
     const groups = organismGroups.filter(group => group.family === family);
-    return `<details data-tree-family="${esc(family)}">
-      <summary class="nav-row tree-family">
-        <span class="nav-disclosure" aria-hidden="true"></span>
-        <span class="nav-icon icon-${family.toLowerCase()}" aria-hidden="true"></span>
-        <span class="nav-label">${esc(family)}</span>
-      </summary>
-      <div class="tree-branch">
-        <a class="nav-row tree-family-link" data-tree-index="${esc(family)}" href="${hash("organisms",family)}"><span class="nav-label">All ${esc(family.toLowerCase())}</span></a>
-        ${groups.map(group => `<a class="nav-row tree-group" data-tree-group="${esc(group.name)}" href="${outlineHref(group)}"><span class="nav-label">${esc(group.name)}</span></a>`).join("")}
-      </div>
-    </details>`;
+    return navBranch({attributes:`data-tree-family="${esc(family)}"`,icon:family.toLowerCase(),label:family},
+      `<a class="nav-row tree-family-link" data-tree-index="${esc(family)}" href="${hash("organisms",family)}"><span class="nav-label">All ${esc(family.toLowerCase())}</span></a>
+      ${groups.map(group => `<a class="nav-row tree-group" data-tree-group="${esc(group.name)}" href="${outlineHref(group)}"><span class="nav-label">${esc(group.name)}</span></a>`).join("")}`);
   }).join("");
 }
 function referenceMethodEntry(category) {
@@ -1370,14 +1371,8 @@ function referenceMethodEntry(category) {
 function referenceTreeEntry({url,label,children,icon,overview = "Overview"}) {
   const link = (text, first = false) => `<a class="nav-row tree-group${first ? " tree-family-link" : ""}" data-reference-link href="${url}"><span class="nav-label">${esc(text)}</span></a>`;
   if (!children?.length) return link(label);
-  return `<details class="${icon ? "reference-branch" : "reference-subbranch"}" data-reference-branch>
-    <summary class="nav-row tree-family">
-      <span class="nav-disclosure" aria-hidden="true"></span>
-      ${icon ? `<span class="nav-icon icon-${icon}" aria-hidden="true"></span>` : ""}
-      <span class="nav-label">${esc(label)}</span>
-    </summary>
-    <div class="tree-branch">${link(overview,true)}${children.map(referenceTreeEntry).join("")}</div>
-  </details>`;
+  const attributes = icon ? "data-reference-branch" : 'class="tree-subbranch" data-reference-branch';
+  return navBranch({attributes,icon,label},link(overview,true) + children.map(referenceTreeEntry).join(""));
 }
 function betaLactamHref(section,subsection) {
   return hash("antibiotic","beta-lactams","view",section,...(subsection ? [subsection] : []));
@@ -1393,9 +1388,9 @@ function referenceNavigation() {
   const sections = [
     {id:"methods",overview:"All methods",children:methodCategories.map(referenceMethodEntry)},
     {id:"antibiotics",overview:"All classes",children:[
-            {url:"#antibiotics/clinical-use",label:"Common clinical antibiotics",children:clinicalDrugGuide.groups.map(group => ({
+      {url:hash("antibiotics","clinical-use"),label:"Common clinical antibiotics",children:clinicalDrugGuide.groups.map(group => ({
         url:hash("antibiotics","clinical-use",group.id),label:group.title
-}))},
+      }))},
       ...[...antibioticTargets].map(([id,items]) => ({
         url:hash("antibiotics",id),label:items[0].group,
         children:items.map(item => item.betaLactamGuide ? betaLactamTree(item) : {url:href(item),label:item.title})
@@ -1466,6 +1461,8 @@ function updateNavigation(page, section, item) {
     let current;
     if (anchor.dataset.nav === section) {
       current = item || family ? "location" : "page";
+    } else if (anchor.dataset.nav === "reference" && referencePages.has(section)) {
+      current = "location";
     } else if (anchor.dataset.treeGroup && anchor.dataset.treeGroup === group?.name) {
       current = item || genus ? "location" : "page";
     } else if (anchor.dataset.treeIndex && anchor.dataset.treeIndex === browsingFamily && !group) {
@@ -1479,6 +1476,7 @@ function updateNavigation(page, section, item) {
   const antibioticTopic = item?.betaLactamGuide && referenceUrl?.startsWith(href(item) + "/");
   const hasReferenceTopic = referenceUrl && referenceUrl !== hash(section) && !(item && (section === "pathways" || referenceUrl === href(item) || antibioticTopic));
   const trail = [[navigationNames[section] ?? "Atlas", item || browsingFamily || browsingGroup || hasReferenceTopic ? hash(section) : ""]];
+  if (referencePages.has(section)) trail.unshift([navigationNames.reference,"#reference","group"]);
   if (hasReferenceTopic) trail.push([reference.textContent.trim(),item ? referenceUrl : ""]);
   if (family) trail.push([family, item || browsingGroup ? hash("organisms",family) : ""]);
   if (group) trail.push([group.name,item || genus ? outlineHref(group) : "","group"]);
@@ -1547,13 +1545,12 @@ function catalogList(entries, summary, headers = []) {
 function overviewLink(url,label,icon) {
   return `<a class="overview-link" href="${url}"><span class="overview-icon ${icon}" aria-hidden="true"></span><strong>${esc(label)}</strong></a>`;
 }
+function referenceIndex() {
+  const links = [...referencePages].map(id => overviewLink(hash(id),navigationNames[id],"icon-"+id));
+  return pageHead(navigationNames.reference) + `<div class="overview-links">${links.join("")}</div>`;
+}
 function overview() {
-  const tools = [
-    ["#methods","Diagnostic methods","icon-methods"],
-    ["#antibiotics","Antibiotics","icon-antibiotics"],
-    ["#ast","Susceptibility testing","icon-ast"],
-    ["#pathways","Clinical pathways","icon-pathways"]
-  ];
+  const tools = [...referencePages].map(id => overviewLink(hash(id),navigationNames[id],"icon-"+id));
   return `<div class="atlas-overview">${pageHead("Clinical Microbiology Atlas")}
   <form id="overview-search" class="search overview-search" role="search">
     <label class="sr-only" for="overview-search-text">Search the atlas</label>
@@ -1567,8 +1564,8 @@ function overview() {
         overviewLink(hash("organisms",family),family,`icon-${family.toLowerCase()}`)).join("")}</div>
     </section>
     <section class="section overview-lab" aria-labelledby="lab-reference-title">
-      <div class="section-head"><h2 id="lab-reference-title">Laboratory reference</h2></div>
-      <div class="overview-links">${tools.map(([url,label,icon]) => overviewLink(url,label,icon)).join("")}</div>
+      <div class="section-head"><h2 id="lab-reference-title">Laboratory reference</h2><a href="#reference">View all</a></div>
+      <div class="overview-links">${tools.join("")}</div>
     </section>
   </div></div>`;
 }
@@ -2438,11 +2435,11 @@ function render() {
   const [page,id] = route;
   const item = byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {overview,organisms:organismPage,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
   main.innerHTML = detail ? profiles[page](item) : Object.hasOwn(pages,page) ? pages[page](id) : pageHead("Page unavailable","Choose a section from the navigation.");
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
-  main.classList.toggle("reference-page",referencePages.has(selected));
+  main.classList.toggle("reference-page",selected === "reference" || referencePages.has(selected));
   updateNavigation(page,selected,detail ? item : null);
   document.title = detail ? item.title + " | Clinical Microbiology Atlas" : "Clinical Microbiology Atlas";
 }
@@ -2701,7 +2698,7 @@ const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways"]);
-const navigationNames = {overview:"概览",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"临床解读流程",library:"资料库",search:"搜索"};
+const navigationNames = {reference:"检验参考",overview:"概览",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"临床解读流程",library:"资料库",search:"搜索"};
 const commonOrganismViews = [
   {id:"clinical", label:"临床意义", sections:["diagnosis","clinical"]},
   {id:"identification", label:"鉴定", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -2772,20 +2769,22 @@ const link = entry => `<a href="${href(entry)}">${title(entry)}</a>`;
 const button = (label, action, id = "", primary = false) => `<button type="button" class="button${primary ? " primary" : ""}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
 const chipLinks = ids => `<div class="chips related">${ids.map(id => {const entry=byId.get(id);return `<a class="chip" href="${href(entry)}">${title(entry)}</a>`;}).join("")}</div>`;
 const empty = message => `<p class="empty">${esc(message)}</p>`;
+function navBranch({attributes,icon,label}, contents) {
+  return `<details ${attributes}>
+    <summary class="nav-row tree-family">
+      <span class="nav-disclosure" aria-hidden="true"></span>
+      ${icon ? `<span class="nav-icon icon-${icon}" aria-hidden="true"></span>` : ""}
+      <span class="nav-label">${esc(label)}</span>
+    </summary>
+    <div class="tree-branch">${contents}</div>
+  </details>`;
+}
 function organismTree() {
   return familyNames.map(family => {
     const groups = organismGroups.filter(group => group.family === family);
-    return `<details data-tree-family="${esc(family)}">
-      <summary class="nav-row tree-family">
-        <span class="nav-disclosure" aria-hidden="true"></span>
-        <span class="nav-icon icon-${familyIcon[family]}" aria-hidden="true"></span>
-        <span class="nav-label">${esc(family)}</span>
-      </summary>
-      <div class="tree-branch">
-        <a class="nav-row tree-family-link" data-tree-index="${esc(family)}" href="${hash("organisms",family)}"><span class="nav-label">全部${esc(family)}</span></a>
-        ${groups.map(group => `<a class="nav-row tree-group" data-tree-group="${esc(group.name)}" href="${outlineHref(group)}"><span class="nav-label">${esc(group.name)}</span></a>`).join("")}
-      </div>
-    </details>`;
+    return navBranch({attributes:`data-tree-family="${esc(family)}"`,icon:familyIcon[family],label:family},
+      `<a class="nav-row tree-family-link" data-tree-index="${esc(family)}" href="${hash("organisms",family)}"><span class="nav-label">全部${esc(family)}</span></a>
+      ${groups.map(group => `<a class="nav-row tree-group" data-tree-group="${esc(group.name)}" href="${outlineHref(group)}"><span class="nav-label">${esc(group.name)}</span></a>`).join("")}`);
   }).join("");
 }
 function referenceMethodEntry(category) {
@@ -2800,14 +2799,8 @@ function referenceMethodEntry(category) {
 function referenceTreeEntry({url,label,children,icon,overview = "概览"}) {
   const link = (text, first = false) => `<a class="nav-row tree-group${first ? " tree-family-link" : ""}" data-reference-link href="${url}"><span class="nav-label">${esc(text)}</span></a>`;
   if (!children?.length) return link(label);
-  return `<details class="${icon ? "reference-branch" : "reference-subbranch"}" data-reference-branch>
-    <summary class="nav-row tree-family">
-      <span class="nav-disclosure" aria-hidden="true"></span>
-      ${icon ? `<span class="nav-icon icon-${icon}" aria-hidden="true"></span>` : ""}
-      <span class="nav-label">${esc(label)}</span>
-    </summary>
-    <div class="tree-branch">${link(overview,true)}${children.map(referenceTreeEntry).join("")}</div>
-  </details>`;
+  const attributes = icon ? "data-reference-branch" : 'class="tree-subbranch" data-reference-branch';
+  return navBranch({attributes,icon,label},link(overview,true) + children.map(referenceTreeEntry).join(""));
 }
 function betaLactamHref(section,subsection) {
   return hash("antibiotic","beta-lactams","view",section,...(subsection ? [subsection] : []));
@@ -2823,9 +2816,9 @@ function referenceNavigation() {
   const sections = [
     {id:"methods",overview:"全部检测方法",children:methodCategories.map(referenceMethodEntry)},
     {id:"antibiotics",overview:"全部类别",children:[
-            {url:"#antibiotics/clinical-use",label:"临床常用药物",children:clinicalDrugGuide.groups.map(group => ({
+      {url:hash("antibiotics","clinical-use"),label:"临床常用药物",children:clinicalDrugGuide.groups.map(group => ({
         url:hash("antibiotics","clinical-use",group.id),label:group.title
-}))},
+      }))},
       ...[...antibioticTargets].map(([id,items]) => ({
         url:hash("antibiotics",id),label:items[0].group,
         children:items.map(item => item.betaLactamGuide ? betaLactamTree(item) : {url:href(item),label:item.title})
@@ -2896,6 +2889,8 @@ function updateNavigation(page, section, item) {
     let current;
     if (anchor.dataset.nav === section) {
       current = item || family ? "location" : "page";
+    } else if (anchor.dataset.nav === "reference" && referencePages.has(section)) {
+      current = "location";
     } else if (anchor.dataset.treeGroup && anchor.dataset.treeGroup === group?.name) {
       current = item || genus ? "location" : "page";
     } else if (anchor.dataset.treeIndex && anchor.dataset.treeIndex === browsingFamily && !group) {
@@ -2909,6 +2904,7 @@ function updateNavigation(page, section, item) {
   const antibioticTopic = item?.betaLactamGuide && referenceUrl?.startsWith(href(item) + "/");
   const hasReferenceTopic = referenceUrl && referenceUrl !== hash(section) && !(item && (section === "pathways" || referenceUrl === href(item) || antibioticTopic));
   const trail = [[navigationNames[section] ?? "图谱", item || browsingFamily || browsingGroup || hasReferenceTopic ? hash(section) : ""]];
+  if (referencePages.has(section)) trail.unshift([navigationNames.reference,"#reference","group"]);
   if (hasReferenceTopic) trail.push([reference.textContent.trim(),item ? referenceUrl : ""]);
   if (family) trail.push([family, item || browsingGroup ? hash("organisms",family) : ""]);
   if (group) trail.push([group.name,item || genus ? outlineHref(group) : "","group"]);
@@ -2977,13 +2973,12 @@ function catalogList(entries, summary, headers = []) {
 function overviewLink(url,label,icon) {
   return `<a class="overview-link" href="${url}"><span class="overview-icon ${icon}" aria-hidden="true"></span><strong>${esc(label)}</strong></a>`;
 }
+function referenceIndex() {
+  const links = [...referencePages].map(id => overviewLink(hash(id),navigationNames[id],"icon-"+id));
+  return pageHead(navigationNames.reference) + `<div class="overview-links">${links.join("")}</div>`;
+}
 function overview() {
-  const tools = [
-    ["#methods","检测方法","icon-methods"],
-    ["#antibiotics","抗菌药物","icon-antibiotics"],
-    ["#ast","药敏试验","icon-ast"],
-    ["#pathways","临床解读流程","icon-pathways"]
-  ];
+  const tools = [...referencePages].map(id => overviewLink(hash(id),navigationNames[id],"icon-"+id));
   return `<div class="atlas-overview">${pageHead("临床微生物图谱")}
   <form id="overview-search" class="search overview-search" role="search">
     <label class="sr-only" for="overview-search-text">搜索图谱</label>
@@ -2997,8 +2992,8 @@ function overview() {
         overviewLink(hash("organisms",family),family,`icon-${familyIcon[family]}`)).join("")}</div>
     </section>
     <section class="section overview-lab" aria-labelledby="lab-reference-title">
-      <div class="section-head"><h2 id="lab-reference-title">检验参考</h2></div>
-      <div class="overview-links">${tools.map(([url,label,icon]) => overviewLink(url,label,icon)).join("")}</div>
+      <div class="section-head"><h2 id="lab-reference-title">检验参考</h2><a href="#reference">查看全部</a></div>
+      <div class="overview-links">${tools.join("")}</div>
     </section>
   </div></div>`;
 }
@@ -3870,11 +3865,11 @@ function render() {
   const [page,id] = route;
   const item = byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {overview,organisms:organismPage,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
   main.innerHTML = detail ? profiles[page](item) : Object.hasOwn(pages,page) ? pages[page](id) : pageHead("页面不可用","请从导航中选择栏目。");
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
-  main.classList.toggle("reference-page",referencePages.has(selected));
+  main.classList.toggle("reference-page",selected === "reference" || referencePages.has(selected));
   updateNavigation(page,selected,detail ? item : null);
   document.title = detail ? localizedName(item) + " | 临床微生物图谱" : "临床微生物图谱";
 }
