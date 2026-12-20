@@ -1401,6 +1401,25 @@ a,button{ -webkit-tap-highlight-color:#2065d61c }
 }
 }
 @media print{.cover-art,.reader-switch,.rv-test{display:none}.family-grid,.home-resources,.home-lines{display:grid;gap:8px}.family-tile small{margin-left:8px}}
+/* Keep navigation labels smaller than page headings in both locales. */
+@media screen{
+ .atlas-nav .nav-section-label{font-size:.775rem;letter-spacing:.025em;font-weight:600}
+ .icon-review{--icon-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 13l3 3 5-6"/%3E%3Crect x="8" y="2" width="8" height="5" rx="2"/%3E%3C/svg%3E')}
+ .nav-link[data-nav="library"] .nav-icon{--icon-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round"%3E%3Cpath d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/%3E%3C/svg%3E')}
+ .nav-tree .tree-subbranch>.tree-family{grid-template-columns:0 minmax(0,1fr) 10px;padding-left:0}
+ .sidebar .brand{scroll-margin:0}
+ .sidebar .nav-link:focus-visible{outline-offset:-2px}
+ .home-resources section{display:flex;flex-direction:column}
+ .home-resources .home-lines{display:grid;grid-template-rows:repeat(4,minmax(min-content,1fr));flex:auto}
+ .home-line{overflow-wrap:anywhere}
+}
+@media(max-width:44rem){
+ .atlas-cover .atlas-examples:not(.quick-saved) a:nth-last-of-type(2){display:none}
+ .home-line{min-height:50px}
+ .family-tile{min-height:76px}
+ .rv-mode a{min-height:42px}
+ .rv-list .rv-entry .rv-open{align-items:baseline}
+}
 
 </style>
 </head>
