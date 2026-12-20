@@ -1910,15 +1910,8 @@ body:has(#dialog[open] .lightstage){overflow:hidden}
 @media(prefers-color-scheme:dark){
  .rv-compare,.peer-picker{--peer-teal:#7ce4d5;--peer-teal-bg:#163733;--peer-blue-bg:#1c314f}
 }
-.quick-profile>details.rv-compare,.quick-profile>details.rv-compare[open]{margin:26px 0 0;padding:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
-.quick-profile>.rv-compare>summary{display:flex;align-items:center;gap:11px;padding:15px 19px;line-height:1.5;min-height:58px;color:var(--ink);font-weight:675;border-radius:14px}
-.rv-compare>summary .peer-label{font-size:1.06rem;flex:none}
-.quick-profile>.rv-compare>summary:before{content:"";display:block;flex:none;width:20px;height:17px;margin:0;transform:none;box-sizing:border-box;border:1.8px solid currentColor;border-radius:4px;background:linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;color:var(--accent)}
-.rv-compare>summary:after{content:"";display:block;flex:none;margin-inline-start:auto;width:7px;height:7px;border-bottom:1.8px solid;border-right:1.8px solid;transform:translateY(-2px) rotate(45deg);color:var(--muted)}
 .rv-compare[open]>summary:after{transform:translateY(2px) rotate(225deg)}
-.rv-compare>summary .peer-preview{font-weight:450;font-size:.865rem;color:var(--muted);padding-left:12px;border-left:1px solid var(--strong-line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rv-compare[open]>summary .peer-preview{display:none}
-.rv-compare>summary:hover{background:var(--surface)}
 .quick-profile>.rv-compare[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
 .rv-compare .peer-matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:0;margin:0;text-align:start;table-layout:fixed;border:none;background:var(--paper)}
 .rv-compare .peer-matrix tr>*,.rv-compare .peer-matrix tr>*+*{border:0;background:var(--paper);padding:15px 18px;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
@@ -1964,9 +1957,6 @@ body:has(#dialog[open] .lightstage){overflow:hidden}
  .peer-meta .pick-peer svg{display:none}
 }
 @media screen and (max-width:650px){
- .quick-profile>.rv-compare>summary{padding:12px;gap:8px}
- .rv-compare>summary .peer-label{font-size:.98rem;flex:0 1 auto}
- .rv-compare>summary .peer-preview{display:none}
  .rv-compare .peer-matrix thead{display:block}
  .rv-compare .peer-matrix thead tr{display:grid;grid-template-columns:1fr;gap:0;border:none;padding:0}
  .rv-compare .peer-matrix thead tr>th:first-child{display:none}
@@ -2009,6 +1999,73 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .peer-none{color:var(--muted);padding:15px 0}
 @media(max-width:650px){.peer-picker{padding:0 15px 14px}#dialog:has(.peer-picker) .dialog-head{padding-inline:15px}.peer-options{height:clamp(125px,43dvh,440px)}}
 @media print{.peer-meta .pick-peer{display:none}.rv-compare .peer-matrix tr{break-inside:avoid}}
+
+/* A comparison is a separate view. Topic notes stay with their source link. */
+.quick-profile[data-view=compare]>.rv-compare{
+ margin:var(--chapter-gap,24px) 0 0;padding:0;display:block;
+ background:var(--paper);border:1px solid var(--line);border-radius:13px;
+ scroll-margin-top:var(--jump-offset);min-width:0
+}
+.quick-profile[data-view=compare] .peer-matrix{border-radius:13px 13px 0 0}
+.quick-profile[data-view=compare] .peer-matrix thead tr>th:first-child{border-start-start-radius:12px}
+.quick-profile[data-view=compare] .peer-matrix thead tr>th:last-child{border-start-end-radius:12px}
+.quick-profile[data-view=compare] .peer-matrix thead{border-radius:12px 12px 0 0}
+.quick-profile>section.rv-inline{
+ display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(22px,3vw,42px);
+ align-items:start;background:var(--surface);padding:15px 21px;margin:var(--chapter-gap,24px) 0 0;
+ border:0;border-radius:12px;line-height:1.6;min-width:0
+}
+.quick-profile>section.rv-inline>h2{
+ margin:0;font-size:.94rem;font-weight:650;color:var(--ink);padding:8px 0;
+ line-height:1.65;letter-spacing:.012em
+}
+.rv-inline .topic-stack{list-style:none;padding:0;margin:0;min-width:0}
+.rv-inline .topic-stack>li{padding:0;margin:0;min-width:0}
+.topic-stack>li+li{border-top:1px solid var(--line)}
+.topic-stack>li>a{
+ display:inline-flex;align-items:baseline;gap:10px;max-width:100%;padding:8px 0;
+ font-size:.965rem;font-weight:600;color:var(--accent);line-height:1.6;
+ text-decoration:none;overflow-wrap:anywhere
+}
+.topic-stack>li>a::after{content:"";display:inline-block;width:6px;height:6px;flex:none;
+ border-top:1.6px solid;border-right:1.6px solid;transform:translateY(-.14em) rotate(45deg)}
+.topic-stack>li>a:hover{text-decoration:underline;text-underline-offset:4px}
+.quick-profile .topic-stack .rv-glance{
+ border-left:2px solid var(--strong-line);padding:0 0 0 15px;margin:0 0 9px 4px
+}
+.quick-profile .topic-stack .rv-glance>summary{
+ color:var(--muted);font-weight:510;width:fit-content;font-size:.89rem;
+ line-height:1.55;gap:8px;min-height:32px;padding:3px 0;cursor:pointer
+}
+.topic-stack .rv-glance>summary::before{margin:0 2px 0 0;width:5px;height:5px}
+.quick-profile .topic-stack .rv-glance[open]>summary,
+.quick-profile .topic-stack .rv-glance>summary:hover{color:var(--accent)}
+.rv-glance .topic-excerpt{margin:3px 0 0;max-width:76ch;padding:0 0 6px}
+.rv-glance .topic-excerpt p{font-size:.91rem;line-height:1.76;color:var(--ink);margin:0}
+.rv-glance .topic-excerpt p+p{margin-top:7px}
+@media screen and (max-width:44rem){
+ .quick-profile>section.rv-inline{grid-template-columns:minmax(0,1fr);gap:3px;padding:13px 15px}
+ .quick-profile>section.rv-inline>h2{font-size:.845rem;line-height:1.5;padding:0;color:var(--muted)}
+ .topic-stack>li>a{font-size:.94rem;min-height:40px}
+ .quick-profile .topic-stack .rv-glance>summary{min-height:38px}
+ .quick-profile .topic-stack .rv-glance{margin:0 0 5px 3px;padding-inline-start:11px}
+ .chapter-bar .profile-tabbar:has(a[href$="/view/compare"]){gap:2px}
+ .chapter-bar .profile-tabbar:has(a[href$="/view/compare"])>a{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.8rem,3.6vw,.91rem)}
+}
+@media screen and (max-width:37rem){
+ html:lang(en) .chapter-bar .profile-tabbar:has(a[href$="/view/compare"]){
+  flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ html:lang(en) .chapter-bar .profile-tabbar:has(a[href$="/view/compare"])>a{white-space:normal;min-height:36px;padding:4px;font-size:.83rem;line-height:1.24}
+ html:lang(en) .quick-profile:has(a[href$="/view/compare"]){--jump-offset:calc(var(--toolbar-height) + 118px)}
+}
+@media screen and (max-width:340px){
+ html:lang(zh) .chapter-bar .profile-tabbar:has(a[href$="/view/compare"])>a{padding-inline:3px;font-size:.76rem}
+}
+@media screen and (max-width:650px){
+ .quick-profile[data-view=compare] .peer-matrix thead tr>.peer-col.side-A{border-radius:12px 12px 0 0}
+ .quick-profile[data-view=compare] .peer-matrix thead tr>.peer-col.side-B{border-radius:0}
+}
+@media print{.quick-profile>section.rv-inline{padding:0}}
 
 </style>
 </head>
@@ -2386,9 +2443,11 @@ function prepareOutline(main,cn){
  const tabs=bar.querySelector('nav');
  const current=tabs.querySelector('[aria-current]');
  if(current)tabs.scrollLeft=Math.max(0,current.offsetLeft-(tabs.clientWidth-current.offsetWidth)/2);
- const contents=bar.querySelector('details'),list=contents.querySelector('.jump-list');
+ const contents=bar.querySelector('details');
+ if(!contents)return;
+ const list=contents.querySelector('.jump-list');
  const reading=main.querySelector('.quick-pane');
- const parts=[...main.querySelectorAll('.quick-pane h2,.quick-pane .specimen-quality h3,.quick-pane .profile-disclosure>summary,.rv-inline>h2,.rv-compare>summary,.strain-reference h2,.profile-notes>details>summary')].filter(el=>!el.parentElement.closest('details')||el.matches('summary'));
+ const parts=[...main.querySelectorAll('.quick-pane h2,.quick-pane .specimen-quality h3,.quick-pane .profile-disclosure>summary,.rv-inline>h2,.strain-reference h2,.profile-notes>details>summary')].filter(el=>!el.parentElement.closest('details')||el.matches('summary'));
  if(!parts.length||!reading.contains(parts[0])||parts[0].closest('details')||reading.firstElementChild?.matches('p,dl')){
    parts.unshift(reading);
  }
@@ -2753,16 +2812,15 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
    <div class="peer-foot"><small>${t('“—” 表示未列出特异性信息，不代表敏感。','A dash means no specific statement is listed. It does not imply susceptibility.')}</small>
    <a href="${href(b)}">${t('查看','View ')}${esc(caption(b))}${t('条目',' profile')} →</a></div>`;
  }
- const peerLabel=t('与其他细菌对照','Compare with another bacterium');
+ const peerLabel=t('菌种对照','Compare');
  const remembered=new Map();
  function compare(a){
    const peers=bacteria.filter(i=>i.id!==a.id);
    let previous=remembered.get(a.id);try{previous=previous||sessionStorage.getItem('atlas-peer-'+a.id)}catch{}
    const b=peers.find(i=>i.id===previous)||peers.find(i=>i.id===peerDefaults[a.id])||peers.find(i=>i.genus&&i.genus===a.genus)||peers.find(i=>i.group===a.group)||peers[0];
-   return `<details class="rv-compare" id="compare-organisms" data-profile-disclosure data-compare="${esc(a.id)}" data-peer-id="${esc(b.id)}">
-   <summary><span class="peer-label">${peerLabel}</span><span class="peer-preview">${esc(caption(b))}</span></summary>
+   return `<section class="rv-compare" id="compare-organisms" aria-label="${peerLabel}" data-compare="${esc(a.id)}" data-peer-id="${esc(b.id)}">
    <div data-comparison>${comparison(a,b)}</div>
-   <div class="sr-only" role="status" data-peer-status></div></details>`;
+   <div class="sr-only" role="status" data-peer-status></div></section>`;
  }
  const normalizePeer=q=>String(q||'').normalize('NFKC').toLowerCase().replace(/[\s.·_-]+/g,'');
  const peerTerms=new Map(bacteria.map(i=>[i.id,[i.title,atlasByLanguage.zh.localizedNames[i.id],i.aliases].flat().map(normalizePeer)]));
@@ -2813,7 +2871,6 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
    remembered.set(a.id,b.id);
    try{sessionStorage.setItem('atlas-peer-'+a.id,b.id)}catch{}
    box.dataset.peerId=b.id;
-   box.querySelector('.peer-preview').textContent=caption(b);
    box.querySelector('[data-comparison]').innerHTML=comparison(a,b);
    box.querySelector('[data-peer-status]').textContent=t('对照菌已更换为','Now comparing with ')+caption(b);
    box.querySelector('[data-pick-peer]').focus({preventScroll:true});
@@ -2828,19 +2885,26 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
   const x=topics.find(y=>y.id===key)||topics[0];
   const map=reviewRows[item.id]?.[view]??reviewRows[item.id]?.default;
   const cue=map&&map[0]===x.id?x.rows[map[1]]:null;
-  const note=cue?'<details class="rv-glance"><summary>'+esc(pick(cue[0]))+'</summary><p>'+esc(pick(cue[1]))+'</p><p>'+esc(pick(cue[2]))+'</p></details>':'';
-  return '<section class="rv-inline"><h2>' +t('关联专题','Related topics')+'</h2><nav class="rv-related">'+[x,...topics.filter(z=>z!==x)].map(full).join('')+'</nav>'+note+'</section>';
+  const label=t('关联专题','Related topics');
+  const note=cue?`<details class="rv-glance" id="topic-note-${esc(x.id)}" data-profile-disclosure>
+       <summary>${esc(pick(cue[0]))}</summary>
+       <div class="topic-excerpt"><p>${esc(pick(cue[1]))}</p><p>${esc(pick(cue[2]))}</p></div>
+     </details>`:'';
+  const names=[x,...topics.filter(z=>z!==x)];
+  return `<section class="rv-inline" aria-labelledby="related-heading">
+   <h2 id="related-heading">${label}</h2>
+   <ul class="topic-stack">${names.map((topic,i)=>`<li>${full(topic)}${i===0?note:''}</li>`).join('')}</ul>
+  </section>`;
  }
  function evidence(i,view){
   if(!i.bacterial||view!=='clinical')return '';
   return '<aside class="rv-proof"><div><a href="#review/evidence">'+t('临床文献','Clinical evidence')+' · '+esc(record(i).rank)+'</a><p>'+esc(record(i).point)+'</p></div>'+evidenceLink(i)+'</aside>';
  }
- function profile(item,view){return inline(item,view)+(item.bacterial?compare(item):'')}
  function astLinks(key){
    const ids=key==='resistance'?['esbl-ampc','carbapenemases','mrsa','enterococcus']:['ast-review','pneumococcus','salmonella','haemophilus'];
    return '<nav class="rv-related rv-ast">'+ids.map(k=>full(find(k))).join('')+'</nav>';
  }
- return {name,page,profile,evidence,astLinks,links:[{url:"#review/evidence",label:ledgerName},...reviewTopics.map(x=>({url:url(x),label:pick(x.title)}))]};
+ return {name,page,profile:inline,compare,peerLabel,evidence,astLinks,links:[{url:"#review/evidence",label:ledgerName},...reviewTopics.map(x=>({url:url(x),label:pick(x.title)}))]};
 }
 
 const mountByLanguage = {en:(appSignal, previousLibrary, routeForLanguage) => {
@@ -3677,18 +3741,21 @@ function studySection(section, open) {
 }
 function detailLayout(item, {back, backLabel, lineage, views, extraSources = [], visual = "", reference = ""}) {
   const legacySection = route[2] === "view" ? "" : route[2];
-  const requestedView = item.viral && route[3] === "molecular" ? "identification" : route[3];
+  const compareRoute=item.bacterial && route[2]==="view" && route[4]==="compare";
+  const requestedView = compareRoute ? "compare" : item.viral && route[3] === "molecular" ? "identification" : route[3];
+  if(item.bacterial)views=[...views,{id:"compare",label:review.peerLabel}];
   const view = views.find(entry =>
     route[2] === "view" ? entry.id === requestedView : entry.sections?.includes(legacySection)
   ) ?? views[0];
   const subtitle = `<span class="profile-lineage">${esc(lineage)}</span>`;
-  return detailHead(item,back,backLabel,subtitle) +
+  const heading=detailHead(item,back,backLabel,subtitle) +
     `<div class="quick-profile" data-view="${esc(view.id)}" data-section="${type(item)}">
       <div class="chapter-bar"><nav class="profile-views profile-tabbar" aria-label="Views">
         ${views.map(entry =>
           `<a href="${profileHref(item,entry.id)}"${entry.id === view.id ? ' aria-current="page"' : ""}>${esc(entry.label)}</a>`).join("")}
-      </nav>
-      <details class="jump-menu">
+      </nav>`;
+  if(view.id==="compare" && item.bacterial)return heading+`</div>${review.compare(item)}</div>`;
+  return heading+`<details class="jump-menu">
        <summary><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg><span>${window.ATLAS===atlasByLanguage.zh?'本页目录':'On this page'}</span></summary>
        <div class="jump-list"></div>
       </details></div>
@@ -4062,15 +4129,6 @@ function routeChange(focus = true) {
   if (dialog.open) dialog.close();
   toggleNavigation(false);
   render();
-  if(route[0]==='organism'&&route[2]==='view'&&route[4]==='compare'){
-    const box=main.querySelector('#compare-organisms');
-    if(box){
-      box.open=true;
-      box.scrollIntoView({block:'start'});
-      if(focus)box.querySelector('summary').focus({preventScroll:true});
-      return;
-    }
-  }
   const legacySpecimenView = route[2] === "view" && route[3] === "specimen-quality";
   const legacyViralMolecularView = route[0] === "organism" && route[2] === "view" && route[3] === "molecular"
     && Boolean(byId.get(route[1])?.viral);
@@ -5094,18 +5152,21 @@ function studySection(section, open) {
 }
 function detailLayout(item, {back, backLabel, lineage, views, extraSources = [], visual = "", reference = ""}) {
   const legacySection = route[2] === "view" ? "" : route[2];
-  const requestedView = item.viral && route[3] === "molecular" ? "identification" : route[3];
+  const compareRoute=item.bacterial && route[2]==="view" && route[4]==="compare";
+  const requestedView = compareRoute ? "compare" : item.viral && route[3] === "molecular" ? "identification" : route[3];
+  if(item.bacterial)views=[...views,{id:"compare",label:review.peerLabel}];
   const view = views.find(entry =>
     route[2] === "view" ? entry.id === requestedView : entry.sections?.includes(legacySection)
   ) ?? views[0];
   const subtitle = `<span class="profile-lineage">${esc(lineage)}</span>`;
-  return detailHead(item,back,backLabel,subtitle) +
+  const heading=detailHead(item,back,backLabel,subtitle) +
     `<div class="quick-profile" data-view="${esc(view.id)}" data-section="${type(item)}">
       <div class="chapter-bar"><nav class="profile-views profile-tabbar" aria-label="内容页签">
         ${views.map(entry =>
           `<a href="${profileHref(item,entry.id)}"${entry.id === view.id ? ' aria-current="page"' : ""}>${esc(entry.label)}</a>`).join("")}
-      </nav>
-      <details class="jump-menu">
+      </nav>`;
+  if(view.id==="compare" && item.bacterial)return heading+`</div>${review.compare(item)}</div>`;
+  return heading+`<details class="jump-menu">
        <summary><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg><span>${window.ATLAS===atlasByLanguage.zh?'本页目录':'On this page'}</span></summary>
        <div class="jump-list"></div>
       </details></div>
@@ -5479,15 +5540,6 @@ function routeChange(focus = true) {
   if (dialog.open) dialog.close();
   toggleNavigation(false);
   render();
-  if(route[0]==='organism'&&route[2]==='view'&&route[4]==='compare'){
-    const box=main.querySelector('#compare-organisms');
-    if(box){
-      box.open=true;
-      box.scrollIntoView({block:'start'});
-      if(focus)box.querySelector('summary').focus({preventScroll:true});
-      return;
-    }
-  }
   const legacySpecimenView = route[2] === "view" && route[3] === "specimen-quality";
   const legacyViralMolecularView = route[0] === "organism" && route[2] === "view" && route[3] === "molecular"
     && Boolean(byId.get(route[1])?.viral);
