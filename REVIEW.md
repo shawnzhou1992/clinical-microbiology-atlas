@@ -1,0 +1,160 @@
+# 细菌条目核对记录
+
+2026 年 12 月 20 日 · [在线证据索引](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#review/evidence) · [专题与自测](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#review)
+
+136 个条目中有 94 个种级条目、10 个复合群、4 个菌群、21 个属、2 个属及相关菌种、1 个属内致病种集合、2 个血清型分组和 2 个临床分组。保留原有页面地址，中文名可直达条目。
+
+## 核对范围
+
+- 逐条比对中英文名称、分类层级和一项临床关联。每行的链接支持该项关联。属或复合群中的单一成员不能代表全部成员，疾病概览不用于判定具体种，病例报道不用于估计发生率。文献有的仅核对了题录或摘要。
+- 检查两个语言版本中临床、鉴定字段的完整性，核对药敏模板、个别覆盖项、方法及文献链接的内部对应关系。对容易混用的报告说明做了定向复查。
+- 未逐项复核全部生化反应、图像或药物折点，也未按授权版 CLSI 全文逐条签审。用于学习，正式报告须核对本机构采用的标准版本、勘误及适用范围。
+
+## 主要修订
+
+- 统一中文属名、种名与复合群层级，保留历史名称作为检索别名。涉及第 35、36、53、54、55、65、116、134、136 项。
+- 第 30 至 33 项分开描述其他需氧放线菌的药敏适用范围，去除沿用诺卡菌药物举例的问题。参见 [CLSI M24S](https://clsi.org/shop/standards/m24s/)。
+- 第 35 项区分肝脓肿关联和[高毒力分型证据](https://pubmed.ncbi.nlm.nih.gov/29925642/)。第 39、55 项区分临床风险与药敏类别，参见 [IDSA AMR 2026 第 2 节](https://www.idsociety.org/practice-guideline/amr-guidance/)。
+- 第 96、119、133 项分别补充[艰难梭菌检测解释](https://www.cdc.gov/c-diff/hcp/diagnosis-testing/index.html)、[布鲁里溃疡专病资料](https://www.who.int/health-topics/buruli-ulcer)和[梅毒血清学解释](https://www.cdc.gov/mmwr/volumes/73/rr/rr7301a1.htm)。
+- 界面参考了 [Primer React 的分段选择器](https://github.com/primer/react/blob/main/packages/react/src/SegmentedControl/SegmentedControl.tsx)、[shadcn/ui 的页签示例](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/examples/tabs-demo.tsx) 和 [TanStack Table 的筛选示例](https://github.com/TanStack/table/blob/main/examples/react/filters/src/main.tsx)。沿用原站原生 JavaScript 和样式，无新增运行时依赖。
+
+## 分项依据
+
+| 序号 | 条目 | 学名或分组 | 层级 | 本次核对的临床关联 | 依据 |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | [金黄色葡萄球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/saureus) | Staphylococcus aureus | 种 | 菌血症与感染性心内膜炎 | [PubMed 14999206](https://pubmed.ncbi.nlm.nih.gov/14999206/) |
+| 2 | [表皮葡萄球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sepidermidis) | Staphylococcus epidermidis | 种 | 导管相关感染 | [PubMed 8899442](https://pubmed.ncbi.nlm.nih.gov/8899442/) |
+| 3 | [腐生葡萄球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ssaprophyticus) | Staphylococcus saprophyticus | 种 | 年轻女性尿路感染 | [PubMed 6644988](https://pubmed.ncbi.nlm.nih.gov/6644988/) |
+| 4 | [路邓葡萄球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/slugdunensis) | Staphylococcus lugdunensis | 种 | 自体瓣膜心内膜炎 | [PubMed 11126708](https://pubmed.ncbi.nlm.nih.gov/11126708/) |
+| 5 | [溶血葡萄球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/shaemolyticus) | Staphylococcus haemolyticus | 种 | 血流感染 | [PubMed 21222010](https://pubmed.ncbi.nlm.nih.gov/21222010/) |
+| 6 | [藤黄微球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mluteus) | Micrococcus luteus | 种 | 少见的血流感染 | [PubMed 34584526](https://pubmed.ncbi.nlm.nih.gov/34584526/) |
+| 7 | [化脓性链球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/spyogenes) | Streptococcus pyogenes | 种 | A 组链球菌性咽炎 | [CDC](https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html) |
+| 8 | [无乳链球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sagalactiae) | Streptococcus agalactiae | 种 | 新生儿败血症 | [PubMed 27323190](https://pubmed.ncbi.nlm.nih.gov/27323190/) |
+| 9 | [停乳链球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sdysgalactiae) | Streptococcus dysgalactiae | 种 | 似马亚种（SDSE）菌血症 | [PubMed 31392445](https://pubmed.ncbi.nlm.nih.gov/31392445/) |
+| 10 | [肺炎链球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/spneumoniae) | Streptococcus pneumoniae | 种 | 肺炎链球菌性脑膜炎 | [PubMed 39213628](https://pubmed.ncbi.nlm.nih.gov/39213628/) |
+| 11 | [咽峡炎链球菌群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sanginosus) | Streptococcus anginosus group | 菌群 | 群内 S. anginosus 与肝脓肿 | [PubMed 29323082](https://pubmed.ncbi.nlm.nih.gov/29323082/) |
+| 12 | [解没食子酸链球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sgallolyticus) | Streptococcus gallolyticus | 种 | 解没食子酸亚种菌血症与结直肠肿瘤的关联 | [PubMed 22563018](https://pubmed.ncbi.nlm.nih.gov/22563018/) |
+| 13 | [草绿色链球菌群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/viridans-streptococci) | Viridans streptococci | 临床分组 | 草绿色链球菌心内膜炎 | [PubMed 11462199](https://pubmed.ncbi.nlm.nih.gov/11462199/) |
+| 14 | [粪肠球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/efaecalis) | Enterococcus faecalis | 种 | 菌血症患者合并心内膜炎 | [PubMed 31296291](https://pubmed.ncbi.nlm.nih.gov/31296291/) |
+| 15 | [屎肠球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/efaecium) | Enterococcus faecium | 种 | 医院内血流感染 | [PubMed 24018931](https://pubmed.ncbi.nlm.nih.gov/24018931/) |
+| 16 | [尿气球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/aurinae) | Aerococcus urinae | 种 | 尿路感染病例系列 | [PubMed 39688613](https://pubmed.ncbi.nlm.nih.gov/39688613/) |
+| 17 | [缺陷乏养菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/adefectiva) | Abiotrophia defectiva | 种 | 感染性心内膜炎 | [PubMed 18304019](https://pubmed.ncbi.nlm.nih.gov/18304019/) |
+| 18 | [颗粒链菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/granulicatella) | Granulicatella spp. | 属 | 心内膜炎病例系列 | [PubMed 25461651](https://pubmed.ncbi.nlm.nih.gov/25461651/) |
+| 19 | [蜡样芽孢杆菌群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bcereus) | Bacillus cereus group | 菌群 | 群内 B. cereus 与外伤后眼内炎 | [PubMed 3083151](https://pubmed.ncbi.nlm.nih.gov/3083151/) |
+| 20 | [炭疽芽孢杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/banthracis) | Bacillus anthracis | 种 | 炭疽的不同临床类型 | [CDC](https://www.cdc.gov/anthrax/hcp/clinical-overview/) |
+| 21 | [单核细胞增生李斯特菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/lmonocytogenes) | Listeria monocytogenes | 种 | 李斯特菌性脑膜炎 | [PubMed 22760149](https://pubmed.ncbi.nlm.nih.gov/22760149/) |
+| 22 | [白喉棒状杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cdiphtheriae) | Corynebacterium diphtheriae | 种 | 呼吸道白喉及其并发症 | [CDC](https://www.cdc.gov/diphtheria/symptoms/) |
+| 23 | [溃疡棒状杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/culcerans) | Corynebacterium ulcerans | 种 | 产毒株相关白喉样疾病 | [PubMed 3439464](https://pubmed.ncbi.nlm.nih.gov/3439464/) |
+| 24 | [纹带棒状杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cstriatum) | Corynebacterium striatum | 种 | 中心静脉导管相关菌血症 | [PubMed 22154992](https://pubmed.ncbi.nlm.nih.gov/22154992/) |
+| 25 | [杰氏棒状杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cjeikeium) | Corynebacterium jeikeium | 种 | 医院患者菌血症 | [PubMed 1917029](https://pubmed.ncbi.nlm.nih.gov/1917029/) |
+| 26 | [解脲棒状杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/curealyticum) | Corynebacterium urealyticum | 种 | 结痂性膀胱炎 | [PubMed 18063228](https://pubmed.ncbi.nlm.nih.gov/18063228/) |
+| 27 | [猪红斑丹毒丝菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/erhusiopathiae) | Erysipelothrix rhusiopathiae | 种 | 类丹毒与心内膜炎 | [PubMed 7570494](https://pubmed.ncbi.nlm.nih.gov/7570494/) |
+| 28 | [乳杆菌及相关菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/lactobacillus) | Lactobacillus spp. | 属及相关菌种 | 乳杆菌菌血症病例系列 | [PubMed 12953954](https://pubmed.ncbi.nlm.nih.gov/12953954/) |
+| 29 | [诺卡菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/nocardia) | Nocardia spp. | 属 | 中枢神经系统受累与脑脓肿 | [PubMed 33855101](https://pubmed.ncbi.nlm.nih.gov/33855101/) |
+| 30 | [马红球菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/requis) | Rhodococcus equi | 种 | 免疫功能受损者的肺炎 | [PubMed 7808528](https://pubmed.ncbi.nlm.nih.gov/7808528/) |
+| 31 | [链霉菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/streptomyces) | Streptomyces spp. | 属 | 少见的侵袭性感染 | [PubMed 17369139](https://pubmed.ncbi.nlm.nih.gov/17369139/) |
+| 32 | [戈登氏菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/gordonia) | Gordonia spp. | 属 | G. terrae 导管相关菌血症 | [PubMed 12567313](https://pubmed.ncbi.nlm.nih.gov/12567313/) |
+| 33 | [冢村菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/tsukamurella) | Tsukamurella spp. | 属 | T. inchonensis 导管相关血流感染 | [PubMed 24671800](https://pubmed.ncbi.nlm.nih.gov/24671800/) |
+| 34 | [大肠埃希菌（大肠杆菌）](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ecoli) | Escherichia coli | 种 | 尿路感染合并菌血症 | [PubMed 15387380](https://pubmed.ncbi.nlm.nih.gov/15387380/) |
+| 35 | [肺炎克雷伯菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/kpneumoniae) | Klebsiella pneumoniae complex | 复合群 | 肺炎克雷伯菌与化脓性肝脓肿 | [PubMed 17335656](https://pubmed.ncbi.nlm.nih.gov/17335656/) |
+| 36 | [产酸克雷伯菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/koxytoca) | Klebsiella oxytoca complex | 复合群 | 产酸克雷伯菌与抗菌药相关出血性结肠炎 | [PubMed 15017655](https://pubmed.ncbi.nlm.nih.gov/15017655/) |
+| 37 | [产气克雷伯菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/kaerogenes) | Klebsiella aerogenes | 种 | 血流感染及临床结局 | [PubMed 38711045](https://pubmed.ncbi.nlm.nih.gov/38711045/) |
+| 38 | [阴沟肠杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ecloacae) | Enterobacter cloacae complex | 复合群 | 阴沟肠杆菌相关院内菌血症 | [PubMed 10879601](https://pubmed.ncbi.nlm.nih.gov/10879601/) |
+| 39 | [弗氏柠檬酸杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cfreundii) | Citrobacter freundii complex | 复合群 | 弗氏柠檬酸杆菌菌血症 | [PubMed 3899035](https://pubmed.ncbi.nlm.nih.gov/3899035/) |
+| 40 | [克氏柠檬酸杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ckoseri) | Citrobacter koseri | 种 | 早产儿脑脓肿 | [PubMed 29657652](https://pubmed.ncbi.nlm.nih.gov/29657652/) |
+| 41 | [黏质沙雷菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/smarcescens) | Serratia marcescens | 种 | 术后血流感染聚集病例 | [PubMed 23558318](https://pubmed.ncbi.nlm.nih.gov/23558318/) |
+| 42 | [奇异变形杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/pmirabilis) | Proteus mirabilis | 种 | 长期留置导尿管患者的膀胱结石与导管结垢 | [PubMed 15076313](https://pubmed.ncbi.nlm.nih.gov/15076313/) |
+| 43 | [普通变形杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/pvulgaris) | Proteus vulgaris | 种 | 少见的尿路感染 | [PubMed 3512839](https://pubmed.ncbi.nlm.nih.gov/3512839/) |
+| 44 | [摩根摩根菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mmorganii) | Morganella morganii | 种 | 菌血症病例 | [PubMed 19502368](https://pubmed.ncbi.nlm.nih.gov/19502368/) |
+| 45 | [普罗威登斯菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/providencia) | Providencia spp. | 属 | P. stuartii 导尿相关尿路感染 | [PubMed 7206165](https://pubmed.ncbi.nlm.nih.gov/7206165/) |
+| 46 | [伤寒及副伤寒沙门菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/salmonella-typhoidal) | Salmonella Typhi and Paratyphi | 血清型分组 | 伤寒与副伤寒的全身表现 | [CDC](https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html) |
+| 47 | [非伤寒沙门菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/salmonella-nontyphoidal) | Nontyphoidal Salmonella | 血清型分组 | 侵袭性非伤寒沙门菌病 | [CDC](https://wwwnc.cdc.gov/eid/article/21/6/14-0999_article) |
+| 48 | [志贺菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/shigella) | Shigella spp. | 属 | 志贺菌病与腹泻 | [CDC](https://www.cdc.gov/shigella/about/index.html) |
+| 49 | [小肠结肠炎耶尔森菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/yenterocolitica) | Yersinia enterocolitica | 种 | 儿童肠炎 | [PubMed 514284](https://pubmed.ncbi.nlm.nih.gov/514284/) |
+| 50 | [假结核耶尔森菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ypseudotuberculosis) | Yersinia pseudotuberculosis | 种 | 肠系膜淋巴结炎 | [PubMed 365033](https://pubmed.ncbi.nlm.nih.gov/365033/) |
+| 51 | [鼠疫耶尔森菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ypestis) | Yersinia pestis | 种 | 鼠疫的主要临床类型 | [CDC](https://www.cdc.gov/plague/signs-symptoms/) |
+| 52 | [阪崎克罗诺杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/csakazakii) | Cronobacter sakazakii | 种 | 婴儿脑膜炎 | [PubMed 33990519](https://pubmed.ncbi.nlm.nih.gov/33990519/) |
+| 53 | [迟缓爱德华菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/edwardsiella) | Edwardsiella tarda | 种 | 迟缓爱德华菌菌血症 | [PubMed 1251242](https://pubmed.ncbi.nlm.nih.gov/1251242/) |
+| 54 | [成团泛菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/pantoea) | Pantoea agglomerans | 种 | 植物异物相关感染 | [PubMed 23702670](https://pubmed.ncbi.nlm.nih.gov/23702670/) |
+| 55 | [蜂房哈夫尼菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/hafnia) | Hafnia alvei | 种 | 成人菌血症及临床结局 | [PubMed 41653649](https://pubmed.ncbi.nlm.nih.gov/41653649/) |
+| 56 | [铜绿假单胞菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/paeruginosa) | Pseudomonas aeruginosa | 种 | 呼吸机相关肺炎 | [PubMed 19514444](https://pubmed.ncbi.nlm.nih.gov/19514444/) |
+| 57 | [鲍曼不动杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/abaumannii) | Acinetobacter baumannii complex | 复合群 | 鲍曼不动杆菌血培养阳性的临床意义 | [PubMed 1520980](https://pubmed.ncbi.nlm.nih.gov/1520980/) |
+| 58 | [嗜麦芽窄食单胞菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/smaltophilia) | Stenotrophomonas maltophilia | 种 | 医疗机构内血流感染聚集病例 | [PubMed 41863496](https://pubmed.ncbi.nlm.nih.gov/41863496/) |
+| 59 | [洋葱伯克霍尔德菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bcepacia) | Burkholderia cepacia complex | 复合群 | 成人囊性纤维化患者感染 | [PubMed 23528342](https://pubmed.ncbi.nlm.nih.gov/23528342/) |
+| 60 | [类鼻疽伯克霍尔德菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bpseudomallei) | Burkholderia pseudomallei | 种 | 类鼻疽的肺部与全身表现 | [CDC](https://www.cdc.gov/melioidosis/hcp/clinical-overview/) |
+| 61 | [鼻疽伯克霍尔德菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bmallei) | Burkholderia mallei | 种 | 人鼻疽与职业暴露 | [CDC](https://www.cdc.gov/Mmwr/preview/mmwrhtml/mm4924a3.htm) |
+| 62 | [木糖氧化无色杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/axylosoxidans) | Achromobacter xylosoxidans | 种 | 成人囊性纤维化患者气道感染 | [PubMed 26139304](https://pubmed.ncbi.nlm.nih.gov/26139304/) |
+| 63 | [伊丽莎白菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/elizabethkingia) | Elizabethkingia spp. | 属 | E. meningoseptica 新生儿脑膜炎 | [PubMed 37090142](https://pubmed.ncbi.nlm.nih.gov/37090142/) |
+| 64 | [金黄杆菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/chryseobacterium) | Chryseobacterium spp. | 属 | C. indologenes 婴儿菌血症 | [PubMed 19729329](https://pubmed.ncbi.nlm.nih.gov/19729329/) |
+| 65 | [少动鞘氨醇单胞菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/sphingomonas) | Sphingomonas paucimobilis | 种 | 儿童及成人菌血症 | [PubMed 42424294](https://pubmed.ncbi.nlm.nih.gov/42424294/) |
+| 66 | [霍乱弧菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/vcholerae) | Vibrio cholerae | 种 | 霍乱的水样腹泻与脱水 | [CDC](https://www.cdc.gov/cholera/signs-symptoms/index.html) |
+| 67 | [副溶血性弧菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/vparahaemolyticus) | Vibrio parahaemolyticus | 种 | 急性胃肠炎 | [PubMed 1171633](https://pubmed.ncbi.nlm.nih.gov/1171633/) |
+| 68 | [创伤弧菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/vvulnificus) | Vibrio vulnificus | 种 | 伤口感染并发感染性休克 | [PubMed 7258496](https://pubmed.ncbi.nlm.nih.gov/7258496/) |
+| 69 | [气单胞菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/aeromonas) | Aeromonas spp. | 属 | 嗜水气单胞菌与水接触后伤口感染 | [PubMed 2179571](https://pubmed.ncbi.nlm.nih.gov/2179571/) |
+| 70 | [类志贺邻单胞菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/pshigelloides) | Plesiomonas shigelloides | 种 | 腹泻相关病例 | [PubMed 1649680](https://pubmed.ncbi.nlm.nih.gov/1649680/) |
+| 71 | [紫色色杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cviolaceum) | Chromobacterium violaceum | 种 | 脓毒症病例 | [PubMed 18809561](https://pubmed.ncbi.nlm.nih.gov/18809561/) |
+| 72 | [空肠弯曲菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cjejuni) | Campylobacter jejuni | 种 | 肠道感染后反应性关节炎 | [PubMed 14994400](https://pubmed.ncbi.nlm.nih.gov/14994400/) |
+| 73 | [结肠弯曲菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ccoli) | Campylobacter coli | 种 | 胃肠炎聚集病例 | [PubMed 31829730](https://pubmed.ncbi.nlm.nih.gov/31829730/) |
+| 74 | [胎儿弯曲菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cfetus) | Campylobacter fetus | 种 | 血管受累与感染 | [PubMed 22995567](https://pubmed.ncbi.nlm.nih.gov/22995567/) |
+| 75 | [幽门螺杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/hpylori) | Helicobacter pylori | 种 | 感染与胃癌发生风险 | [PubMed 11556297](https://pubmed.ncbi.nlm.nih.gov/11556297/) |
+| 76 | [弓形杆菌及相关菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/arcobacter) | Arcobacter spp. | 属及相关菌种 | 急性胃肠炎患者检出弓形杆菌 | [PubMed 22700547](https://pubmed.ncbi.nlm.nih.gov/22700547/) |
+| 77 | [淋病奈瑟菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ngonorrhoeae) | Neisseria gonorrhoeae | 种 | 淋病的症状及无症状感染 | [CDC](https://www.cdc.gov/gonorrhea/about/index.html) |
+| 78 | [脑膜炎奈瑟菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/nmeningitidis) | Neisseria meningitidis | 种 | 脑膜炎与血流感染 | [CDC](https://www.cdc.gov/meningococcal/symptoms/index.html) |
+| 79 | [卡他莫拉菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mcatarrhalis) | Moraxella catarrhalis | 种 | 急性中耳炎 | [PubMed 19886799](https://pubmed.ncbi.nlm.nih.gov/19886799/) |
+| 80 | [流感嗜血杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/hinfluenzae) | Haemophilus influenzae | 种 | 侵袭性感染与脑膜炎 | [PubMed 19928544](https://pubmed.ncbi.nlm.nih.gov/19928544/) |
+| 81 | [副流感嗜血杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/hparainfluenzae) | Haemophilus parainfluenzae | 种 | 少见的感染性心内膜炎 | [PubMed 17585482](https://pubmed.ncbi.nlm.nih.gov/17585482/) |
+| 82 | [杜克雷嗜血杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/hducreyi) | Haemophilus ducreyi | 种 | 软下疳与痛性生殖器溃疡 | [CDC](https://www.cdc.gov/std/treatment-guidelines/chancroid.htm) |
+| 83 | [伴放线聚集杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/aactinomycetemcomitans) | Aggregatibacter actinomycetemcomitans | 种 | 复发性感染性心内膜炎 | [PubMed 20724510](https://pubmed.ncbi.nlm.nih.gov/20724510/) |
+| 84 | [心杆菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cvalvarum-group) | Cardiobacterium spp. | 属 | 心杆菌相关感染性心内膜炎 | [PubMed 40314689](https://pubmed.ncbi.nlm.nih.gov/40314689/) |
+| 85 | [腐蚀艾肯菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ecorrodens) | Eikenella corrodens | 种 | 人咬伤相关感染 | [PubMed 365416](https://pubmed.ncbi.nlm.nih.gov/365416/) |
+| 86 | [金氏金菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/kkingae) | Kingella kingae | 种 | 儿童骨关节感染 | [PubMed 23348810](https://pubmed.ncbi.nlm.nih.gov/23348810/) |
+| 87 | [多杀巴斯德菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/pmultocida) | Pasteurella multocida | 种 | 猫犬咬伤相关感染 | [PubMed 2002857](https://pubmed.ncbi.nlm.nih.gov/2002857/) |
+| 88 | [犬咬二氧化碳嗜纤维菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ccanimorsus) | Capnocytophaga canimorsus | 种 | 犬咬伤后脓毒症 | [PubMed 15201655](https://pubmed.ncbi.nlm.nih.gov/15201655/) |
+| 89 | [巴尔通体属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bartonella) | Bartonella spp. | 属 | 汉赛巴尔通体与猫抓病 | [PubMed 9747069](https://pubmed.ncbi.nlm.nih.gov/9747069/) |
+| 90 | [嗜肺军团菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/lpneumophila) | Legionella pneumophila | 种 | 军团病中的肺炎表现 | [CDC](https://www.cdc.gov/legionella/hcp/clinical-signs/) |
+| 91 | [百日咳鲍特菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bpertussis) | Bordetella pertussis | 种 | 婴儿百日咳与呼吸暂停 | [CDC](https://www.cdc.gov/pertussis/hcp/clinical-signs/) |
+| 92 | [副百日咳鲍特菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bparapertussis) | Bordetella parapertussis | 种 | 与百日咳症状重叠 | [PubMed 8036048](https://pubmed.ncbi.nlm.nih.gov/8036048/) |
+| 93 | [布鲁氏菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/brucella) | Brucella spp. | 属 | 布鲁氏菌病的全身及局灶表现 | [CDC](https://www.cdc.gov/brucellosis/hcp/clinical-overview/) |
+| 94 | [土拉弗朗西斯菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ftularensis) | Francisella tularensis | 种 | 兔热病的不同临床类型 | [CDC](https://www.cdc.gov/tularemia/hcp/clinical-signs/) |
+| 95 | [念珠状链杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/smoniliformis) | Streptobacillus moniliformis | 种 | 鼠咬热与关节炎 | [PubMed 2192206](https://pubmed.ncbi.nlm.nih.gov/2192206/) |
+| 96 | [艰难梭菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cdifficile) | Clostridioides difficile | 种 | 抗菌药暴露与腹泻 | [CDC](https://www.cdc.gov/c-diff/about/index.html) |
+| 97 | [产气荚膜梭菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cperfringens) | Clostridium perfringens | 种 | 菌血症伴严重溶血 | [PubMed 17222573](https://pubmed.ncbi.nlm.nih.gov/17222573/) |
+| 98 | [破伤风梭菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ctetani) | Clostridium tetani | 种 | 破伤风与肌肉痉挛 | [CDC](https://www.cdc.gov/tetanus/hcp/clinical-overview/) |
+| 99 | [肉毒梭菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cbotulinum) | Clostridium botulinum | 种 | 肉毒中毒的神经系统表现 | [CDC](https://www.cdc.gov/botulism/signs-symptoms/) |
+| 100 | [败血梭菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/csepticum) | Clostridium septicum | 种 | 菌血症与结直肠肿瘤的关联 | [PubMed 42803928](https://pubmed.ncbi.nlm.nih.gov/42803928/) |
+| 101 | [脆弱拟杆菌群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bfragilis) | Bacteroides fragilis group | 菌群 | 脆弱拟杆菌菌血症 | [PubMed 19812858](https://pubmed.ncbi.nlm.nih.gov/19812858/) |
+| 102 | [普雷沃菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/prevotella) | Prevotella spp. | 属 | 面颈部脓肿 | [PubMed 16938935](https://pubmed.ncbi.nlm.nih.gov/16938935/) |
+| 103 | [卟啉单胞菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/porphyromonas) | Porphyromonas spp. | 属 | 牙龈卟啉单胞菌与慢性牙周炎 | [PubMed 30150503](https://pubmed.ncbi.nlm.nih.gov/30150503/) |
+| 104 | [梭杆菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/fusobacterium) | Fusobacterium spp. | 属 | 坏死梭杆菌与 Lemierre 综合征 | [PubMed 2326613](https://pubmed.ncbi.nlm.nih.gov/2326613/) |
+| 105 | [痤疮皮肤杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/acnes) | Cutibacterium acnes | 种 | 假体周围关节感染 | [PubMed 39615518](https://pubmed.ncbi.nlm.nih.gov/39615518/) |
+| 106 | [放线菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/actinomyces) | Actinomyces spp. | 属 | 颈部放线菌病病例 | [PubMed 21838058](https://pubmed.ncbi.nlm.nih.gov/21838058/) |
+| 107 | [大芬戈尔德菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/fmagnus) | Finegoldia magna | 种 | 人工关节感染 | [PubMed 19757992](https://pubmed.ncbi.nlm.nih.gov/19757992/) |
+| 108 | [微小微单胞菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/parvimonas) | Parvimonas micra | 种 | 脊柱椎间盘炎病例系列 | [PubMed 32579699](https://pubmed.ncbi.nlm.nih.gov/32579699/) |
+| 109 | [消化链球菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/peptostreptococcus) | Peptostreptococcus spp. | 属 | 皮肤感染中的消化链球菌（文献沿用旧分类） | [PubMed 10983864](https://pubmed.ncbi.nlm.nih.gov/10983864/) |
+| 110 | [韦荣球菌属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/veillonella) | Veillonella spp. | 属 | 多菌性菌血症中的韦荣球菌 | [PubMed 35489617](https://pubmed.ncbi.nlm.nih.gov/35489617/) |
+| 111 | [结核分枝杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mtuberculosis) | Mycobacterium tuberculosis complex | 复合群 | 肺结核和肺外结核的表现 | [CDC](https://www.cdc.gov/tb/signs-symptoms/) |
+| 112 | [鸟分枝杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mac) | Mycobacterium avium complex | 复合群 | 鸟分枝杆菌复合群肺病 | [PubMed 39245206](https://pubmed.ncbi.nlm.nih.gov/39245206/) |
+| 113 | [堪萨斯分枝杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mkansasii) | Mycobacterium kansasii | 种 | 堪萨斯分枝杆菌肺病 | [PubMed 41455168](https://pubmed.ncbi.nlm.nih.gov/41455168/) |
+| 114 | [海分枝杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mmarinum) | Mycobacterium marinum | 种 | 病程缓慢的皮肤感染 | [PubMed 29232419](https://pubmed.ncbi.nlm.nih.gov/29232419/) |
+| 115 | [脓肿分枝杆菌复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mabscessus) | Mycobacterium abscessus complex | 复合群 | 脓肿分枝杆菌复合群肺病 | [PubMed 37977501](https://pubmed.ncbi.nlm.nih.gov/37977501/) |
+| 116 | [偶然分枝杆菌群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mfortuitum) | Mycobacterium fortuitum group | 菌群 | 偶然分枝杆菌术后皮肤感染 | [PubMed 15026750](https://pubmed.ncbi.nlm.nih.gov/15026750/) |
+| 117 | [龟分枝杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mchelonae) | Mycobacterium chelonae | 种 | 皮肤软组织感染 | [PubMed 31141157](https://pubmed.ncbi.nlm.nih.gov/31141157/) |
+| 118 | [麻风分枝杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mleprae) | Mycobacterium leprae | 种 | 麻风累及皮肤与周围神经 | [CDC](https://www.cdc.gov/leprosy/hcp/clinical-overview/index.html) |
+| 119 | [溃疡分枝杆菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mulcerans) | Mycobacterium ulcerans | 种 | 布鲁里溃疡与皮肤病变 | [WHO](https://www.who.int/health-topics/buruli-ulcer) |
+| 120 | [沙眼衣原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ctrachomatis) | Chlamydia trachomatis | 种 | 新生儿衣原体性结膜炎 | [CDC](https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm) |
+| 121 | [肺炎衣原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cpneumoniae) | Chlamydia pneumoniae | 种 | 呼吸道感染与肺炎 | [CDC](https://www.cdc.gov/cpneumoniae/hcp/clinical-signs/) |
+| 122 | [鹦鹉热衣原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cpsittaci) | Chlamydia psittaci | 种 | 鹦鹉热与肺炎 | [CDC](https://www.cdc.gov/psittacosis/hcp/clinical-overview/) |
+| 123 | [立克次体属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/rickettsia) | Rickettsia spp. | 属 | 部分蜱传立克次体病可伴皮疹 | [CDC](https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm) |
+| 124 | [恙虫病东方体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/otsutsugamushi) | Orientia tsutsugamushi | 种 | 恙虫病的发热与焦痂 | [CDC](https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-scrub-typhus.html) |
+| 125 | [嗜吞噬细胞无形体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/aphagocytophilum) | Anaplasma phagocytophilum | 种 | 无形体病的发热与血细胞异常 | [CDC](https://www.cdc.gov/anaplasmosis/hcp/clinical-signs/index.html) |
+| 126 | [查菲埃立克体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/echaffeensis) | Ehrlichia chaffeensis | 种 | 埃立克体病的发热表现 | [CDC](https://www.cdc.gov/ehrlichiosis/hcp/clinical-signs/index.html) |
+| 127 | [伯内特柯克斯体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/cburnetii) | Coxiella burnetii | 种 | 急性 Q 热的全身表现 | [CDC](https://www.cdc.gov/q-fever/hcp/clinical-signs/index.html) |
+| 128 | [惠普尔营养障碍菌](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/twhipplei) | Tropheryma whipplei | 种 | 惠普尔菌心内膜炎病例 | [PubMed 26239095](https://pubmed.ncbi.nlm.nih.gov/26239095/) |
+| 129 | [肺炎支原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mpneumoniae) | Mycoplasma pneumoniae | 种 | 支原体肺炎 | [CDC](https://www.cdc.gov/mycoplasma/hcp/clinical-signs/index.html) |
+| 130 | [生殖支原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mgenitalium) | Mycoplasma genitalium | 种 | 泌尿生殖道感染 | [CDC](https://www.cdc.gov/mgen/about/index.html) |
+| 131 | [人型支原体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/mhominis) | Mycoplasma hominis | 种 | 剖宫产后切口感染 | [PubMed 3652655](https://pubmed.ncbi.nlm.nih.gov/3652655/) |
+| 132 | [脲原体属](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/ureaplasma) | Ureaplasma spp. | 属 | 少见的新生儿中枢神经系统感染 | [PubMed 39821739](https://pubmed.ncbi.nlm.nih.gov/39821739/) |
+| 133 | [梅毒螺旋体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/tpallidum) | Treponema pallidum | 种 | 不同阶段的梅毒表现 | [CDC](https://www.cdc.gov/syphilis/about/) |
+| 134 | [广义伯氏疏螺旋体复合群](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/bburgdorferi) | Borrelia burgdorferi sensu lato | 复合群 | 莱姆病的早期和晚期表现 | [CDC](https://www.cdc.gov/lyme/signs-symptoms/) |
+| 135 | [回归热疏螺旋体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/borrelia-relapsing) | Relapsing fever Borrelia | 临床分组 | 软蜱传播的回归热 | [CDC](https://www.cdc.gov/relapsing-fever/about/about-strf.html) |
+| 136 | [致病性钩端螺旋体](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#organism/leptospira) | Pathogenic Leptospira spp. | 属内致病种 | 钩端螺旋体病与多器官受累 | [CDC](https://www.cdc.gov/leptospirosis/hcp/clinical-overview/) |
