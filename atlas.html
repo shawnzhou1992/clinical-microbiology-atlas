@@ -1421,6 +1421,304 @@ a,button{ -webkit-tap-highlight-color:#2065d61c }
  .rv-list .rv-entry .rv-open{align-items:baseline}
 }
 
+/* Integrated photographic plates and plate index */
+.icon-gallery{--icon-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="3" y="4" width="18" height="16" rx="3"/%3E%3Ccircle cx="8.5" cy="9.5" r="1.5"/%3E%3Cpath d="m3 17 4-4 3 3 5-5 6 6"/%3E%3C/svg%3E')}
+.plate-link .icon-gallery{display:inline-block;width:17px;height:17px;background:currentColor;mask:var(--icon-mask) center / contain no-repeat}
+.home-atlas-links{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:30px}
+.home-atlas-links .index-shortcut{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;padding:13px 18px;line-height:1.55}
+.home-atlas-links .index-shortcut :is(svg,.overview-icon){grid-row:1/span 2}
+.home-atlas-links .index-shortcut svg{grid-column:3}
+.home-atlas-links .index-shortcut>span:not(.overview-icon){grid-column:2;font-size:.82rem}
+.home-atlas-links .index-shortcut:hover{background:var(--selection)}
+.plate-search{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px 5px 5px 16px;display:flex;align-items:center;gap:10px;max-width:40rem;color:var(--muted)}
+.plate-search input{background:none;color:var(--ink);min-height:42px;flex:1;min-width:0;border:0;padding:4px 0}
+.plate-search input:focus-visible{outline-offset:0}
+.plate-search .button{min-height:40px;padding-inline:21px}
+.plate-filters{margin:20px 0 24px;gap:8px}
+.plate-filters a{font-size:.9rem;gap:8px;text-decoration:none;min-height:38px;font-weight:550}
+.plate-filters .chip[aria-current=page]{background:var(--action);color:var(--on-action)}
+.plate-filters small{font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:450}
+.plate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:24px 19px}
+.plate-card{appearance:none;padding:0;border:1px solid var(--line);background:var(--paper);text-align:left;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:var(--fine-shadow)}
+.plate-card:hover{border-color:var(--strong-line);box-shadow:0 6px 20px #193f7410;color:var(--accent)}
+.plate-thumb{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--figure-mat);position:relative}
+.plate-thumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.plate-caption{padding:14px 15px;display:grid;gap:6px;width:100%;line-height:1.5;overflow-wrap:anywhere}
+.plate-caption strong{font-size:.96rem;font-weight:625}
+.plate-caption small{font-size:.8rem;color:var(--muted)}
+.plate-pages{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.94rem}
+.plate-pages a{display:inline-flex;padding:8px 15px;background:var(--surface);border-radius:10px;text-decoration:none;font-weight:550}
+.plate-pages a:hover{background:var(--selection)}
+.plate-pages>span:empty{width:5rem}
+.atlas-plate{--plate-pad:18px;border-radius:18px;box-shadow:0 2px 5px #13335905,0 7px 24px #13335907;min-width:0}
+.plate-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;padding:14px var(--plate-pad);font-size:.82rem;line-height:1.55}
+.plate-meta svg{flex:none;color:var(--accent)}
+.plate-meta span:first-of-type{font-weight:600;color:var(--ink)}
+.plate-meta span+span{color:var(--muted);font-size:.79rem;background:var(--surface);padding:2px 8px;border-radius:6px;margin-inline-start:auto}
+.atlas-plate .figure-preview{position:relative;width:calc(100% - 2 * var(--plate-pad));margin:0 var(--plate-pad);border-radius:10px;overflow:hidden}
+.atlas-plate .figure-preview:after{display:none}
+.atlas-plate .figure-preview img{width:100%;height:auto;max-height:min(46vh,25rem);object-fit:contain}
+.atlas-plate .figure-preview:hover{box-shadow:0 0 0 2px var(--accent)}
+.atlas-plate:not(.enlarged) figcaption{border:0;padding:14px var(--plate-pad) 0;gap:8px;line-height:1.62}
+.atlas-plate figcaption strong{font-size:1rem}
+.atlas-plate figcaption p:not(.figure-kind){color:var(--ink);font-size:.92rem}
+.atlas-plate .figure-labels span{background:var(--surface);border-radius:6px;padding:4px 8px;line-height:1.6}
+.atlas-plate .plate-credit{font-size:.785rem;line-height:1.6;overflow-wrap:anywhere}
+.plate-credit a{color:var(--muted);text-decoration-color:var(--line)}
+.plate-credit a:hover{color:var(--accent);text-decoration:underline}
+.plate-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0;margin-top:6px;flex-wrap:wrap}
+.plate-tools :is(button,a){display:inline-flex;gap:7px;align-items:center;min-height:42px;background:none;border:0;padding:0;color:var(--accent);text-decoration:none;font-size:.87rem;font-weight:550}
+.plate-tools :is(button,a):hover{text-decoration:underline}
+.plate-tools svg{width:17px}
+.plate-profiles{display:flex;gap:6px 14px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);margin-top:8px;font-size:.875rem}
+.plate-profiles b{flex-basis:100%}
+.plate-profiles a{text-decoration:none;overflow-wrap:anywhere}
+.plate-profiles a:hover{text-decoration:underline}
+body:has(#dialog[open] .lightstage){overflow:hidden}
+#dialog:has(.lightstage){width:min(75rem,96vw);max-width:none;max-height:94dvh;padding:0;border:none;border-radius:19px;overscroll-behavior:contain;box-shadow:0 26px 85px #0004}
+#dialog:has(.lightstage)::backdrop{background:rgb(7 18 38 / 72%)}
+#dialog:has(.lightstage) .dialog-head{padding:15px 22px;margin:0;align-items:center;position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+#dialog:has(.lightstage) .dialog-head h2{font-size:1.12rem;line-height:1.42}
+#dialog:has(.lightstage) .dialog-head button{flex:none}
+#dialog .atlas-plate.enlarged{width:100%;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);border-radius:0;align-items:start;box-shadow:none}
+#dialog .atlas-plate.enlarged figcaption{padding:22px;align-content:start;border:none;gap:14px;overflow:auto;max-height:min(76dvh,800px)}
+#dialog .plate-meta{padding:0;justify-content:flex-start}
+#dialog .plate-meta span+span{margin-inline-start:0}
+.lightstage{background:#101a29;overflow:hidden;min-width:0;position:relative}
+.light-window{height:clamp(230px,65dvh,710px);overflow:auto;scrollbar-color:#66758b #152039;overscroll-behavior:contain;cursor:zoom-in}
+.light-window:focus-visible{outline-offset:-3px;outline-color:#98baff}
+.light-window[data-zoomed=true]{cursor:grab}.light-window[data-zoomed=true]:active{cursor:grabbing}
+.light-frame{width:100%;height:100%;position:relative}
+#dialog .light-frame img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.light-controls,.light-controls>div{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
+.light-controls{padding:11px 14px;gap:8px 16px;color:white;border-top:1px solid #ffffff1f;background:#172438;font-size:.86rem;font-variant-numeric:tabular-nums}
+.light-controls>div+div{margin-left:auto}
+.light-controls button{color:white;background:#2a3a50;border:1px solid #ffffff1a;border-radius:9px;display:grid;place-items:center;width:40px;height:40px;padding:0}
+.light-controls button:hover{background:#41536e}.light-controls output{min-width:54px;text-align:center}
+.light-controls button:focus-visible{outline-color:#a6caff}
+@media(max-width:960px){
+ #dialog .atlas-plate.enlarged{display:block}
+ #dialog .atlas-plate.enlarged figcaption{max-height:none;padding:16px 20px;gap:10px}
+ .light-window{height:clamp(190px,48dvh,520px)}
+ .home-atlas-links{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:620px){
+ .plate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .plate-caption{padding:10px;gap:5px}.plate-caption strong{font-size:.88rem}
+ .plate-caption small{font-size:.755rem}.plate-filters{gap:6px;margin:14px 0}
+ .plate-filters .chip{font-size:.82rem;padding-inline:9px;gap:5px}
+ .atlas-plate{--plate-pad:14px}
+ #dialog:has(.lightstage){width:100vw;max-height:100dvh;border-radius:12px}
+ #dialog:has(.lightstage) .dialog-head{padding:11px 13px}
+ #dialog:has(.lightstage) .dialog-head h2{font-size:.96rem}
+ .light-controls{padding:9px 6px;gap:6px}.light-controls>div{gap:4px}
+ .light-controls button{width:36px;height:39px}.light-controls output{min-width:40px}
+ .light-controls>div+div{margin-left:0}
+}
+/* Profile headers, reading columns and clinical content */
+@media screen {
+ .detail-head.page-head{padding:23px 26px;background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--selection) 38%,var(--paper)));border-radius:18px;margin-bottom:15px;gap:18px}
+ .detail-head .record-title{display:flex;gap:20px;align-items:center;min-width:0;flex-direction:row}
+ .record-title>.overview-icon{flex:none;width:66px;height:66px;border-radius:20px;box-shadow:0 1px 2px #18325b0b}
+ .record-title>.overview-icon::before{width:38px;height:38px}
+ .record-heading{display:flex;flex-direction:column;min-width:0;gap:4px}
+ .page-head .record-heading .profile-lineage{margin:0;color:var(--muted);font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
+ .detail-head .record-heading h1{margin:0;line-height:1.3;font-size:clamp(1.52rem,2.15vw,2rem);text-wrap:pretty;overflow-wrap:anywhere}
+ .detail-head .record-heading h1 .atlas-latin{font-size:1.12rem;margin-top:4px;line-height:1.45;color:var(--muted);font-weight:400}
+ .detail-head .actions{gap:8px;align-self:center}
+ .detail-head .actions .button{padding:8px 12px;min-height:40px;font-size:.865rem;gap:7px;background:var(--paper);border-color:var(--line);box-shadow:var(--fine-shadow)}
+ .detail-head .actions .plate-link{color:var(--accent)}
+ .detail-head .actions .button:hover{border-color:var(--strong-line)}
+ .detail-head .actions [aria-pressed=true]{background:var(--action);color:var(--on-action)}
+ .quick-profile .profile-tabbar{gap:4px 8px;align-items:stretch;border-color:var(--line)}
+ .quick-profile .profile-tabbar>a{padding-inline:15px;position:relative;min-height:48px;border:0;justify-content:center;text-align:center}
+ .quick-profile .profile-tabbar>a[aria-current=page]:after{content:"";height:3px;position:absolute;inset-inline:12px;bottom:-1px;background:var(--accent);border-radius:4px}
+ .quick-profile .profile-tabbar>a:hover{background:var(--surface);border-radius:9px}
+ .quick-profile .organism-reading{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);grid-template-rows:auto;column-gap:clamp(23px,3vw,42px);margin-top:26px}
+ .quick-profile .organism-visual{grid-row:1}
+ .organism-visual.method-visual{gap:22px}
+ .quick-profile .quick-pane{min-width:0}
+ .quick-profile .quick-pane h2,.strain-reference h2,.method-subsection h3,.method-category h3,.clinical-drugs h2{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:1.13rem;font-weight:650;line-height:1.5;margin-bottom:12px}
+ :is(.quick-profile .quick-pane,.strain-reference) h2:before,.method-subsection h3:before{content:"";width:4px;height:1.02em;flex:none;background:var(--accent);border-radius:3px;margin-top:.23em}
+ .text-reading{max-width:62rem}
+ .text-reading .quick-pane>p,.quick-pane .profile-question{font-size:1.02rem;line-height:1.85;max-width:80ch}
+ .quick-pane .profile-question{font-weight:600;color:var(--ink);margin-bottom:16px}
+ .quick-pane>.facts,.quick-pane .facts,.study-content .facts,.reference-extras .facts{max-width:none;margin-top:10px}
+ .quick-pane .facts>div,.study-content .facts>div,.reference-extras .facts>div{grid-template-columns:minmax(7.4rem,25%) minmax(0,1fr);align-items:baseline;gap:18px;padding-block:15px}
+ .quick-pane .facts>div:first-child{padding-top:5px}
+ .quick-pane .facts dt,.study-content .facts dt,.reference-extras .facts dt{color:var(--muted);font-weight:580;line-height:1.62;font-size:.91rem;overflow-wrap:anywhere}
+ .quick-pane .facts dd,.study-content .facts dd,.reference-extras .facts dd,html[lang=zh-CN] .quick-profile .facts dd{font-size:.98rem;line-height:1.8;text-wrap:pretty;max-width:76ch;overflow-wrap:anywhere}
+ .quick-pane .facts>div+div,.study-content .facts>div+div{border-top:1px solid var(--line)}
+ .quick-profile[data-view=clinical] .quick-pane>.facts dt,.identification-summary>.facts dt{color:var(--accent);font-weight:620}
+ .quick-profile[data-view=clinical] .quick-pane>.facts>div{padding-block:16px}
+ .quick-profile[data-view=clinical] .quick-pane>.facts>div:first-child{padding-top:4px}
+ .specimen-quality,.study-note,.common-drug-note,.method-practice,.quick-profile .rv-proof{border-radius:12px;padding:16px 18px;line-height:1.75;background:var(--surface);border:none}
+ .quick-profile .rv-proof{background:none;border:1px solid var(--line);margin-top:18px;padding:13px 16px;gap:6px}
+ .specimen-quality h3,.quick-pane .method-practice h2{color:var(--ink);font-size:.95rem;margin-bottom:8px}
+ .specimen-quality ul{padding-inline-start:19px;font-size:.92rem}
+ .specimen-quality li+li{margin-top:7px}
+ .specimen-quality li::marker,.ast-reading li::marker{color:var(--accent)}
+ .specimen-quality p{margin-top:7px;font-size:.85rem}
+ .quick-pane .specimen-quality h3,.profile-notes summary,.quick-pane .plate-meta{line-height:1.5}
+ .quick-pane .specimen-quality h3:before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-right:.55em;vertical-align:.07em}
+ .common-drugs .facts>div{grid-template-columns:minmax(0,1fr);gap:5px;padding-block:13px}
+ .common-drugs .facts dt{font-weight:620;color:var(--accent)}
+ .common-drug-note,.study-note{font-size:.905rem;color:var(--ink);border-left:3px solid var(--strong-line);border-radius:0 10px 10px 0}
+ .common-drugs{margin-bottom:28px}
+ .quick-pane .profile-related{margin-top:14px}
+ .quick-pane .profile-related a:not(.chip){font-weight:550;text-underline-offset:4px}
+ .quick-pane .chip,.rv-topic .chip{background:var(--paper);border:1px solid var(--line);font-size:.85rem;color:var(--accent);border-radius:8px;padding:7px 10px}
+ .quick-pane .chip:hover{background:var(--hover);border-color:var(--strong-line)}
+ .chip,.button{overflow-wrap:anywhere}
+ .identification-context{display:grid;gap:24px;margin-bottom:25px}
+ .identification-context>.study-section{padding:0;border:0}
+ .identification-context .taxonomy-ranks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;padding:1px;border-radius:13px;overflow:hidden;background:var(--line)}
+ .taxonomy-ranks>div{padding:12px 15px;background:var(--paper);overflow-wrap:anywhere}
+ .taxonomy-ranks>div:last-child:nth-child(odd){grid-column:1/-1}
+ .taxonomy-ranks dt{font-size:.8rem;color:var(--muted);margin-bottom:3px}
+ .taxonomy-ranks dd{font-size:.95rem;font-weight:550;line-height:1.6}
+ .identification-context .muted{font-size:.89rem;margin-top:10px}
+ #study-culture-conditions>p{background:var(--surface);padding:14px 17px;border-radius:12px;font-size:.95rem;line-height:1.75}
+ #study-culture-conditions strong{color:var(--accent)}
+ .profile-notes{margin:26px 0 0;min-width:0}
+ .profile-notes>.profile-disclosure,.quick-pane>.profile-disclosure,.reference-extras>.profile-disclosure{border:1px solid var(--line);border-radius:12px;margin-top:10px}
+ :is(.profile-notes,.quick-pane,.reference-extras)>.profile-disclosure>summary{padding-inline:17px;min-height:50px;border-radius:11px;font-weight:580}
+ :is(.profile-notes,.quick-pane,.reference-extras)>.profile-disclosure[open]>summary{background:var(--surface);color:var(--accent);border-radius:11px 11px 0 0}
+ :is(.profile-notes,.quick-pane,.reference-extras)>.profile-disclosure>:not(summary){margin:16px 18px 19px}
+ .quick-profile .rv-inline{gap:10px 20px;border:none;padding:0;margin-top:18px}
+ .quick-profile .rv-inline h2{font-size:.9rem;font-weight:550}
+ .quick-profile .rv-inline .rv-related{gap:8px 17px}
+ .rv-inline .rv-glance{margin-top:0}
+ .quick-profile .rv-compare{border-top:1px solid var(--line)}
+ .strain-reference{border-top:1px solid var(--line);padding-top:23px;margin-top:12px}
+ .strain-reference .section-head h2{margin:0}
+ .strain-reference .reference-accessions strong,.reference-evidence code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;color:var(--accent);letter-spacing:0}
+ .reference-evidence code{background:var(--surface);border-radius:6px;padding:2px 7px}
+ .ast-reference .reference-sources{font-size:.8rem;gap:5px;margin:15px 0}
+ .source-list li{line-height:1.6}
+ .source-list li a,.library-list .panel a{color:var(--accent);font-weight:540;text-decoration:none}
+ .source-list li a:hover,.library-list .panel a:hover{text-decoration:underline}
+ .study-section>.source-list:not(.chapter-links){counter-reset:reference;gap:0}
+ .study-section>.source-list:not(.chapter-links)>li{position:relative;padding:12px 0 12px 42px;counter-increment:reference;font-size:.93rem}
+ .study-section>.source-list:not(.chapter-links)>li:before{content:counter(reference,decimal-leading-zero);position:absolute;top:13px;left:0;color:var(--muted);font-size:.81rem;font-variant-numeric:tabular-nums}
+ .study-section>.source-list>li+li{border-top:1px solid var(--line)}
+ .source-list small{margin-top:3px}
+ .library-list .panel{padding-block:18px;align-items:baseline}
+ .panel .meta{display:inline-block;margin-top:5px}
+ .quick-profile .table-scroll,.quick-pane .catalog-list,.strain-reference .table-scroll{margin:15px 0 20px}
+ .table-scroll :is(th,td){padding:14px 16px;vertical-align:top;line-height:1.7}
+ .table-scroll thead th{background:var(--surface);color:var(--muted);font-size:.86rem;font-weight:620}
+ .table-scroll tbody th{font-size:.93rem;color:var(--ink)}
+ .table-scroll tbody td{font-size:.935rem}
+ .table-scroll tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface) 40%,var(--paper))}
+ .table-scroll tbody tr:hover{background:var(--hover)}
+ .table-scroll tbody tr>*+*{border-inline-start:1px solid var(--line)}
+ .reference-page .catalog-row,.text-reading .catalog-row{min-height:58px;padding:14px 16px}
+ .reference-page .catalog-row strong,.text-reading .catalog-row strong{line-height:1.56;font-weight:590;color:var(--ink)}
+ .reference-page .catalog-row:hover strong,.text-reading .catalog-row:hover strong{color:var(--accent)}
+ .catalog-row>span,.quick-answers span{line-height:1.65}
+ .method-category .section-head{margin-top:15px}
+ .method-guide,.method-subsection{padding-top:12px}
+ .method-category .reference-description,.antibiotic-intro{line-height:1.75;max-width:79ch}
+ .antibiotic-search-fields{padding:6px;border-radius:12px;background:var(--surface)}
+ .antibiotic-search input{border-color:transparent}
+ .ast-figure{margin:18px 0;border-radius:14px}
+ .ast-figure-panel{gap:22px;padding:24px 15px}
+ .ast-figure figcaption{line-height:1.7;padding:13px 16px}
+ .ast-figure-mark,.ast-flow li{box-shadow:0 2px 5px #14284a0a}
+ .pipeline{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));counter-reset:stage;gap:15px;margin-block:19px}
+ .pipeline li{counter-increment:stage;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.7}
+ .pipeline li:before{content:counter(stage,decimal-leading-zero);display:inline-grid;place-items:center;width:33px;height:32px;border-radius:9px;font-size:.85rem;font-weight:650;margin-bottom:13px;color:var(--accent);background:var(--selection)}
+ .pipeline li .meta{margin-bottom:7px;font-size:.8rem}
+ .pipeline li h3{font-size:1rem;line-height:1.5}
+ .pipeline li p{margin-bottom:12px;line-height:1.8}
+ .pipeline li .chip{margin:3px 4px 0 0}
+}
+@media screen and (min-width:61.01rem){
+ .organism-reading>.organism-visual:not(.method-visual){position:sticky;top:calc(var(--toolbar-height) + 18px);align-self:start}
+ .quick-pane .method-practice:has(.table-scroll){background:transparent;padding:0}
+}
+@media screen and (max-width:72rem){
+ .quick-profile .organism-reading{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:24px}
+ .organism-reading .quick-pane .facts>div{grid-template-columns:1fr;gap:5px}
+ .quick-profile .detail-head{padding:18px}
+ .record-title>.overview-icon{width:52px;height:52px;border-radius:15px}
+ .record-title>.overview-icon:before{width:31px;height:31px}
+ .detail-head .record-title{gap:15px}
+ .plate-meta span+span{margin-inline-start:0}
+ .quick-pane .method-practice:has(.table-scroll){padding:0;background:none}
+}
+@media screen and (max-width:61rem){
+ .quick-profile .organism-visual{max-width:100%}
+ .organism-visual .atlas-plate:not(.enlarged){display:grid;grid-template-columns:43% minmax(0,1fr);padding-bottom:16px}
+ .organism-visual .atlas-plate>.plate-meta{grid-column:1/-1}
+ .organism-visual .atlas-plate .figure-preview{align-self:start}
+ .organism-visual .atlas-plate figcaption{padding:0 16px 0 0;align-content:start}
+ .quick-profile .organism-reading{gap:22px}
+ .quick-profile .profile-tabbar>a{padding-inline:10px}
+ .quick-profile .profile-tabbar>a[aria-current=page]:after{inset-inline:7px}
+ .detail-head.page-head{padding:17px;flex-wrap:wrap;align-items:flex-start;gap:12px}
+ .detail-head .actions .button{min-height:39px}
+}
+@media screen and (max-width:44rem){
+ .detail-head.page-head{padding:16px;gap:13px}
+ .detail-head .record-title{gap:12px;align-items:flex-start}
+ .detail-head .record-heading h1{font-size:1.36rem;line-height:1.35}
+ .detail-head .record-heading h1 .atlas-latin{font-size:1rem}
+ .page-head .record-heading .profile-lineage{font-size:.78rem}
+ .record-title>.overview-icon{width:38px;height:38px;border-radius:11px}
+ .record-title>.overview-icon:before{width:24px;height:24px}
+ .detail-head .actions{padding-inline-start:50px}
+ .quick-profile .profile-tabbar{gap:2px 8px}
+ .quick-profile .profile-tabbar>a{padding-inline:5px;min-height:44px;font-size:.91rem}
+ .quick-profile .profile-tabbar>a[aria-current=page]:after{inset-inline:4px}
+ .quick-profile .organism-reading,.quick-profile .text-reading>.quick-pane{margin-top:18px}
+ .quick-profile .quick-pane h2,.strain-reference h2{font-size:1.07rem}
+ .quick-pane .facts>div,.profile-notes .facts>div,.reference-extras .facts>div,.study-content .facts>div,.quick-profile[data-view=clinical] .quick-pane>.facts>div{grid-template-columns:minmax(0,1fr);gap:5px;padding-block:12px}
+ .quick-pane .facts dd,html[lang=zh-CN] .quick-profile .facts dd{line-height:1.75;font-size:.96rem}
+ .taxonomy-ranks>div{padding:10px}
+ .taxonomy-ranks dd{font-size:.88rem}
+ .organism-visual .atlas-plate:not(.enlarged){display:block;padding:0}
+ .organism-visual .atlas-plate figcaption{padding:13px var(--plate-pad) 0}
+ .profile-notes>.profile-disclosure>:not(summary),.quick-pane>.profile-disclosure>:not(summary){margin:12px}
+ .specimen-quality,.common-drug-note,.study-note,.method-practice{padding:13px}
+ .study-section>.source-list:not(.chapter-links)>li{padding-inline-start:29px}
+ .pipeline{grid-template-columns:minmax(0,1fr)}
+ .ast-flow{flex-direction:column;align-items:stretch;gap:15px}
+ .ast-flow li{max-width:none}
+ .ast-flow li+li{margin-inline:0}
+ .ast-flow li+li:before{inset:auto auto 100% 50%;width:1px;height:16px}
+}
+@media screen and (max-width:650px){
+ /* Preserve the row subject and every column heading when stacking long tables. */
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) :is(table,tbody,tr,td,th){display:block;text-align:start;max-width:100%;min-width:0;width:100%}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) tbody tr{padding:14px}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) tbody tr+tr{border-top:1px solid var(--line)}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) tbody :is(td,th){padding:0;border:0;line-height:1.65}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) tbody th{font-weight:650;color:var(--accent)}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) td[data-column]{margin-top:10px}
+ .table-scroll:not(.rv-topic *,.rv-compare *,.rv-inline *) td[data-column]:before{content:attr(data-column);display:block;font-weight:600;color:var(--muted);font-size:.8rem;margin-bottom:4px}
+ .rv-topic .table-scroll tbody tr>*+*,.rv-compare .table-scroll tbody tr>*+*{border-inline-start:0}
+}
+@media screen and (max-width:360px){
+ .detail-head .record-title>.overview-icon{display:none}
+ .detail-head .actions{padding:0}
+ .plate-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.plate-tools,.plate-link,.plate-filters,.plate-search,.plate-pages,.home-atlas-links,.record-title>.overview-icon{display:none}.atlas-plate{break-inside:avoid;box-shadow:none}}
+@media screen{
+ .detail-head>div.record-title:first-child{flex-direction:row}
+ .quick-profile .text-reading .quick-pane>.facts{max-width:100%}
+ .plate-card:focus-visible{outline-offset:3px}
+ .plate-card .plate-thumb img[data-plate],.atlas-plate .figure-preview img[data-plate]{color:transparent}
+ .plate-card .plate-thumb:has(img[data-plate]):before,.atlas-plate .figure-preview:has(img[data-plate]):before{content:"";width:24px;height:24px;position:absolute;inset:0;margin:auto;border-radius:50%;border:3px solid var(--strong-line);border-top-color:var(--accent)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plate-thumb:has(img[data-plate]):before,.figure-preview:has(img[data-plate]):before{animation:atlas-load 1.1s linear infinite}
+ @keyframes atlas-load{to{transform:rotate(360deg)}}
+}
+
 </style>
 </head>
 <body>
@@ -1440,6 +1738,7 @@ a,button{ -webkit-tap-highlight-color:#2065d61c }
           <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">Overview</span></a>
           <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">Organisms</span></a>
           <div class="nav-tree" id="organism-tree"></div>
+          <a class="nav-row nav-link" href="#gallery" data-nav="gallery"><span class="nav-icon icon-gallery" aria-hidden="true"></span><span class="nav-label">Image gallery</span></a>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-clinical">
           <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">Laboratory reference</span></a>
@@ -1495,6 +1794,7 @@ a,button{ -webkit-tap-highlight-color:#2065d61c }
           <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">概览</span></a>
           <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">病原体目录</span></a>
           <div class="nav-tree" id="organism-tree"></div>
+          <a class="nav-row nav-link" href="#gallery" data-nav="gallery"><span class="nav-icon icon-gallery" aria-hidden="true"></span><span class="nav-label">医学图库</span></a>
         </section>
         <section class="nav-section" aria-labelledby="nav-heading-clinical">
           <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">检验参考</span></a>
@@ -1642,8 +1942,18 @@ function photoReader(){
  const cache=new Map(),source="plates.html";
  const embedded=document.getElementById("original-plates");
  const plates=embedded?JSON.parse(embedded.textContent):null;
- let archive;
- async function read(id){
+ let archive,probe;
+ // Request one plate first. Servers ignoring byte ranges should return the archive only once.
+ function read(id){
+   if(plates||archive)return readPlate(id);
+   if(!probe){
+      const first=readPlate(id);
+      probe=first.then(()=>true,()=>{probe=null;return false});
+      return first;
+   }
+   return probe.then(()=>readPlate(id));
+ }
+ async function readPlate(id){
    if(plates)return plates[id];
    const [first,last]=photoRanges[id];
    let data;
@@ -1777,6 +2087,149 @@ const atlasByLanguage = {"en":{"sources":{"guide":{"org":"IDSA / ASM","type":"Gu
 const reviewTopics=[{"id":"staph","group":"id","title":["葡萄球菌：凝固酶与鉴别","Staphylococci: coagulase and identification"],"summary":["玻片凝固酶阳性并不等同金黄色葡萄球菌。尤其应识别临床侵袭性强的路邓葡萄球菌。","A positive slide coagulase test does not by itself establish S. aureus. Recognize the potentially invasive S. lugdunensis."],"rows":[[["金黄色葡萄球菌","S. aureus"],["试管凝固酶通常阳性；玻片通常阳性；常见β溶血。","Tube coagulase typically positive; slide usually positive; often β-hemolytic."],["玻片检测凝集因子（结合型凝固酶相关表型），试管检测游离凝固酶；不能仅凭溶血判断。","Slide tests detect clumping factor; tube tests detect free coagulase. Hemolysis alone is not diagnostic."]],[["路邓葡萄球菌","S. lugdunensis"],["试管阴性；部分菌株玻片阳性；PYR+、ODC+。","Tube negative; slide may be positive; PYR+ and ODC+."],["可能引起侵袭性感染，包括心内膜炎；苯唑西林按金葡菌/路邓葡萄球菌适用标准解释，不可套用表皮葡萄球菌等其他凝固酶阴性葡萄球菌折点。","May cause invasive disease, including endocarditis; use the applicable oxacillin criteria for S. aureus/S. lugdunensis, not those for S. epidermidis or other CoNS."]],[["表皮葡萄球菌","S. epidermidis"],["试管、玻片通常阴性；一般不溶血。","Tube and slide typically negative; usually nonhemolytic."],["常见皮肤菌群；导管或植入物相关感染中也可为真病原体。","Common skin flora but can be a true pathogen in device-associated infections."]],[["PYR 与 ODC","PYR and ODC"],["PYR 阳性表示检出吡咯烷酮芳基酰胺酶活性。ODC 表示鸟氨酸脱羧酶。","A positive PYR test indicates pyrrolidonyl arylamidase activity. ODC stands for ornithine decarboxylase."],["PYR+/ODC+支持路邓葡萄球菌；异常表型用 MALDI-TOF 等确认。","PYR+/ODC+ supports S. lugdunensis; confirm atypical results using MALDI-TOF or other validated methods."]]],"case":["两套血培养分离同一种凝固酶阴性葡萄球菌，玻片阳性、试管阴性。能直接判为表皮葡萄球菌或污染吗？","Two blood culture sets yield the same coagulase-negative staphylococcus with slide positive and tube negative results. Can it be called S. epidermidis or contamination?"],"answer":["不能。结合 PYR、ODC、质谱鉴定与患者临床表现；特别需排查路邓葡萄球菌。两套独立培养同菌支持真实的细菌性血流感染，但仍需综合判断。","No. Integrate PYR, ODC, MALDI-TOF and clinical findings; consider S. lugdunensis. Concordant independent sets support true bacteremia but are not definitive."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["UK SMI ID 7 (2026)","https://www.rcpath.org/static/db5f13cb-53ca-4e9e-a0937b78b610d0ac/uk-smi-id-7i5-identification-of-staphylococcus-species-micrococcus-species-and-rothia-species-october-2026-pdf.pdf"],["S. lugdunensis review","https://journals.asm.org/doi/full/10.1128/cmr.00036-07"]],"links":["saureus","sepidermidis","slugdunensis","shaemolyticus","ssaprophyticus","coagulase","catalase","hemolysis","pyr-reaction","pyr-esculin","amino-acid-decarboxylase","blood"],"correct":1,"options":[["直接定为表皮葡萄球菌","Identify S. epidermidis immediately"],["复核菌种，结合独立采血与临床资料","Verify species, sampling and clinical context"],["玻片阳性足以确认金葡菌","Slide positivity confirms S. aureus"]]},{"id":"enterococcus","group":"id","title":["肠球菌：菌种、Van 型与协同","Enterococci: species, van types and synergy"],"summary":["把菌种固有耐药、获得性耐药、高水平氨基糖苷耐药分开判断。","Separate intrinsic resistance, acquired resistance and high-level aminoglycoside resistance."],"rows":[[["粪肠球菌／屎肠球菌","E. faecalis / E. faecium"],["常用阿拉伯糖：前者通常阴性，后者通常阳性；均通常无动力。","Arabinose usually negative in E. faecalis and positive in E. faecium; both generally nonmotile."],["生化结果非绝对；结合 MALDI-TOF 确认。","Biochemical results are not absolute; confirm by MALDI-TOF."]],[["鹑鸡肠球菌 / 铅黄肠球菌","E. gallinarum / E. casseliflavus"],["E. gallinarum 和 E. casseliflavus 通常有动力，后者常有黄色色素。","Usually motile; E. casseliflavus often has yellow pigment."],["vanC 相关固有表型常表现为万古霉素低水平耐药或敏感性降低，替考拉宁通常敏感。仍可能叠加获得性耐药。","Intrinsic vanC may confer reduced vancomycin susceptibility or low-level resistance, with usual teicoplanin susceptibility. Acquired resistance may coexist."]],[["VanA / VanB","VanA / VanB"],["VanA 获得性表型通常万古霉素、替考拉宁均耐药；VanB 通常万古霉素耐药而替考拉宁敏感。","Acquired VanA typically resists both vancomycin and teicoplanin; VanB usually resists vancomycin but remains teicoplanin susceptible."],["表型可有例外；必要时分子确认。","Phenotypic exceptions occur; molecular confirmation when indicated."]],[["头孢菌素／HLAR","Cephalosporins / HLAR"],["肠球菌对头孢菌素固有耐药；低水平氨基糖苷耐药与摄取不足等有关。","Enterococci are intrinsically resistant to cephalosporins; reduced uptake contributes to low-level aminoglycoside resistance."],["高水平庆大霉素或链霉素耐药试验评估特定协同潜力；HLGR 可使庆大霉素与细胞壁活性药物的协同失效。不能把高浓度试验解读为单药临床敏感。","High-level gentamicin or streptomycin tests assess specific synergy potential; HLGR can abolish gentamicin synergy with cell-wall-active agents. Do not interpret as single-agent susceptibility."]]],"case":["万古霉素 R、替考拉宁 S 的肠球菌，能直接判定为 VanA 吗？","An enterococcus is vancomycin R and teicoplanin S. Does this establish VanA?"],"answer":["不能。首先考虑 VanB 表型，同时根据菌种排查 VanC 等情况；必要时用基因检测确认。","No. Consider a VanB phenotype first, account for VanC according to species, and confirm genetically if needed."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["ASM: AST of Enterococci","https://journals.asm.org/doi/full/10.1128/jcm.00843-21"]],"links":["efaecalis","efaecium","pyr-reaction","pyr-esculin","esculin-hydrolysis","glycopeptides","aminoglycosides"],"correct":2,"options":[["确定为 VanA","Confirmed VanA"],["确定为 VanC","Confirmed VanC"],["考虑 VanB，结合菌种评估 VanC","Consider VanB and assess VanC by species"]]},{"id":"nonfermenters","group":"id","title":["非发酵菌：铜绿、鲍曼、嗜麦芽","Nonfermenters: Pseudomonas, Acinetobacter and Stenotrophomonas"],"summary":["氧化酶不是三者的唯一鉴别指标。结合动力、菌落、生化和现代鉴定，并评估定植。","Oxidase alone does not distinguish all three. Combine motility, colony features, biochemical tests and modern identification, and assess colonization."],"rows":[[["铜绿假单胞菌","P. aeruginosa"],["氧化酶+，有动力；可产生色素。","Oxidase positive, motile; may produce pigments."],["可存在外排泵、OprD缺失、AmpC及获得性碳青霉烯酶等。","Efflux, OprD loss, AmpC and acquired carbapenemases may contribute to resistance."]],[["鲍曼不动杆菌","A. baumannii"],["氧化酶−，无动力，常呈球杆菌。","Oxidase negative, nonmotile, often coccobacillary."],["碳青霉烯耐药常涉及 OXA 型酶；需结合菌种与当地流行病学。","Carbapenem resistance often involves OXA-type enzymes; consider species and local epidemiology."]],[["嗜麦芽窄食单胞菌","S. maltophilia"],["通常氧化酶−、有动力、赖氨酸脱羧酶+、DNase+。","Typically oxidase negative, motile, lysine decarboxylase positive and DNase positive."],["L1 为 B 类金属 β-内酰胺酶，可水解碳青霉烯；L2 为 A 类丝氨酸 β-内酰胺酶（头孢菌素酶），不是同类碳青霉烯酶。","L1 is a class B metallo-β-lactamase that hydrolyzes carbapenems; L2 is a class A serine β-lactamase (cephalosporinase), not an equivalent carbapenemase."]]],"case":["使用碳青霉烯期间痰培养出现嗜麦芽，是否直接证明需要治疗？","S. maltophilia is recovered from sputum during carbapenem exposure. Does it establish a need for treatment?"],"answer":["不。抗菌药选择压力可富集固有耐药菌。结合呼吸道标本质量、影像、临床症状和其他证据判断定植或感染。药敏仅使用有适用折点的药物。","No. Selection pressure may enrich intrinsically resistant bacteria. Assess specimen quality, imaging, symptoms and other evidence of infection versus colonization. Only interpret drugs with applicable breakpoints."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["IDSA AMR Guidance","https://www.idsociety.org/practice-guideline/amr-guidance/"],["NCBI: S. maltophilia","https://www.ncbi.nlm.nih.gov/books/NBK572123/"]],"links":["paeruginosa","abaumannii","smaltophilia","oxidase","respiratory"],"correct":0,"options":[["先判断定植与感染","Assess colonization versus infection"],["仅凭培养阳性确定肺炎","Diagnose pneumonia from culture alone"],["仅凭用药史确定污染","Infer contamination from exposure alone"]]},{"id":"proteus","group":"id","title":["变形杆菌：尿液碱化与结石","Proteus: urine alkalinization and stones"],"summary":["尿素酶水解的是尿素而不是尿酸；碱性尿和结晶只是提示，不能单独鉴定菌种。","Urease hydrolyzes urea, not uric acid. Alkaline urine and crystals suggest but do not establish identity."],"rows":[[["奇异变形杆菌","P. mirabilis"],["尿素酶+、苯丙氨酸脱氨酶+；常见迁徙生长；通常吲哚−、H₂S+。","Urease+, phenylalanine deaminase+; often swarming; typically indole−, H₂S+."],["尿素 → 氨 + 二氧化碳；氨引起尿液 pH 升高，促进磷酸铵镁及磷酸钙类结晶。","Urea → ammonia + carbon dioxide; ammonia elevates urinary pH, facilitating struvite and calcium phosphate crystallization."]],[["普通变形杆菌","P. vulgaris"],["通常吲哚+，尿素酶+，可迁徙。","Typically indole+, urease+, may swarm."],["吲哚有助鉴别，但需结合其他结果。","Indole helps differentiate, alongside other results."]],[["固有耐药","Intrinsic resistance"],["奇异变形杆菌对呋喃妥因、多黏菌素及四环素通常具有固有耐药。","P. mirabilis is intrinsically resistant to nitrofurantoin, polymyxins and tetracycline."],["出现反常敏感时，应复核菌种、方法、折点和报告规则。","Unexpected susceptible results require review of identity, method, breakpoints and reporting rules."]]],"case":["有尿路症状、尿液 pH 8.5、培养见迁徙菌落且尿素酶阳性；仪器给出呋喃妥因 S。如何处理？","A symptomatic patient has urine pH 8.5, swarming colonies and positive urease; the instrument calls nitrofurantoin S. What should be checked?"],"answer":["优先鉴别变形杆菌并确认菌种；若为奇异变形杆菌，不应将该反常 S 作为有效报告。结合临床评估结石等风险。","Prioritize identification of Proteus and confirm species. For P. mirabilis, do not release unexpected nitrofurantoin S as valid; consider clinical assessment for stones."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["Proteus and urinary tract infection","https://journals.asm.org/doi/full/10.1128/microbiolspec.uti-0017-2013"]],"links":["pmirabilis","pvulgaris","mmorganii","urease-reaction","phenylalanine-deaminase","indole-reaction","nitrofurans","polymyxins","urine"],"correct":1,"options":[["直接发布 S","Release S"],["确认菌种并复核固有耐药规则","Verify species and intrinsic resistance"],["以尿液 pH 确认种别","Identify species from urine pH"]]},{"id":"salmonella","group":"id","title":["沙门菌、志贺菌与变形杆菌","Salmonella, Shigella and Proteus"],"summary":["H₂S 只能缩小鉴别范围；触酶不是沙门菌与变形杆菌的可靠区分指标。","H₂S narrows the differential; catalase is not a reliable discriminator between Salmonella and Proteus."],"rows":[[["沙门菌","Salmonella"],["一般有动力、尿素酶−、多为H₂S+；存在例外。","Generally motile, urease negative and often H₂S positive; exceptions occur."],["不能凭普通生化鉴定就确定伤寒；需结合血清型、分子检测及参考实验室。","Routine biochemical tests do not establish S. Typhi; use serotyping, molecular testing or reference laboratory procedures."]],[["志贺菌","Shigella"],["无动力、尿素酶−、通常H₂S−。","Nonmotile, urease negative, typically H₂S negative."],["与部分大肠杆菌鉴别可能需要专门确认策略。","Distinguishing from certain E. coli may require dedicated confirmation."]],[["变形杆菌","Proteus"],["通常尿素酶+、苯丙氨酸脱氨酶+；可H₂S+、迁徙生长。","Usually urease and phenylalanine deaminase positive; may be H₂S positive with swarming."],["与沙门菌相比，尿素酶与脱氨酶更具鉴别价值。","Urease and deaminase are more useful discriminators from Salmonella."]],[["血清型与报告","Serotyping and reporting"],["O（菌体）、H（鞭毛）抗原；部分菌株有 Vi 荚膜抗原。","O (somatic), H (flagellar) antigens; some have Vi capsular antigen."],["按来源（肠道或肠外）、菌种及现行 CLSI 特殊表选择药物；不能照搬一般肠杆菌目折点。","Select agents using source (intestinal or extraintestinal), organism and current CLSI special tables; do not blindly use general Enterobacterales breakpoints."]]],"case":["血培养确认沙门菌，环丙沙星 MIC 0.25 µg/mL；同时头孢唑林、庆大霉素仪器显示 S。能按普通肠杆菌目报告吗？","Blood culture confirms Salmonella; ciprofloxacin MIC is 0.25 µg/mL, while cefazolin and gentamicin read S. Can general Enterobacterales rules be used?"],"answer":["不能。按 CLSI M100 Ed36 沙门菌环丙沙星专用折点，此值为 I；头孢唑林和氨基糖苷即使体外呈 S 也不应按临床敏感报告。按现行表和标本来源审核。","No. Under CLSI M100 Ed36 Salmonella-specific ciprofloxacin criteria this is I. Cefazolin and aminoglycosides should not be released as clinically susceptible even if apparently susceptible in vitro. Review current tables and source."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["CDC · Salmonella & Shigella","https://stacks.cdc.gov/view/cdc/56513/cdc_56513_DS1.pdf"]],"links":["salmonella-typhoidal","salmonella-nontyphoidal","shigella","pmirabilis","pvulgaris","tsi-profile","enteric-biochemistry","fluoroquinolones"],"correct":2,"options":[["按普通肠杆菌目发布","Use general Enterobacterales criteria"],["把所有药物改判 R","Change all calls to R"],["查专用折点，审核药物可报告性","Check specific breakpoints and reportability"]]},{"id":"haemophilus","group":"id","title":["嗜血杆菌：X/V 因子与 BLNAR","Haemophilus: X/V factors and BLNAR"],"summary":["X、V 是营养因子，不是蛋白质。巧克力琼脂的原理也不是简单地释放蛋白。","X and V are nutritional factors, not proteins. Chocolate agar does more than simply release proteins."],"rows":[[["流感嗜血杆菌","H. influenzae"],["需要 X（血红素）及 V（NAD 或 NADP）。","Requires X (hemin) and V (NAD or NADP)."],["加热血液有利于释放营养因子、灭活 NADase 等抑制因子。","Heating blood helps release nutrients and inactivate NADase and other inhibitors."]],[["副流感嗜血杆菌","H. parainfluenzae"],["一般仅需要 V 因子；不需要外源 X。","Generally requires V only, not exogenous X."],["用适当的 X/V 因子试验鉴别；注意接种携带营养因子对试验的干扰。","Use appropriate X/V testing; avoid nutrient carryover affecting results."]],[["卫星现象","Satellite phenomenon"],["金葡菌提供 V 因子；血琼脂中红细胞可提供 X。","S. aureus supplies V factor; blood agar erythrocytes can supply X."],["嗜血杆菌在辅助菌附近生长，不代表辅助菌同时合成两类因子。","Growth near the helper organism does not imply it synthesizes both factors."]],[["β-内酰胺酶 / BLNAR","β-lactamase / BLNAR"],["氨苄西林耐药可能由β-内酰胺酶（如TEM-1）或 ftsI/PBP3改变导致。BLNAR 指β-内酰胺酶阴性的氨苄西林耐药。","Ampicillin resistance may involve β-lactamase (e.g. TEM-1) or ftsI/PBP3 alterations. BLNAR denotes β-lactamase-negative ampicillin resistance."],["复核 BLNAR 后，查 M100 表 2E 的特别注释，重点核对阿莫西林/克拉维酸、氨苄西林/舒巴坦和头孢呋辛等。抑制剂无法恢复已改变的 PBP3。","For a verified BLNAR phenotype, check the M100 Table 2E comments on amoxicillin/clavulanate, ampicillin/sulbactam and cefuroxime, among others. Inhibitors cannot reverse altered PBP3."]]],"case":["流感嗜血杆菌 β-内酰胺酶阴性，氨苄西林 R，阿莫西林/克拉维酸显示 S。可以直接报告吗？","H. influenzae is β-lactamase negative, ampicillin R, amoxicillin/clavulanate S. Release directly?"],"answer":["不应直接报告。确认鉴定、药敏条件及结果后考虑 BLNAR；按现行 CLSI BLNAR 特别报告规则执行。","Do not release directly. Verify identity, AST conditions and result, consider BLNAR, and apply current CLSI BLNAR-specific rules."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["WHO: X and V factor test","https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/hq-amr/toolkit-of-standard-operating-procedures-for-bacteriology--mycology-and-antimicrobial-susceptibility-testing/final-sops/b34---x-and-v-factors-test.pdf"],["H. influenzae resistance review","https://pmc.ncbi.nlm.nih.gov/articles/PMC4468707/"]],"links":["hinfluenzae","hparainfluenzae","factor-dependence"],"correct":0,"options":[["先核实 BLNAR 表型及报告注释","Verify BLNAR phenotype and reporting comments"],["直接发布 S","Release S"],["酶阴性即氨苄西林敏感","Negative enzyme test implies ampicillin S"]]},{"id":"pneumococcus","group":"id","title":["肺炎链球菌：鉴别与感染部位折点","Pneumococcus: identification and site-specific breakpoints"],"summary":["同一个 MIC 在脑膜炎、非脑膜炎以及不同给药途径条件下可能有不同类别。","The same MIC may receive different categories by meningitis status and route of administration."],"rows":[[["肺炎链球菌","S. pneumoniae"],["常见矛头状双球菌、α溶血；奥普托欣通常敏感、胆汁溶菌阳性。","Typically lancet-shaped diplococci, α-hemolytic; optochin susceptible and bile soluble."],["异常表型需补充确认，培养常需血琼脂与适宜 CO₂。","Atypical phenotypes require confirmation; enriched blood agar and appropriate CO₂ commonly used."]],[["草绿色链球菌群","Viridans streptococci"],["常见α溶血；通常奥普托欣耐受、胆汁不溶。","Often α-hemolytic; usually optochin resistant and bile insoluble."],["与 S. mitis 群等近缘菌鉴别时需注意方法局限。","Recognize method limitations for close relatives such as the S. mitis group."]],[["青霉素耐药","Penicillin resistance"],["主要为改变的 PBP（可为嵌合 PBP），降低β-内酰胺亲和力。","Mainly altered PBPs (including mosaic PBPs), reducing β-lactam affinity."],["通常不是β-内酰胺酶介导。","Typically not β-lactamase mediated."]],[["MIC 示例（µg/mL）","MIC example (µg/mL)"],["青霉素 0.5：静脉脑膜炎 R、静脉非脑膜炎 S；头孢曲松 1：脑膜炎 I、非脑膜炎 S。","Penicillin 0.5: parenteral meningitis R, parenteral nonmeningitis S; ceftriaxone 1: meningitis I, nonmeningitis S."],["仅为 CLSI M100 Ed36 示例；口服青霉素另有折点，不可套用。","Illustrative CLSI M100 Ed36 examples only; oral penicillin uses distinct criteria."]]],"case":["脑脊液分离肺炎链球菌，青霉素 MIC 0.5、头孢曲松 MIC 1。两药均可判 S 吗？","CSF yields S. pneumoniae: penicillin MIC 0.5 and ceftriaxone MIC 1. Are both S?"],"answer":["不能。按脑膜炎折点分别为 R 和 I；如果是非脑膜炎并采用相应静脉给药折点，两者可为 S。","No. Meningitis criteria yield R and I respectively; with applicable parenteral nonmeningitis criteria, both can be S."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["CDC: Pneumococcal identification","https://stacks.cdc.gov/view/cdc/11632/cdc_11632_DS1.pdf"],["PBP resistance review","https://pubmed.ncbi.nlm.nih.gov/22393892/"]],"links":["spneumoniae","viridans-streptococci","optochin-bile","hemolysis","respiratory"],"correct":1,"options":[["两药均 S","Both S"],["青霉素 R、头孢曲松 I","Penicillin R, ceftriaxone I"],["两药均 R","Both R"]]},{"id":"esbl-ampc","group":"amr","title":["ESBL 与 AmpC：从表型到机制","ESBL versus AmpC: phenotype to mechanism"],"summary":["不同 β-内酰胺酶对底物、抑制剂与表达调控的差异，是判断异常药敏的核心。表型提示并不等同基因确证。","Substrate spectrum, inhibitors and expression regulation are central to interpreting AST patterns. Phenotypes suggest mechanisms but are not genotypic proof."],"rows":[[["分类与代表","Classification and examples"],["ESBL 常见 Ambler A 类：CTX-M、部分 TEM/SHV；AmpC 属 C 类，既可染色体编码也可质粒携带。","Common ESBLs are Ambler class A: CTX-M, some TEM/SHV; AmpC is class C, chromosomal or plasmid-mediated."],["注意 ESBL 为功能性概念；不能把全部 A 类酶称为 ESBL。","ESBL is a functional designation; not all class A enzymes are ESBLs."]],[["第三代头孢菌素","Third-generation cephalosporins"],["两者均可能使头孢曲松、头孢他啶等失效；不同酶底物谱有差异。","Both can compromise ceftriaxone or ceftazidime; substrate preference varies."],["CTX-M 可出现头孢曲松 R、头孢他啶 S；不能以一种三代头孢的结果证明或排除 ESBL。","CTX-M can yield ceftriaxone R and ceftazidime S; one cephalosporin result cannot prove or exclude ESBL."]],[["头孢西丁（头霉素）","Cefoxitin (cephamycin)"],["常见 ESBL 通常不能有效水解；AmpC 通常可以。","Common ESBLs generally do not hydrolyze it efficiently; AmpC generally can."],["头孢西丁 R 提示 AmpC 等，但通透性变化、其他机制也可造成；S 不能完全排除 AmpC。","Cefoxitin R suggests AmpC among other possibilities; permeability and other mechanisms can contribute. S does not fully exclude AmpC."]],[["克拉维酸与头孢吡肟","Clavulanate and cefepime"],["常见 A 类 ESBL 通常被克拉维酸抑制；AmpC 通常不受明显抑制。头孢吡肟对 AmpC 相对稳定，但 ESBL 可水解；两类酶均不能仅靠其 MIC 确证。","Common class A ESBLs are usually inhibited by clavulanate; AmpC generally is not. Cefepime is relatively stable to AmpC but can be hydrolyzed by ESBLs; MIC alone is not diagnostic."],["碳青霉烯通常对单独 ESBL/AmpC 稳定；合并膜孔蛋白缺失或其他酶时可能耐药。","Carbapenems are typically stable to ESBL/AmpC alone; porin loss or additional enzymes can result in resistance."]],[["诱导与去阻遏","Induction and derepression"],["阴沟肠杆菌复合群、产气克雷伯菌、弗氏柠檬酸杆菌有临床重要的可诱导染色体 ampC；暴露后可选择稳定去阻遏高表达亚群。","E. cloacae complex, K. aerogenes and C. freundii have clinically important inducible chromosomal ampC; exposure may select stably derepressed high-expression subpopulations."],["大肠杆菌染色体 ampC 通常缺乏 ampR 调控，不能简单套用典型诱导模型；可有启动子/衰减子变异或获得质粒 AmpC。","E. coli chromosomal ampC typically lacks ampR regulation; do not assume classical inducibility. Promoter/attenuator mutations or plasmid AmpC may occur."]],[["报告与确认","Reporting and confirmation"],["先按当前适用折点解释 MIC；按标准特别规则修订而非一律把 ESBL 的全部头孢判 R。","Interpret MIC by current applicable breakpoints; apply specified reporting rules rather than automatically making all cephalosporins R for ESBL."],["表型协同试验可辅助；分子检测选择靶基因并结合表达/调控证据，尤其在混合机制或结果矛盾时。","Phenotypic synergy tests may help; use targeted molecular tests and expression/regulatory evidence for mixed or discordant mechanisms."]],[["证据边界","Limits of inference"],["多种三代头孢均敏感，单凭一项二代头孢耐药，不能判定产 ESBL。先区分实测表型和机制推断。","Resistance to a single second-generation cephalosporin with susceptible third-generation agents does not establish an ESBL. Separate the measured phenotype from mechanism inference."],["耐药基因检出、转录水平、酶活性和 MIC 回答不同问题。连续分离株也可能不同源。","Gene detection, transcript abundance, enzyme activity and MIC address different questions. Sequential isolates may be unrelated."]],[["同属不同种","Species matters"],["弗氏柠檬酸杆菌和克氏柠檬酸杆菌不能共用同一套诱导风险判断。IDSA 2026 也将蜂房哈夫尼菌列为可考虑的中等风险种，临床证据较少。","C. freundii and C. koseri have different inducible AmpC risks. IDSA 2026 also considers H. alvei a potential moderate-risk organism, with limited clinical data."],["黏质沙雷菌、摩根摩根菌和普罗威登菌属发生临床显著 AmpC 高表达的概率较低，解释时仍需留意获得性机制。","S. marcescens, M. morganii and Providencia spp. are less prone to clinically significant AmpC overexpression. Acquired mechanisms remain possible."]]],"case":["阴沟肠杆菌复合群治疗前头孢曲松 S、后 R，头孢吡肟仍 S。如何区别与大肠杆菌类似结果？","E. cloacae complex changes from ceftriaxone S to R, with cefepime still S. How does this differ from a similar E. coli pattern?"],"answer":["肠杆菌复合群优先考虑诱导性 AmpC 与稳定去阻遏亚群选择；大肠杆菌不宜直接推断该模式，应同时考虑 CTX-M ESBL、质粒 AmpC、染色体 ampC 高表达等。进一步确认，不能根据药物代次或单一 MIC 定机制。头孢呋辛为第二代，头孢吡肟为第四代。","For E. cloacae complex prioritize inducible AmpC and selection of stably derepressed subpopulations. For E. coli consider CTX-M ESBL, plasmid AmpC and chromosomal ampC hyperexpression rather than assuming classical induction. Confirm further: drug generation or a single MIC does not establish mechanism. Cefuroxime is second generation; cefepime fourth."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["IDSA AMR Guidance","https://www.idsociety.org/practice-guideline/amr-guidance/"],["AmpC regulation review","https://pmc.ncbi.nlm.nih.gov/articles/PMC9491196/"]],"links":["ecoli","ecloacae","kaerogenes","cfreundii","ckoseri","kpneumoniae","koxytoca","smarcescens","hafnia","mmorganii","providencia","pmirabilis","beta-lactams","enteric-biochemistry","resistance-markers"],"correct":2,"options":[["两者均已证实 ESBL","ESBL proven in both"],["两者均为典型诱导型 AmpC","Classical inducible AmpC in both"],["按菌种区分机制，现有证据尚不足以确证","Assess species-specific risks. Mechanism remains unconfirmed"]]},{"id":"carbapenemases","group":"amr","title":["碳青霉烯酶及非产酶耐药","Carbapenemases and non-carbapenemase resistance"],"summary":["碳青霉烯耐药表型与产碳青霉烯酶不是同义词；需对机制进行确认。","Carbapenem resistance and carbapenemase production are not synonymous; confirmation is needed."],"rows":[[["A 类：KPC","Class A: KPC"],["丝氨酸碳青霉烯酶。","Serine carbapenemase."],["可用经过验证的产酶表型/分子方法识别。","Identify with validated phenotypic or molecular methods."]],[["B 类：NDM、VIM、IMP","Class B: NDM, VIM, IMP"],["锌依赖金属β-内酰胺酶；自身通常不水解氨曲南，但共存 ESBL/AmpC 可使其耐药。","Zinc-dependent metallo-β-lactamases; aztreonam is generally stable to them alone, but coexisting ESBL/AmpC can confer resistance."],["mCIM/eCIM 等使用条件及局限应查对应 CLSI 指南。","Check applicable CLSI conditions and limitations for mCIM/eCIM."]],[["D 类：OXA-48-like","Class D: OXA-48-like"],["丝氨酸酶；部分产酶菌头孢表现相对敏感。","Serine enzymes; some producers may appear relatively susceptible to cephalosporins."],["并非所有 OXA 酶均为碳青霉烯酶；菌种和具体变体重要。","Not all OXA enzymes are carbapenemases; organism and specific variant matter."]],[["非产酶耐药","Non-carbapenemase resistance"],["ESBL/AmpC 与膜通透性下降等机制组合可导致耐药。","ESBL/AmpC plus reduced permeability and other mechanisms may confer resistance."],["区分 CPE/CPO 与仅表型耐药，关系到感染防控、流行病学和进一步验证。","Distinguishing CPE/CPO from phenotypic resistance informs infection control, epidemiology and further testing."]]],"case":["某肠杆菌目菌株厄他培南 R。能直接称为产 KPC 菌吗？","An Enterobacterales isolate is ertapenem R. Is it necessarily KPC-producing?"],"answer":["不能。根据鉴定、完整药敏表型、适用的酶活性检测或分子检测确认产酶及类型。","No. Use species identification, complete AST phenotype and applicable enzyme-activity or molecular testing to confirm production and type."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["IDSA AMR Guidance","https://www.idsociety.org/practice-guideline/amr-guidance/"]],"links":["ecoli","ecloacae","kpneumoniae","kaerogenes","cfreundii","paeruginosa","abaumannii","beta-lactams","resistance-markers"],"correct":0,"options":[["表型不能确定具体酶型","Phenotype cannot identify a specific enzyme"],["确定为 KPC","Confirmed KPC"],["确定为 NDM","Confirmed NDM"]]},{"id":"mrsa","group":"amr","title":["MRSA 与 D-test：从原始结果到报告","MRSA and D-test: from raw results to reporting"],"summary":["BMD 也有测量不确定性；同一菌种存在不一致表型时应调查，而不是任意选一个结果。","BMD has measurement uncertainty. Investigate discordant phenotypes rather than arbitrarily choosing one result."],"rows":[[["mecA / mecC 与 PBP2a","mecA / mecC and PBP2a"],["编码低亲和力 PBP 相关耐药机制；不同菌群解释规则不完全相同。","Low-affinity PBP-mediated resistance; interpretive rules differ among species groups."],["符合适用标准的 mecA 或 PBP2a 确证阳性等结果支持甲氧西林耐药；考虑 mecC 检测覆盖范围。","Applicable confirmed mecA or PBP2a positivity supports methicillin resistance; consider assay coverage of mecC."]],[["头孢西丁 vs 苯唑西林","Cefoxitin vs oxacillin"],["头孢西丁常更强诱导 mecA 表达，纸片终点较清晰。异质性耐药可造成低水平或不一致表型。","Cefoxitin often induces mecA more strongly and yields clearer disk endpoints; heterogeneous resistance can produce low-level or discordant phenotypes."],["以适用 CLSI 菌种与方法规则核对，复核纯度、接种量、培养条件及质控。","Use organism- and method-specific CLSI rules; review purity, inoculum, incubation and QC."]],[["β-内酰胺类报告","β-lactam reporting"],["确认 MRSA 后，常规 β-内酰胺类如头孢唑林按耐药规则处理。头孢洛林有独立折点。","For confirmed MRSA, conventional β-lactams such as cefazolin are handled as resistant; ceftaroline has its own criteria."],["不能因为某常规头孢的仪器 MIC 低就直接报告 S；有独立适用折点的抗 MRSA 药需单独检测解释。","A low automated MIC does not justify S for conventional cephalosporins; anti-MRSA agents with applicable independent criteria require separate testing and interpretation."]],[["D-test","D-test"],["红霉素 R、克林霉素表面 S 时，D 形抑菌圈提示诱导型 MLSB 耐药。erm 介导 23S rRNA 甲基化。","Erythromycin R with apparent clindamycin S and a D-shaped zone indicates inducible MLSB resistance. erm mediates 23S rRNA methylation."],["D-test 阳性时，按适用规则将克林霉素报告为 R；不是一般意义上的事后随意改结果。","Report clindamycin R for D-test-positive isolates under applicable rules; not arbitrary editing of results."]]],"case":["金葡菌头孢西丁 R、mecA 阳性，苯唑西林 MIC 较低，头孢唑林 S，D-test 阳性。审核哪些结果？","S. aureus: cefoxitin R, mecA positive, low oxacillin MIC, cefazolin S and D-test positive. What should be reviewed?"],"answer":["确认菌种及检测后按 MRSA 规则，头孢唑林不能报 S，克林霉素报 R；头孢洛林不能自动判 R，应独立检测解释。保留原始 MIC 和审核记录。","After confirming identity and testing, apply MRSA rules: do not report cefazolin S; report clindamycin R. Ceftaroline is not automatically R; test and interpret independently. Retain raw MIC and review records."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["CDC: Laboratory testing for MRSA","https://www.cdc.gov/mrsa/php/laboratories/"],["Inducible clindamycin resistance","https://pmc.ncbi.nlm.nih.gov/articles/PMC3627176/"]],"links":["saureus","clinda-induction","lincosamides","macrolides","beta-lactams","resistance-markers"],"correct":1,"options":[["按最低 MIC 选择结果","Use the lowest MIC"],["按 MRSA 和 D 试验规则审核，头孢洛林独立判读","Apply MRSA and D-test rules. Assess ceftaroline independently"],["全部头孢无条件改 R","Change all cephalosporins to R"]]},{"id":"specimens","group":"clinical","title":["标本、定植、污染与感染","Specimen, colonization, contamination and infection"],"summary":["培养阳性不是感染的同义词；报告和临床解释必须结合标本来源、采集质量及临床表现。","A positive culture is not synonymous with infection; interpret with source, collection quality and clinical findings."],"rows":[[["无症状菌尿","Asymptomatic bacteriuria"],["无可归因的尿路症状，即使菌量很高、白细胞增多，也不能自动定义为症状性 UTI。","Without attributable urinary symptoms, high bacterial counts or pyuria do not automatically establish symptomatic UTI."],["无症状菌尿与症状性 UTI 的判断标准不同；特殊人群的处理按临床指南。","ASB and symptomatic UTI use different criteria; management of special populations follows clinical guidance."]],[["症状性尿路感染","Symptomatic UTI"],["单一典型尿路病原体在有症状患者的合格标本中，较低菌落计数也可能有意义。","Lower counts of a single typical uropathogen in a good-quality specimen from a symptomatic patient may be meaningful."],["结合采样方式、菌种、抗菌药暴露、脓尿及实验室 SOP；不能统一套用 10⁵ CFU/mL。","Consider collection, organism, antimicrobial exposure, pyuria and laboratory SOP; do not apply 10⁵ CFU/mL universally."]],[["血培养 CoNS","Blood culture CoNS"],["两套独立采集检出同一菌、临床症状或植入物等增加真感染可能。","Same organism from independent sets, symptoms or implanted devices increase the likelihood of true infection."],["同时评估采样、瓶数、报阳时间与菌种，不能机械依赖任何单一指标。","Also assess collection, bottle pattern, time to positivity and species; no single metric is definitive."]],[["呼吸道定植","Respiratory colonization"],["痰中检出条件致病菌，尤其住院或器械相关患者，不一定是肺炎病原。","Recovery of opportunists from sputum, especially in hospitalized or device-associated patients, does not necessarily establish pneumonia."],["评估标本质量、革兰染色、影像及临床证据。","Evaluate specimen quality, Gram stain, imaging and clinical evidence."]]],"case":["无症状者清洁中段尿培养 E. coli ≥10⁵ CFU/mL；另一有典型尿路症状患者培养单一 E. coli 10³ CFU/mL。谁更可能存在症状性 UTI？","Asymptomatic clean-catch urine contains E. coli ≥10⁵ CFU/mL; another patient with typical urinary symptoms has pure E. coli at 10³ CFU/mL. Who more likely has symptomatic UTI?"],"answer":["后者具有更直接的症状证据；较低菌量不能排除感染。前者可能是无症状菌尿。两者都需结合采样质量、患者资料及适用标准。","The latter has more direct symptom evidence; lower counts do not exclude infection. The former may have ASB. Both require collection quality, patient context and appropriate criteria."],"refs":[["IDSA: Asymptomatic bacteriuria","https://www.idsociety.org/practice-guideline/asymptomatic-bacteriuria"],["AUA recurrent UTI guideline","https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/rUTI%20Update/rUTI%202025%20Unabridged%20Final.pdf"],["IDSA AMR Guidance","https://www.idsociety.org/practice-guideline/amr-guidance/"],["IDSA / ASM · Laboratory utilization","https://pubmed.ncbi.nlm.nih.gov/38442248/"]],"links":["ecoli","saureus","sepidermidis","slugdunensis","ssaprophyticus","paeruginosa","smaltophilia","abaumannii","efaecium","efaecalis","pmirabilis","urine","blood","respiratory","blood-culture"],"correct":2,"options":[["高计数者","The higher count"],["菌量能直接衡量严重度","Count alone measures severity"],["有典型症状者更符合，仍要结合标本质量","The symptomatic patient, accounting for specimen quality"]]},{"id":"ast-review","group":"ast","title":["AST 审核：MIC、折点与专家规则","AST review: MIC, breakpoints and expert rules"],"summary":["为自动化药敏和 IVD 研发建立独立的原始结果、解释结果、发布结果三层概念。","For automated AST and IVD development, distinguish raw measurements, interpreted categories and released results."],"rows":[[["1. 原始 MIC/抑菌圈","1. Raw MIC / zone"],["保存仪器原始读数、测试方法、菌种、药物、质控和测试条件。","Preserve instrument output, method, organism, drug, QC and conditions."],["存在稀释误差、异质性、混合菌、端点读取等因素；参比 BMD 不是绝对无误。","Dilution variation, heteroresistance, mixed cultures and endpoint reading can affect results; reference BMD is not infallible."]],[["2. 折点解释","2. Breakpoint interpretation"],["选定标准、版本、菌种/菌群、具体药物、方法及感染部位或给药条件。","Select standard, version, species/group, drug, method and site or dosing conditions."],["无适用折点时不得擅自套用其他菌种的 S/I/R；不要混用 CLSI 与 EUCAST 的 I 定义。","Do not borrow S/I/R criteria from another species if no applicable breakpoint exists; do not mix CLSI and EUCAST meanings of I."]],[["3. 专家审核","3. Expert review"],["检查固有耐药、替代药物、特殊报告规则、反常表型及必要的确认检测。","Review intrinsic resistance, surrogate drugs, specific reporting rules, unusual phenotypes and necessary confirmatory testing."],["记录规则编号/版本、触发条件、原始 MIC、最终类别或抑制报告及审核原因。","Record rule/version, trigger, raw MIC, final category or suppression and reason."]],[["4. 性能评价","4. Performance evaluation"],["EA：与有效参比 MIC 相差不超过 ±1 个二倍稀释度；CA：类别符合。","EA: within ±1 twofold dilution of a valid reference MIC; CA: categorical agreement."],["VME 是参比 R 而候选法 S（以参比 R 数为分母）；ME 相反（参比 S 数为分母）；I 与 S/R 不一致通常为 mE。采用验证方案的适用定义和排除条件。","VME: reference R, candidate S (denominator: reference R); ME is reverse (denominator: reference S); disagreement involving I is typically mE. Follow protocol-specific definitions and exclusions."]],[["5. 趋势与变更控制","5. Trending and change control"],["折点版本变更、药物浓度范围不足、罕见耐药表型、临界 MIC 都需纳入验证。","Validate breakpoint changes, insufficient concentration range, rare resistance phenotypes and near-breakpoint MICs."],["区分测量失效与解释规则失效；专家规则不可代替原始检测性能验证。","Distinguish assay failure from interpretive-rule failure; expert rules cannot replace analytical performance validation."]],[["版本与勘误","Edition and correction"],["M100 第 36 版 2026 年 7 月勘误涉及表 2H-1。β 溶血链球菌的复方磺胺甲噁唑 MIC 需同时列出两种成分的浓度。","The July 2026 M100 Ed36 correction to Table 2H-1 adds the missing sulfamethoxazole component to trimethoprim-sulfamethoxazole MIC values for β-hemolytic streptococci."],["适用范围限皮肤和皮肤结构感染相关分离株。用咽拭子等其他部位结果举例会误导判读。","Applies to isolates from skin and skin structure infections. Avoid extrapolation to pharyngeal or other sources."]]],"case":["某药仅有 S 和 R 两类。有效参比方法判 R，候选方法判 S，MIC 只差一个二倍稀释度。EA 和 CA 会一致吗？","An agent has only S and R categories. The valid reference reports R, the candidate S, with one twofold dilution between their MICs. Do EA and CA agree?"],"answer":["不一定。如果比较满足适用验证条件，这是 EA 但非 CA，且为 VME；应优先调查临界折点、结果读取、菌株表型、浓度和规则。","Not necessarily. If comparison meets applicable validation criteria, this is EA but not CA, and a VME. Investigate near-breakpoint values, reading, phenotype, concentrations and rules."],"refs":[["CLSI M100, 36th ed. (2026)","https://clsi.org/shop/standards/m100/"],["FDA AST device review example","https://www.accessdata.fda.gov/cdrh_docs/reviews/K260283.pdf"],["CLSI · M100 Ed36 correction, 9 Jul 2026","https://clsi.org/media/2nepun3a/m100ed36_correction_notice_table_2h_1_electronic_20260709.pdf"]],"links":["ast","automated-ast","broth-microdilution","gradient-diffusion","rapid-ast","disk-diffusion","agar-dilution","resistance-markers","spyogenes","sagalactiae","sdysgalactiae","folate-antagonists"],"correct":1,"options":[["EA 和 CA 均符合","Both EA and CA"],["EA 符合，CA 不符合，属于 VME","EA met, CA discordant, VME"],["属于 ME","ME"]]}];
 const reviewRows={"saureus":{"default":["mrsa",1],"ast":["mrsa",2],"identification":["staph",0],"clinical":["specimens",2]},"coagulase":{"default":["staph",0]},"slugdunensis":{"default":["staph",1],"clinical":["specimens",2]},"sepidermidis":{"default":["staph",2],"clinical":["specimens",2]},"pyr-reaction":{"default":["staph",3]},"pyr-esculin":{"default":["staph",3]},"amino-acid-decarboxylase":{"default":["staph",3]},"efaecalis":{"default":["enterococcus",0],"ast":["enterococcus",3],"clinical":["specimens",2]},"efaecium":{"default":["enterococcus",0],"ast":["enterococcus",3],"clinical":["specimens",2]},"esculin-hydrolysis":{"default":["enterococcus",0]},"glycopeptides":{"default":["enterococcus",2]},"aminoglycosides":{"default":["enterococcus",3]},"pmirabilis":{"default":["proteus",0],"ast":["proteus",2],"clinical":["specimens",1]},"urease-reaction":{"default":["proteus",0]},"pvulgaris":{"default":["proteus",1]},"indole-reaction":{"default":["proteus",1]},"nitrofurans":{"default":["proteus",2]},"polymyxins":{"default":["proteus",2]},"salmonella-typhoidal":{"default":["salmonella",0],"ast":["salmonella",3]},"salmonella-nontyphoidal":{"default":["salmonella",0],"ast":["salmonella",3]},"shigella":{"default":["salmonella",1]},"fluoroquinolones":{"default":["salmonella",3]},"paeruginosa":{"default":["nonfermenters",0],"clinical":["specimens",3]},"oxidase":{"default":["nonfermenters",0]},"abaumannii":{"default":["nonfermenters",1],"clinical":["specimens",3]},"smaltophilia":{"default":["nonfermenters",2],"clinical":["specimens",3]},"spneumoniae":{"default":["pneumococcus",0],"ast":["pneumococcus",3]},"optochin-bile":{"default":["pneumococcus",0]},"viridans-streptococci":{"default":["pneumococcus",1]},"hinfluenzae":{"default":["haemophilus",0],"ast":["haemophilus",3]},"hparainfluenzae":{"default":["haemophilus",1]},"factor-dependence":{"default":["haemophilus",2]},"kpneumoniae":{"default":["esbl-ampc",1]},"koxytoca":{"default":["esbl-ampc",1]},"beta-lactams":{"default":["esbl-ampc",3]},"ecoli":{"default":["esbl-ampc",4],"ast":["esbl-ampc",6],"clinical":["specimens",1]},"ecloacae":{"default":["esbl-ampc",4]},"kaerogenes":{"default":["esbl-ampc",4]},"cfreundii":{"default":["esbl-ampc",4]},"ckoseri":{"default":["esbl-ampc",7]},"hafnia":{"default":["esbl-ampc",7]},"smarcescens":{"default":["esbl-ampc",7]},"providencia":{"default":["esbl-ampc",7]},"mmorganii":{"default":["esbl-ampc",7]},"lincosamides":{"default":["mrsa",3]},"clinda-induction":{"default":["mrsa",3]},"macrolides":{"default":["mrsa",3]},"urine":{"default":["specimens",1]},"blood":{"default":["specimens",2]},"blood-culture":{"default":["specimens",2]},"respiratory":{"default":["specimens",3]},"broth-microdilution":{"default":["ast-review",0]},"disk-diffusion":{"default":["ast-review",1]},"ast":{"default":["ast-review",2]},"automated-ast":{"default":["ast-review",3]},"rapid-ast":{"default":["ast-review",4]},"spyogenes":{"default":["ast-review",5]},"sagalactiae":{"default":["ast-review",5]},"sdysgalactiae":{"default":["ast-review",5]},"folate-antagonists":{"default":["ast-review",5]},"ssaprophyticus":{"clinical":["specimens",1]}};
 // Shared layout for both languages. The hero illustration is decorative.
+// A plate can be cited by several profiles. Keep one gallery record per source image.
+function atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf}){
+ const cn=window.ATLAS===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
+ const name=t('医学图库','Image gallery');
+ const families=['bacteria','fungi','viruses','parasites'];
+ const labels={all:t('全部','All'),...Object.fromEntries(families.map((f,i)=>[f,familyNames[i]])),methods:t('检验方法','Methods')};
+ const names=atlasByLanguage.zh.localizedNames;
+ const icons={
+  lens:'<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5M10 7v6M7 10h6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 17 4-4 3 3 5-5 6 6"/>',
+  reset:'<path d="M3 9V3m0 6h6M4 8a9 9 0 1 1 0 9"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+  left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+  search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>'
+ };
+ const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+icons[k]+'</svg>';
+ const records=new Map(Object.keys(media).map(id=>[id,{id,groups:new Set(),profiles:[],terms:[]}]));
+ function connect(id,item,key){
+  const rec=records.get(id);
+  if(!rec)return;
+  rec.groups.add(key);
+  if(!rec.profiles.includes(item))rec.profiles.push(item);
+  rec.terms.push(item.title,names[item.id],item.aliases);
+ }
+ for(const item of organisms){
+  const key=families[familyNames.indexOf(item.family)];
+  connect(window.ATLAS.organismVisuals[item.id],item,key);
+  if(item.fungal?.figure)connect(item.fungal.figure,item,key);
+ }
+ for(const m of methods)for(const id of m.practice?.figures??[])connect(id,m,'methods');
+ const normalize=str=>str.toLowerCase().replace(/[\s.·_\-]+/g,'');
+ const items=[...records.values()];
+ for(const rec of items){
+   for(const d of [atlasByLanguage.zh,atlasByLanguage.en]){
+    const p=d.media[rec.id];
+    rec.terms.push(p.title,p.kind,p.scope,p.alt,p.caption,...p.labels??[]);
+    const related=d.methods.filter(m=>m.practice?.figures?.includes(rec.id));
+    for(const m of related)rec.terms.push(m.title,m.aliases);
+   }
+   rec.text=rec.terms.filter(Boolean).map(normalize);
+ }
+ let filtered=[];
+ const itemTitle=i=>cn?names[i.id]||i.title:i.title;
+ const photoTitle=r=>r.profiles[0]?.family&&r.profiles.filter(i=>i.family).length===1?itemTitle(r.profiles[0]):media[r.id].title;
+ const groupOf=id=>records.get(id)?.groups.values().next().value||'all';
+ const badge=p=>`<div class="plate-meta">${icon('image')}<span>${esc(p.kind||t('图示','Figure'))}</span>${p.scope?'<span>'+esc(p.scope)+'</span>':''}</div>`;
+ const credit=p=>`<small class="plate-credit">${p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.credit)+' ↗</a>':esc(p.credit)}${p.license?' · <a href="'+esc(p.license.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.license.name)+'</a> · '+esc(p.license.note):''}</small>`;
+ function figure(id,enlarged=false){
+  const p=media[id],pic=plateImage(p),rec=records.get(id);
+  const enlarge=t('放大图像','Enlarge image');
+  const sourceLinks=rec.profiles.map(i=>'<a href="'+href(i)+'">'+esc(itemTitle(i))+' ↗</a>').join('');
+  return `<figure class="organism-figure atlas-plate${enlarged?' enlarged':''}">
+   ${enlarged?viewer(pic):badge(p)+'<button type="button" class="figure-preview" data-action="view-image" data-id="'+esc(id)+'" aria-label="'+enlarge+' · '+esc(p.title)+'" aria-haspopup="dialog">'+pic+'</button>'}
+   <figcaption>
+    ${enlarged?badge(p):'<strong>'+esc(p.title)+'</strong>'}
+    ${p.labels?.length?'<div class="figure-labels">'+p.labels.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':''}
+    ${p.caption?'<p>'+esc(p.caption)+'</p>':''}
+    ${credit(p)}
+    ${enlarged?(sourceLinks?'<div class="plate-profiles"><b>'+t('相关条目','Related entries')+'</b>'+sourceLinks+'</div>':''):`<div class="plate-tools"><button type="button" data-action="view-image" data-id="${esc(id)}" aria-haspopup="dialog">${icon('lens')}${enlarge}</button><a href="${hash('gallery',groupOf(id))}">${name} →</a></div>`}
+   </figcaption></figure>`;
+ }
+ const control=(key,label)=>'<button type="button" data-optic="'+key+'" title="'+label+'" aria-label="'+label+'">'+icon(key)+'</button>';
+ let active=[],index=0,factor=1,drag=null;
+ function viewer(pic){
+   return `<div class="lightstage">
+    <div class="light-window" tabindex="0" role="region" aria-label="${t('图像查看区','Image viewport')}"><div class="light-frame">${pic}</div></div>
+    <div class="light-controls">
+     ${active.length>1?'<div>'+control('left',t('上一张','Previous image'))+'<span>'+(index+1)+' / '+active.length+'</span>'+control('right',t('下一张','Next image'))+'</div>':''}
+     <div>${control('minus',t('缩小','Zoom out'))}<output aria-live="polite">100%</output>${control('plus',t('放大','Zoom in'))}${control('reset',t('适应窗口','Fit image'))}</div>
+    </div></div>`;
+ }
+ function show(id){
+  if(!records.has(id))return;
+  const path=routeOf();
+  const set=path[0]==='gallery'?filtered:path[0]==='method'?byId.get(path[1])?.practice?.figures:[window.ATLAS.organismVisuals[path[1]],byId.get(path[1])?.fungal?.figure];
+  active=[...new Set((set||[]).filter(k=>records.has(k)))];
+  if(!active.includes(id))active=[id];
+  index=active.indexOf(id);factor=1;
+  openDialog(media[id].title,figure(id,true));
+  const win=dialogBody.querySelector('.light-window');
+  win?.focus({preventScroll:true});
+  dialog.scrollTop=0;
+ }
+ function zoom(next){
+  const stage=dialogBody.querySelector('.light-window');
+  if(!stage)return;
+  const w=stage.clientWidth,h=stage.clientHeight,x=(stage.scrollLeft+w/2)/factor,y=(stage.scrollTop+h/2)/factor;
+  factor=Math.min(4,Math.max(1,next));
+  const frame=stage.querySelector('.light-frame');
+  frame.style.width=frame.style.height=factor*100+'%';
+  stage.scrollLeft=x*factor-w/2;stage.scrollTop=y*factor-h/2;
+  stage.dataset.zoomed=String(factor>1);
+  dialogBody.querySelector('.light-controls output').textContent=Math.round(factor*100)+'%';
+ }
+ function optics(key){
+  if(key==='left'||key==='right'){
+    if(active.length<2)return;
+    const id=active[(index+active.length+(key==='left'?-1:1))%active.length];
+    show(id);
+    dialogBody.querySelector('[data-optic="'+key+'"]')?.focus({preventScroll:true});
+  }else zoom(key==='reset'?1:factor+(key==='plus'?.5:-.5));
+ }
+ listen(dialog,'click',e=>{
+   const b=e.target.closest('[data-optic]');
+   if(b)optics(b.dataset.optic);
+   if(e.target.closest('.plate-profiles a'))dialog.close();
+ });
+ listen(dialog,'keydown',e=>{
+   if(e.ctrlKey||e.altKey||e.metaKey||!dialog.querySelector('.lightstage'))return;
+   const key=({'+':'plus','=':'plus','-':'minus','0':'reset',...(factor===1&&active.length>1?{ArrowLeft:'left',ArrowRight:'right'}:{})})[e.key];
+   if(key){e.preventDefault();optics(key)}
+ });
+ listen(dialog,'dblclick',e=>{if(e.target.closest('.light-window'))zoom(factor>1?1:2)});
+ listen(dialog,'pointerdown',e=>{
+   const w=e.target.closest('.light-window');
+   if(!w||e.pointerType!=='mouse'||e.button!==0||factor<=1)return;
+   w.setPointerCapture(e.pointerId);drag={w,x:e.clientX+w.scrollLeft,y:e.clientY+w.scrollTop};
+ });
+ listen(dialog,'pointermove',e=>{if(drag&&e.buttons===1){drag.w.scrollLeft=drag.x-e.clientX;drag.w.scrollTop=drag.y-e.clientY}});
+ for(const ev of ['pointerup','pointercancel','close','lostpointercapture'])listen(dialog,ev,()=>{drag=null});
+ function gallery(){
+   const [,kind,num,q='']=routeOf(),group=Object.hasOwn(labels,kind)?kind:'all';
+   const query=q.slice(0,120),needle=normalize(query);
+   const matches=items.filter(rec=>!needle||rec.text.some(term=>term.includes(needle)));
+   const subset=k=>matches.filter(r=>k==='all'||r.groups.has(k));
+   const list=subset(group);filtered=list.map(r=>r.id);
+   const size=12,total=Math.max(1,Math.ceil(list.length/size));
+   const page=Math.min(total,Math.max(1,parseInt(num,10)||1));
+   const nav=(k,n)=>hash('gallery',k,n,...query?[query]:[]);
+   const tabs=Object.entries(labels).map(([k,label])=>`<a class="chip" href="${nav(k,1)}"${group===k?' aria-current="page"':''}>${esc(label)} <small>${subset(k).length}</small></a>`).join('');
+   const cards=list.slice((page-1)*size,page*size).map(rec=>{
+     const p=media[rec.id],title=photoTitle(rec);
+     return `<button type="button" class="plate-card" data-action="view-image" data-id="${esc(rec.id)}" aria-haspopup="dialog"><span class="plate-thumb">${plateImage(p)}</span><span class="plate-caption"><strong>${esc(title)}</strong><small>${esc([p.kind,p.scope].filter(Boolean).join(' · '))}</small></span></button>`;
+   }).join('');
+   const pagination=total>1?`<nav class="plate-pages" aria-label="${t('图像翻页','Gallery pages')}">${page>1?'<a href="'+nav(group,page-1)+'">← '+t('上一页','Previous')+'</a>':'<span></span>'}<span>${page} / ${total}</span>${page<total?'<a href="'+nav(group,page+1)+'">'+t('下一页','Next')+' →</a>':'<span></span>'}</nav>`:'';
+   return pageHead(name,t('点击图片查看原图和出处。代表图与示意图的适用范围见图注。','Open a figure for its caption, scope and source.'))+
+   `<form class="plate-search" id="plate-search" role="search">${icon('search')}<input name="q" maxlength="120" autocomplete="off" type="search" spellcheck="false" aria-label="${t('检索图库','Search images')}" placeholder="${t('搜索中英文名称、图注或图像类型…','Search names, captions or image types…')}" value="${esc(query)}"><button class="button primary">${t('搜索','Search')}</button></form>
+   <nav class="plate-filters chips" aria-label="${t('图库分类','Image filters')}">${tabs}${query?'<a href="#gallery">'+t('清空搜索','Clear search')+'</a>':''}</nav>
+   ${cards?'<div class="plate-grid">'+cards+'</div>':'<p class="empty">'+t('没有符合条件的图片。请更换关键词或分类。','No images found. Try another name or category.')+'</p>'}${pagination}`;
+ }
+ return {name,figure,show,gallery};
+}
+
 function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames}){
  const cn=window.ATLAS===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
  const arrow='<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
@@ -1811,7 +2264,8 @@ function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames}){
     ${topics.map(x=>`<a class="home-line" href="#review/${x.id}"><span class="topic-symbol" aria-hidden="true"></span>${esc(x.title[cn?0:1])}${arrow}</a>`).join('')}
    </div></section>
   </div>
-  <a class="index-shortcut" href="#review/evidence"><span class="overview-icon icon-library" aria-hidden="true"></span><strong>${t('细菌证据索引','Bacterial evidence index')}</strong><span>${t('按菌名或临床表现查阅原始文献','Find clinical references by name or presentation')}</span>${arrow}</a>
+  <div class="home-atlas-links"><a class="index-shortcut" href="#gallery"><span class="overview-icon icon-gallery" aria-hidden="true"></span><strong>${navigationNames.gallery}</strong><span>${Object.keys(window.ATLAS.media).length}${t(' 张图片与示意图',' images and diagrams')}</span>${arrow}</a>
+  <a class="index-shortcut" href="#review/evidence"><span class="overview-icon icon-library" aria-hidden="true"></span><strong>${t('细菌证据索引','Bacterial evidence index')}</strong><span>${t('按菌名或临床表现查阅原始文献','Find clinical references by name or presentation')}</span>${arrow}</a></div>
  </div>`;
 }
 function bindAtlasReadingControls(){
@@ -1928,7 +2382,7 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
  const peerDefaults={ecoli:'ecloacae',ecloacae:'ecoli',cfreundii:'ckoseri',ckoseri:'cfreundii',pmirabilis:'pvulgaris',pvulgaris:'pmirabilis',saureus:'slugdunensis',sepidermidis:'slugdunensis',slugdunensis:'saureus',efaecium:'efaecalis',efaecalis:'efaecium',smaltophilia:'abaumannii',abaumannii:'smaltophilia',paeruginosa:'smaltophilia',hinfluenzae:'hparainfluenzae',hparainfluenzae:'hinfluenzae',spneumoniae:'viridans-streptococci','viridans-streptococci':'spneumoniae','salmonella-nontyphoidal':'shigella',shigella:'salmonella-nontyphoidal'};
  function comparison(a,b){
    const fields=[[t('形态线索','Morphology'),i=>i.bacterial.identification[0]],[t('鉴别线索','Key features'),i=>i.bacterial.identification[1]],[t('临床意义','Clinical context'),i=>i.bacterial.clinical[0]],[t('解读提醒','Interpretive caution'),i=>i.bacterial.clinical[2]],[t('天然耐药','Intrinsic resistance'),i=>i.guide.intrinsic],[t('报告规则','Reporting'),i=>i.guide.report]];
-   let nth=0;return table([t('对照项目','Compare'),caption(a),caption(b)],fields.map(([text,fn])=>[text,fn(a)||'—',fn(b)||'—']),t('细菌对照','Organism comparison')).replace(/<td>/g,()=>'<td data-organism="'+esc(caption(nth++%2?b:a))+'">')+'<p class="rv-peer"><a href="'+href(b)+'">'+t('打开条目','Open profile')+' · '+title(b)+' →</a></p>';
+   let nth=0;return table([t('对照项目','Compare'),caption(a),caption(b)],fields.map(([text,fn])=>[text,fn(a)||'—',fn(b)||'—']),t('细菌对照','Organism comparison')).replace(/<td /g,()=>'<td data-organism="'+esc(caption(nth++%2?b:a))+'" ')+'<p class="rv-peer"><a href="'+href(b)+'">'+t('打开条目','Open profile')+' · '+title(b)+' →</a></p>';
  }
  function options(peers,chosen){
    return [...atlasGroups(peers,b=>b.group)].map(([g,items])=>'<optgroup label="'+esc(g)+'">'+items.map(i=>'<option value="'+i.id+'" '+(i===chosen?'selected':'')+'>'+esc(caption(i)+(cn?' · '+i.title:''))+'</option>').join('')+'</optgroup>').join('');
@@ -2056,7 +2510,7 @@ const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways","review"]);
-const navigationNames = {review:window.ATLAS===atlasByLanguage.zh?"鉴别与报告审核":"Identification & reporting",reference:"Laboratory reference",overview:"Overview",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Clinical pathways",library:"Library",search:"Search"};
+const navigationNames = {gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"鉴别与报告审核":"Identification & reporting",reference:"Laboratory reference",overview:"Overview",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Clinical pathways",library:"Library",search:"Search"};
 const commonOrganismViews = [
   {id:"clinical", label:"Clinical significance", sections:["diagnosis","clinical"]},
   {id:"identification", label:"Identification", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -2438,7 +2892,7 @@ function organismPage(family) {
 }
 function table(headers, rows, label, format = esc) {
   const wide = headers.length > 3 ? " data-wide" : "";
-  return `<div class="table-scroll"${wide} tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map(([first,...cells]) => `<tr><th scope="row">${first}</th>${cells.map(cell => `<td>${format(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="table-scroll"${wide} tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map(([first,...cells]) => `<tr><th scope="row">${first}</th>${cells.map((cell,i) => `<td data-column="${esc(headers[i+1]??"")}">${format(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function referenceGroup(label,body,open = false) {
   return `<details class="profile-disclosure index-group reference-group"${open ? " open" : ""}>
@@ -2772,40 +3226,17 @@ function bookmark(id) {
   return `<button type="button" class="button" data-action="bookmark" data-id="${esc(id)}" aria-label="Bookmark" aria-pressed="${saved}">${saved ? "Bookmarked" : "Bookmark"}</button>`;
 }
 function detailHead(item, back, label, subtitle) {
-  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head"><div><h1>${title(item)}</h1>${subtitle}</div><div class="actions">${bookmark(item.id)}</div></header>`;
+  const section=type(item);
+  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways'})[section];
+  const primary=window.ATLAS.organismVisuals[item.id]||item.practice?.figures?.[0];
+  const shortcut=primary?`<button type="button" class="button plate-link" data-action="view-image" data-id="${esc(primary)}" aria-haspopup="dialog"><span class="icon-gallery" aria-hidden="true"></span>${window.ATLAS===atlasByLanguage.zh?'看图':'Image'}</button>`:'';
+  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div><div class="actions">${shortcut}${bookmark(item.id)}</div></header>`;
 }
 function plateImage(photo) {
   return `<img data-plate="${esc(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async">`;
 }
-function plateFigure(id) {
-  const photo = media[id];
-  return `<figure class="plate-figure">${plateImage(photo)}
-    <figcaption>
-      <strong>${esc(photo.title)}</strong>
-      <div class="plate-labels">${photo.labels.map(label => `<span>${esc(label)}</span>`).join("")}</div>
-      <p>${esc(photo.caption)}</p>
-      <small>${esc(photo.credit)}</small>
-    </figcaption>
-  </figure>`;
-}
-function identificationImage(id, enlarged = false) {
-  const photo = media[id];
-  const image = plateImage(photo);
-  const description = [photo.scope, photo.kind].filter(Boolean).join(" · ");
-  const enlargeLabel = "Enlarge image";
-  return `<figure class="organism-figure${enlarged ? " enlarged" : ""}">
-    ${enlarged ? image : `<button class="figure-preview" type="button" data-action="view-image" data-id="${esc(id)}" aria-label="${esc(enlargeLabel)} · ${esc(photo.title)}" aria-haspopup="dialog">${image}</button>`}
-    <figcaption>
-      <p class="figure-kind">${esc(description)}</p>
-      <strong>${esc(photo.title)}</strong>
-      ${photo.labels?.length ? `<div class="figure-labels">${photo.labels.map(label => `<span>${esc(label)}</span>`).join("")}</div>` : ""}
-      ${photo.caption ? `<p>${esc(photo.caption)}</p>` : ""}
-      <small>${photo.url ? `<a href="${esc(photo.url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit)}</a>` : esc(photo.credit)}
-        ${photo.license ? ` · <a href="${esc(photo.license.url)}" target="_blank" rel="noopener noreferrer">${esc(photo.license.name)}</a> · ${esc(photo.license.note)}` : ""}
-      </small>
-    </figcaption>
-  </figure>`;
-}
+function plateFigure(id){return figures.figure(id)}
+function identificationImage(id){return figures.figure(id)}
 function organismVisual(item) {
   const id = window.ATLAS.organismVisuals?.[item.id];
   return id ? `<aside class="organism-visual" aria-label="${(item.viral || item.parasitic) ? "Verified photographs" : "Morphology and culture"}">
@@ -2843,18 +3274,18 @@ function detailLayout(item, {back, backLabel, lineage, views, extraSources = [],
   ) ?? views[0];
   const subtitle = `<span class="profile-lineage">${esc(lineage)}</span>`;
   return detailHead(item,back,backLabel,subtitle) +
-    `<div class="quick-profile">
+    `<div class="quick-profile" data-view="${esc(view.id)}" data-section="${type(item)}">
       <nav class="profile-views profile-tabbar" aria-label="Views">
         ${views.map(entry =>
           `<a href="${profileHref(item,entry.id)}"${entry.id === view.id ? ' aria-current="page"' : ""}>${esc(entry.label)}</a>`).join("")}
       </nav>
-      <div class="${visual ? "organism-reading" : ""}">
+      <div class="${visual ? "organism-reading" : "text-reading"}">
         <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${review.evidence(item,view.id)}</article>
         ${visual}
-        <div class="profile-notes">
+      </div>
+      <div class="profile-notes">
           ${view.notes?.(legacySection) ?? ""}
           ${disclosure("sources","Sources",sourcePanel(item,extraSources),{open:legacySection === "sources"})}
-        </div>
       </div>
       ${review.profile(item,view.id)}
     </div>` + reference;
@@ -3179,6 +3610,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">Attached to ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("Edit","edit",ref.id)}${button("Remove","remove",ref.id)}</div></div>`;
 }
+const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
 const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead});
 const finder=makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow,pageHead,empty,antibioticSearchMatches,libraryState:()=>library,routeState:()=>route,listen,main,query,dialog,sidebar});
 function searchPage(term=""){return finder.search(term);}
@@ -3195,7 +3627,7 @@ function render() {
   const [page,id] = route;
   const item = byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
   main.innerHTML = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("Page unavailable","Choose a section from the navigation.");
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
@@ -3258,7 +3690,7 @@ function refresh(action, id = "") {
 const actions = {
   "view-image"(id) {
     if (!Object.prototype.hasOwnProperty.call(media,id)) return;
-    openDialog(media[id].title,identificationImage(id,true));
+    figures.show(id);
   },
   bookmark(id) {
     if (!byId.has(id) && !Object.prototype.hasOwnProperty.call(sources,id)) return;
@@ -3328,6 +3760,12 @@ listen(document,"keydown",event => {
   }
 });
 listen(document,"submit",event => {
+  if (event.target.id === "plate-search") {
+    event.preventDefault();
+    const q=event.target.elements.namedItem("q").value.trim().slice(0,120);
+    location.hash=hash("gallery",route[1]||"all",1,...(q?[q]:[]));
+    return;
+  }
   if (event.target.id === "antibiotic-search") {
     event.preventDefault();
     const term = event.target.elements.namedItem("q").value.trim().slice(0,120);
@@ -3461,7 +3899,7 @@ const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways","review"]);
-const navigationNames = {review:window.ATLAS===atlasByLanguage.zh?"鉴别与报告审核":"Identification & reporting",reference:"检验参考",overview:"概览",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"临床解读流程",library:"资料库",search:"搜索"};
+const navigationNames = {gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"鉴别与报告审核":"Identification & reporting",reference:"检验参考",overview:"概览",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"临床解读流程",library:"资料库",search:"搜索"};
 const commonOrganismViews = [
   {id:"clinical", label:"临床意义", sections:["diagnosis","clinical"]},
   {id:"identification", label:"鉴定", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -3854,7 +4292,7 @@ function organismPage(family) {
 }
 function table(headers, rows, label, format = esc) {
   const wide = headers.length > 3 ? " data-wide" : "";
-  return `<div class="table-scroll"${wide} tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map(([first,...cells]) => `<tr><th scope="row">${first}</th>${cells.map(cell => `<td>${format(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="table-scroll"${wide} tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${headers.map(cell => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map(([first,...cells]) => `<tr><th scope="row">${first}</th>${cells.map((cell,i) => `<td data-column="${esc(headers[i+1]??"")}">${format(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function referenceGroup(label,body,open = false) {
   return `<details class="profile-disclosure index-group reference-group"${open ? " open" : ""}>
@@ -4188,40 +4626,17 @@ function bookmark(id) {
   return `<button type="button" class="button" data-action="bookmark" data-id="${esc(id)}" aria-label="收藏" aria-pressed="${saved}">${saved ? "已收藏" : "收藏"}</button>`;
 }
 function detailHead(item, back, label, subtitle) {
-  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head"><div><h1>${title(item)}</h1>${subtitle}</div><div class="actions">${bookmark(item.id)}</div></header>`;
+  const section=type(item);
+  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways'})[section];
+  const primary=window.ATLAS.organismVisuals[item.id]||item.practice?.figures?.[0];
+  const shortcut=primary?`<button type="button" class="button plate-link" data-action="view-image" data-id="${esc(primary)}" aria-haspopup="dialog"><span class="icon-gallery" aria-hidden="true"></span>${window.ATLAS===atlasByLanguage.zh?'看图':'Image'}</button>`:'';
+  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div><div class="actions">${shortcut}${bookmark(item.id)}</div></header>`;
 }
 function plateImage(photo) {
   return `<img data-plate="${esc(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async">`;
 }
-function plateFigure(id) {
-  const photo = media[id];
-  return `<figure class="plate-figure">${plateImage(photo)}
-    <figcaption>
-      <strong>${esc(photo.title)}</strong>
-      <div class="plate-labels">${photo.labels.map(label => `<span>${esc(label)}</span>`).join("")}</div>
-      <p>${esc(photo.caption)}</p>
-      <small>${esc(photo.credit)}</small>
-    </figcaption>
-  </figure>`;
-}
-function identificationImage(id, enlarged = false) {
-  const photo = media[id];
-  const image = plateImage(photo);
-  const description = [photo.scope, photo.kind].filter(Boolean).join(" · ");
-  const enlargeLabel = "放大图像";
-  return `<figure class="organism-figure${enlarged ? " enlarged" : ""}">
-    ${enlarged ? image : `<button class="figure-preview" type="button" data-action="view-image" data-id="${esc(id)}" aria-label="${esc(enlargeLabel)} · ${esc(photo.title)}" aria-haspopup="dialog">${image}</button>`}
-    <figcaption>
-      <p class="figure-kind">${esc(description)}</p>
-      <strong>${esc(photo.title)}</strong>
-      ${photo.labels?.length ? `<div class="figure-labels">${photo.labels.map(label => `<span>${esc(label)}</span>`).join("")}</div>` : ""}
-      ${photo.caption ? `<p>${esc(photo.caption)}</p>` : ""}
-      <small>${photo.url ? `<a href="${esc(photo.url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit)}</a>` : esc(photo.credit)}
-        ${photo.license ? ` · <a href="${esc(photo.license.url)}" target="_blank" rel="noopener noreferrer">${esc(photo.license.name)}</a> · ${esc(photo.license.note)}` : ""}
-      </small>
-    </figcaption>
-  </figure>`;
-}
+function plateFigure(id){return figures.figure(id)}
+function identificationImage(id){return figures.figure(id)}
 function organismVisual(item) {
   const id = window.ATLAS.organismVisuals?.[item.id];
   return id ? `<aside class="organism-visual" aria-label="${(item.viral || item.parasitic) ? "实拍图像" : "形态与培养"}">
@@ -4259,18 +4674,18 @@ function detailLayout(item, {back, backLabel, lineage, views, extraSources = [],
   ) ?? views[0];
   const subtitle = `<span class="profile-lineage">${esc(lineage)}</span>`;
   return detailHead(item,back,backLabel,subtitle) +
-    `<div class="quick-profile">
+    `<div class="quick-profile" data-view="${esc(view.id)}" data-section="${type(item)}">
       <nav class="profile-views profile-tabbar" aria-label="内容页签">
         ${views.map(entry =>
           `<a href="${profileHref(item,entry.id)}"${entry.id === view.id ? ' aria-current="page"' : ""}>${esc(entry.label)}</a>`).join("")}
       </nav>
-      <div class="${visual ? "organism-reading" : ""}">
+      <div class="${visual ? "organism-reading" : "text-reading"}">
         <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${review.evidence(item,view.id)}</article>
         ${visual}
-        <div class="profile-notes">
+      </div>
+      <div class="profile-notes">
           ${view.notes?.(legacySection) ?? ""}
           ${disclosure("sources","参考资料",sourcePanel(item,extraSources),{open:legacySection === "sources"})}
-        </div>
       </div>
       ${review.profile(item,view.id)}
     </div>` + reference;
@@ -4595,6 +5010,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">关联条目 · ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("编辑","edit",ref.id)}${button("删除","remove",ref.id)}</div></div>`;
 }
+const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
 const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead});
 const finder=makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow,pageHead,empty,antibioticSearchMatches,libraryState:()=>library,routeState:()=>route,listen,main,query,dialog,sidebar});
 function searchPage(term=""){return finder.search(term);}
@@ -4611,7 +5027,7 @@ function render() {
   const [page,id] = route;
   const item = byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
   main.innerHTML = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("页面不可用","请从导航中选择栏目。");
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
@@ -4674,7 +5090,7 @@ function refresh(action, id = "") {
 const actions = {
   "view-image"(id) {
     if (!Object.prototype.hasOwnProperty.call(media,id)) return;
-    openDialog(media[id].title,identificationImage(id,true));
+    figures.show(id);
   },
   bookmark(id) {
     if (!byId.has(id) && !Object.prototype.hasOwnProperty.call(sources,id)) return;
@@ -4744,6 +5160,12 @@ listen(document,"keydown",event => {
   }
 });
 listen(document,"submit",event => {
+  if (event.target.id === "plate-search") {
+    event.preventDefault();
+    const q=event.target.elements.namedItem("q").value.trim().slice(0,120);
+    location.hash=hash("gallery",route[1]||"all",1,...(q?[q]:[]));
+    return;
+  }
   if (event.target.id === "antibiotic-search") {
     event.preventDefault();
     const term = event.target.elements.namedItem("q").value.trim().slice(0,120);
