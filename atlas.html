@@ -1905,6 +1905,111 @@ body:has(#dialog[open] .lightstage){overflow:hidden}
 }
 @media screen and (min-width:44.01rem) and (max-width:60rem){.home-indexes .home-atlas-links{gap:12px}}
 
+/* Bacterial comparison: column identity stays in view, section bands organize pairs of rows. */
+.rv-compare,.peer-picker{--peer-blue:var(--accent);--peer-teal:#096e65;--peer-teal-bg:#ebf8f5;--peer-blue-bg:#eef5ff}
+@media(prefers-color-scheme:dark){
+ .rv-compare,.peer-picker{--peer-teal:#7ce4d5;--peer-teal-bg:#163733;--peer-blue-bg:#1c314f}
+}
+.quick-profile>details.rv-compare,.quick-profile>details.rv-compare[open]{margin:26px 0 0;padding:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
+.quick-profile>.rv-compare>summary{display:flex;align-items:center;gap:11px;padding:15px 19px;line-height:1.5;min-height:58px;color:var(--ink);font-weight:675;border-radius:14px}
+.rv-compare>summary .peer-label{font-size:1.06rem;flex:none}
+.quick-profile>.rv-compare>summary:before{content:"";display:block;flex:none;width:20px;height:17px;margin:0;transform:none;box-sizing:border-box;border:1.8px solid currentColor;border-radius:4px;background:linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;color:var(--accent)}
+.rv-compare>summary:after{content:"";display:block;flex:none;margin-inline-start:auto;width:7px;height:7px;border-bottom:1.8px solid;border-right:1.8px solid;transform:translateY(-2px) rotate(45deg);color:var(--muted)}
+.rv-compare[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+.rv-compare>summary .peer-preview{font-weight:450;font-size:.865rem;color:var(--muted);padding-left:12px;border-left:1px solid var(--strong-line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-compare[open]>summary .peer-preview{display:none}
+.rv-compare>summary:hover{background:var(--surface)}
+.quick-profile>.rv-compare[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.rv-compare .peer-matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:0;margin:0;text-align:start;table-layout:fixed;border:none;background:var(--paper)}
+.rv-compare .peer-matrix tr>*,.rv-compare .peer-matrix tr>*+*{border:0;background:var(--paper);padding:15px 18px;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.rv-compare .peer-matrix tr>*+*{border-inline-start:1px solid var(--line)}
+.rv-compare .peer-matrix thead th{background:var(--surface);color:var(--ink);padding:12px 18px 15px;box-shadow:inset 0 -1px var(--line);text-align:start}
+.rv-compare .peer-matrix thead tr>th:first-child{width:17%;font-size:.875rem;vertical-align:middle;color:var(--muted);font-weight:560}
+.rv-compare .peer-matrix .side-A,.peer-picker .peer-current{--side:var(--peer-blue)}
+.rv-compare .peer-matrix .side-B{--side:var(--peer-teal)}
+.rv-compare .peer-matrix thead .side-A{background:var(--peer-blue-bg)}
+.rv-compare .peer-matrix thead .side-B{background:var(--peer-teal-bg)}
+.peer-meta,.peer-current,.peer-mobile{display:flex;align-items:center;gap:8px;color:var(--side);font-size:.81rem;font-weight:610;line-height:1.4}
+.peer-meta{min-height:34px;flex-wrap:wrap;gap:4px 8px}
+.side-key{display:inline-grid;place-items:center;background:var(--side);color:white;width:21px;height:21px;border-radius:6px;font-size:.795rem;font-weight:680;flex:none;line-height:1}
+@media(prefers-color-scheme:dark){.side-key{color:#102235}}
+.peer-meta .pick-peer{margin-inline-start:auto;display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:33px;border:1px solid color-mix(in srgb,var(--side) 32%,var(--line));color:var(--side);background:var(--paper);border-radius:8px;padding:5px 11px;line-height:1.3;font-size:.845rem;font-weight:610}
+.pick-peer:hover{box-shadow:inset 0 0 0 1px var(--side)}
+.peer-name{display:block;line-height:1.48;font-size:1.04rem;color:var(--ink);font-weight:675;overflow-wrap:anywhere;min-width:0;white-space:normal}
+.peer-col .peer-name{margin-top:6px}
+.peer-name .atlas-name,.peer-name .atlas-latin{display:block;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+.peer-name .atlas-latin{font-size:.935rem;font-family:Georgia,Constantia,serif;line-height:1.45;font-weight:400;margin-top:2px;color:var(--muted)}
+.rv-compare .peer-matrix .peer-section>th{width:auto;color:var(--ink);font-size:.975rem;line-height:1.5;font-weight:680;background:var(--surface);padding:11px 18px;border-block:1px solid var(--line);text-align:start}
+.rv-compare .peer-matrix tbody:first-of-type .peer-section>th{border-top:none}
+.peer-section th>span{display:inline-block;margin-inline-end:10px;color:var(--muted);font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.rv-compare .peer-matrix .peer-row>th{color:var(--muted);font-size:.9rem;font-weight:595;line-height:1.8;text-align:start}
+.rv-compare .peer-matrix .peer-row>td{font-size:.95rem;font-weight:400;line-height:1.78;color:var(--ink);text-align:start}
+.rv-compare .peer-matrix .peer-row+.peer-row>*{border-top:1px solid var(--line)}
+.rv-compare .peer-matrix td:before{content:none}
+.peer-mobile{display:none}
+.peer-foot{display:flex;align-items:baseline;gap:10px 25px;flex-wrap:wrap;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--line)}
+.peer-foot small{font-size:.83rem;line-height:1.65;color:var(--muted)}
+.peer-foot a{font-size:.91rem;font-weight:570;text-decoration:none;overflow-wrap:anywhere}
+.peer-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+@media screen and (min-width:651px) and (min-height:550px){
+ .rv-compare .peer-matrix thead{position:sticky;top:calc(var(--toolbar-height) + 55px);z-index:1;background:var(--paper)}
+}
+@media (hover:hover){
+ .rv-compare .peer-matrix .peer-row:hover>*{background:color-mix(in srgb,var(--selection) 34%,var(--paper))}
+}
+@media screen and (max-width:70rem){
+ .rv-compare .peer-matrix tr>*,.rv-compare .peer-matrix tr>*+*,.rv-compare .peer-matrix thead th{padding:12px}
+ .rv-compare .peer-matrix .peer-section>th{padding:10px 12px}
+ .peer-meta .pick-peer{padding-inline:8px}
+ .peer-meta .pick-peer svg{display:none}
+}
+@media screen and (max-width:650px){
+ .quick-profile>.rv-compare>summary{padding:12px;gap:8px}
+ .rv-compare>summary .peer-label{font-size:.98rem;flex:0 1 auto}
+ .rv-compare>summary .peer-preview{display:none}
+ .rv-compare .peer-matrix thead{display:block}
+ .rv-compare .peer-matrix thead tr{display:grid;grid-template-columns:1fr;gap:0;border:none;padding:0}
+ .rv-compare .peer-matrix thead tr>th:first-child{display:none}
+ .rv-compare .peer-matrix thead tr>.peer-col{display:block;position:relative;box-sizing:border-box;padding:11px 13px;min-width:0;width:100%;border:0;box-shadow:none}
+ .peer-meta{min-height:22px}
+ .peer-meta .pick-peer{position:absolute;inset:10px 12px auto auto;padding:8px 10px;min-height:38px}
+ .peer-col .peer-name{font-size:.985rem;margin-top:4px}
+ .peer-col.side-B .peer-name{padding-inline-end:75px}
+ .peer-col .peer-name .atlas-latin{font-size:.875rem}
+ .rv-compare .peer-matrix tbody tr{padding:0;border:0}
+ .rv-compare .peer-matrix .peer-section>th{width:100%;font-size:.96rem;padding:10px 13px}
+ .rv-compare .peer-matrix .peer-row>th{padding:13px 13px 0;color:var(--ink);font-size:.93rem;font-weight:650;width:100%}
+ .rv-compare .peer-matrix .peer-row>td{padding:9px 13px 11px;border:0;line-height:1.72;width:100%;font-size:.93rem}
+ .rv-compare .peer-matrix .peer-row+.peer-row>td{border:0}
+ .rv-compare .peer-matrix .peer-row>td+td{padding-top:1px;padding-bottom:14px}
+ .peer-mobile{display:flex;margin:0 0 4px;line-height:1.6;font-size:.84rem}
+ .peer-mobile .side-key{width:18px;height:18px;border-radius:5px;font-size:.735rem}
+ .peer-foot{padding:12px 13px}
+}
+body:has(#dialog[open] .peer-picker){overflow:hidden}
+#dialog:has(.peer-picker){width:min(35rem,94vw);padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 65px #10203929;max-height:91dvh;overscroll-behavior:contain}
+#dialog:has(.peer-picker)::backdrop{background:#0c1f3c63}
+#dialog:has(.peer-picker) .dialog-head{align-items:center;padding:16px 22px 10px;margin:0}
+#dialog:has(.peer-picker) .dialog-head h2{font-size:1.18rem;line-height:1.4;margin:0}
+#dialog:has(.peer-picker) .dialog-head button{font-size:.86rem;min-height:36px;padding:6px 12px}
+.peer-picker{padding:0 22px 15px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.peer-current{color:var(--muted);flex-wrap:wrap;font-size:.875rem;font-weight:480}
+.peer-current strong{color:var(--ink);font-weight:610;overflow-wrap:anywhere}
+.peer-picker input{width:100%;min-width:0;min-height:44px;border:1px solid var(--strong-line);padding:8px 12px;border-radius:10px;background:var(--paper);font:inherit;font-size:1rem;color:var(--ink);margin-top:5px}
+.peer-picker output{font-size:.83rem;color:var(--muted)}
+.peer-options{height:clamp(135px,47dvh,445px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.peer-options section{margin:0;padding:0;border:0}
+.peer-options h3{margin:0;font-size:.83rem;color:var(--muted);background:var(--surface);padding:8px 10px;font-weight:620;border-radius:7px}
+.peer-options button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:left;background:none;border:0;border-radius:8px;padding:10px;min-height:46px}
+.peer-options button:hover,.peer-options button[aria-pressed=true]{background:var(--hover)}
+.peer-options button:focus-visible{outline-offset:-3px}
+.peer-options .peer-name{font-size:.95rem;font-weight:575}
+.peer-options .atlas-latin{font-size:.86rem}
+.peer-selected{flex:none;color:var(--accent);font-size:.83rem;font-weight:580}
+.peer-none{color:var(--muted);padding:15px 0}
+@media(max-width:650px){.peer-picker{padding:0 15px 14px}#dialog:has(.peer-picker) .dialog-head{padding-inline:15px}.peer-options{height:clamp(125px,43dvh,440px)}}
+@media print{.peer-meta .pick-peer{display:none}.rv-compare .peer-matrix tr{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -2536,7 +2641,7 @@ function bindAtlasReadingControls(){
  });
 }
 
-function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead}){
+function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead,openDialog,dialog,dialogBody}){
  const cn=window.ATLAS===atlasByLanguage.zh, t=(z,e)=>cn?z:e, pick=a=>a[cn?0:1];
  const name=t('鉴别与报告审核','Identification & reporting');
  const categories={id:t('菌种鉴别','Identification'),amr:t('耐药机制','Resistance'),clinical:t('标本与临床意义','Specimens'),ast:t('药敏质量审核','AST quality')};
@@ -2633,33 +2738,86 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
  const peerDefaults={ecoli:'ecloacae',ecloacae:'ecoli',cfreundii:'ckoseri',ckoseri:'cfreundii',pmirabilis:'pvulgaris',pvulgaris:'pmirabilis',saureus:'slugdunensis',sepidermidis:'slugdunensis',slugdunensis:'saureus',efaecium:'efaecalis',efaecalis:'efaecium',smaltophilia:'abaumannii',abaumannii:'smaltophilia',paeruginosa:'smaltophilia',hinfluenzae:'hparainfluenzae',hparainfluenzae:'hinfluenzae',spneumoniae:'viridans-streptococci','viridans-streptococci':'spneumoniae','salmonella-nontyphoidal':'shigella',shigella:'salmonella-nontyphoidal'};
  function comparison(a,b){
    const fields=[[t('形态线索','Morphology'),i=>i.bacterial.identification[0]],[t('鉴别线索','Key features'),i=>i.bacterial.identification[1]],[t('临床意义','Clinical context'),i=>i.bacterial.clinical[0]],[t('解读提醒','Interpretive caution'),i=>i.bacterial.clinical[2]],[t('天然耐药','Intrinsic resistance'),i=>i.guide.intrinsic],[t('报告规则','Reporting'),i=>i.guide.report]];
-   let nth=0;return table([t('对照项目','Compare'),caption(a),caption(b)],fields.map(([text,fn])=>[text,fn(a)||'—',fn(b)||'—']),t('细菌对照','Organism comparison')).replace(/<td /g,()=>'<td data-organism="'+esc(caption(nth++%2?b:a))+'" ')+'<p class="rv-peer"><a href="'+href(b)+'">'+t('打开条目','Open profile')+' · '+title(b)+' →</a></p>';
+   const groups=[t('形态与鉴别','Morphology and identification'),t('临床解读','Clinical interpretation'),t('耐药与报告','Resistance and reporting')];
+   const head=(i,side)=>`<th scope="col" class="peer-col side-${side}">
+     <div class="peer-meta"><span class="side-key">${side}</span><span>${side==='A'?t('当前菌种','Current organism'):t('对照菌种','Comparison organism')}</span>
+     ${side==='B'?`<button type="button" class="pick-peer" data-pick-peer aria-haspopup="dialog" aria-label="${t('更换对照菌','Change comparison organism')}">${t('更换','Change')}<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12l-3-3M14 11H2l3 3"/></svg></button>`:''}</div>
+     <strong class="peer-name">${title(i)}</strong></th>`;
+   const cell=(i,side,fn)=>`<td class="side-${side}"><span class="peer-mobile" aria-hidden="true"><span class="side-key">${side}</span>${esc(caption(i))}</span><span class="cell-copy">${esc(fn(i)||'—')}</span></td>`;
+   const bodies=groups.map((name,k)=>`<tbody>
+    <tr class="peer-section"><th scope="rowgroup" colspan="3"><span aria-hidden="true">0${k+1}</span>${name}</th></tr>
+    ${fields.slice(2*k,2*k+2).map(([label,fn])=>`<tr class="peer-row"><th scope="row">${esc(label)}</th>${cell(a,'A',fn)}${cell(b,'B',fn)}</tr>`).join('')}
+   </tbody>`).join('');
+   return `<table class="peer-matrix" aria-label="${esc(caption(a)+' / '+caption(b))}">
+   <thead><tr><th scope="col">${t('对照项目','Feature')}</th>${head(a,'A')}${head(b,'B')}</tr></thead>${bodies}</table>
+   <div class="peer-foot"><small>${t('“—” 表示未列出特异性信息，不代表敏感。','A dash means no specific statement is listed. It does not imply susceptibility.')}</small>
+   <a href="${href(b)}">${t('查看','View ')}${esc(caption(b))}${t('条目',' profile')} →</a></div>`;
  }
- function options(peers,chosen){
-   return [...atlasGroups(peers,b=>b.group)].map(([g,items])=>'<optgroup label="'+esc(g)+'">'+items.map(i=>'<option value="'+i.id+'" '+(i===chosen?'selected':'')+'>'+esc(caption(i)+(cn?' · '+i.title:''))+'</option>').join('')+'</optgroup>').join('');
- }
+ const peerLabel=t('与其他细菌对照','Compare with another bacterium');
+ const remembered=new Map();
  function compare(a){
    const peers=bacteria.filter(i=>i.id!==a.id);
-   let previous;try{previous=sessionStorage.getItem('atlas-peer-'+a.id)}catch{}
-   const chosen=peers.find(b=>b.id===previous)||peers.find(b=>b.id===peerDefaults[a.id])||peers.find(b=>b.genus===a.genus)||peers.find(b=>b.group===a.group)||peers[0];
-   return '<details class="rv-compare"><summary>'+t('与其他细菌对照','Compare with another bacterium')+'</summary><div class="rv-pair"><label>'+t('筛选菌名','Find a name')+'<input type="search" autocomplete="off" spellcheck="false" name="peer" data-peer placeholder="'+t('中文名或拉丁名','English or Chinese name')+'"></label><label>'+t('对照条目','Compare with')+'<select data-compare="'+a.id+'">'+options(peers,chosen)+'</select></label></div><div data-comparison>'+comparison(a,chosen)+'</div><small class="rv-muted">'+t('“—” 表示未列出特异性信息，不代表敏感。','A dash means no specific statement is listed. It does not imply susceptibility.')+'</small></details>';
+   let previous=remembered.get(a.id);try{previous=previous||sessionStorage.getItem('atlas-peer-'+a.id)}catch{}
+   const b=peers.find(i=>i.id===previous)||peers.find(i=>i.id===peerDefaults[a.id])||peers.find(i=>i.genus&&i.genus===a.genus)||peers.find(i=>i.group===a.group)||peers[0];
+   return `<details class="rv-compare" id="compare-organisms" data-profile-disclosure data-compare="${esc(a.id)}" data-peer-id="${esc(b.id)}">
+   <summary><span class="peer-label">${peerLabel}</span><span class="peer-preview">${esc(caption(b))}</span></summary>
+   <div data-comparison>${comparison(a,b)}</div>
+   <div class="sr-only" role="status" data-peer-status></div></details>`;
  }
- listen(main,'input',e=>{
-  if(!e.target.matches('[data-peer]'))return;
-  const box=e.target.closest('details'),sel=box.querySelector('select'),a=byId.get(sel.dataset.compare);
-  const q=e.target.value.toLowerCase().trim();
-  const peers=bacteria.filter(i=>i!==a&&[i.title,atlasByLanguage.zh.localizedNames[i.id],i.aliases].join(' ').toLowerCase().includes(q));
-  const b=peers.find(i=>i.id===sel.value)||peers[0];
-  sel.innerHTML=options(peers,b);sel.disabled=!b;
-  box.querySelector('[data-comparison]').innerHTML=b?comparison(a,b):'<p role="status">'+t('没有找到匹配的名称。','No matching names.')+'</p>';
+ const normalizePeer=q=>String(q||'').normalize('NFKC').toLowerCase().replace(/[\s.·_-]+/g,'');
+ const peerTerms=new Map(bacteria.map(i=>[i.id,[i.title,atlasByLanguage.zh.localizedNames[i.id],i.aliases].flat().map(normalizePeer)]));
+ function choices(a,id,query){
+  const q=normalizePeer(query);
+  const matches=bacteria.filter(i=>i.id!==a.id&&(!q||peerTerms.get(i.id).some(term=>term.includes(q))));
+  const shown=[...atlasGroups(matches,i=>i.group)];
+  shown.sort(([x],[y])=>Number(y===a.group)-Number(x===a.group));
+  const rows=shown.map(([group,peers])=>`<section><h3>${esc(group)}</h3>
+   ${peers.map(i=>`<button type="button" data-pick-id="${esc(i.id)}" aria-pressed="${id===i.id}"><span class="peer-name">${title(i)}</span>${id===i.id?'<span class="peer-selected">'+t('已选','Selected')+'</span>':''}</button>`).join('')}</section>`).join('');
+  return {total:matches.length,markup:rows||`<p class="peer-none">${t('没有匹配的其他菌种。请更换关键词。','No other organisms match. Try a different name.')}</p>`};
+ }
+ function filterPeers(picker,input){
+   const a=byId.get(picker.dataset.current);
+   const results=choices(a,picker.dataset.chosen,input.value);
+   const list=picker.querySelector('.peer-options');
+   list.innerHTML=results.markup;list.scrollTop=0;
+   picker.querySelector('output').textContent=t(results.total+' 个可选条目',results.total+(results.total===1?' match':' matches'));
+ }
+ listen(main,'click',e=>{
+   const change=e.target.closest('[data-pick-peer]');if(!change)return;
+   const box=change.closest('.rv-compare'),a=byId.get(box.dataset.compare);
+   const hint=t('搜索中文名、拉丁名或别名','Search by Chinese, Latin or alternate name');
+   openDialog(t('更换对照菌','Change comparison organism'),`<div class="peer-picker" data-current="${esc(a.id)}" data-chosen="${esc(box.dataset.peerId)}">
+     <div class="peer-current"><span class="side-key">A</span>${t('当前菌种','Current organism')}<strong>${esc(caption(a))}</strong></div>
+     <input type="search" autofocus data-peer-search aria-label="${hint}" autocomplete="off" spellcheck="false" placeholder="${hint}">
+     <output aria-live="polite"></output><div class="peer-options"></div></div>`);
+   const picker=dialogBody.querySelector('.peer-picker'),input=picker.querySelector('input');
+   filterPeers(picker,input);input.focus({preventScroll:true});
  });
- listen(main,'change',e=>{
-  const sel=e.target.closest('select[data-compare]');if(!sel)return;
-  const a=byId.get(sel.dataset.compare),b=byId.get(sel.value);
-  if(a?.bacterial&&b?.bacterial&&a!==b){
+ listen(dialog,'input',e=>{
+   if(e.target.matches('[data-peer-search]'))filterPeers(e.target.closest('.peer-picker'),e.target);
+ });
+ listen(dialog,'keydown',e=>{
+   if(e.isComposing||!e.target.matches('[data-peer-search]'))return;
+   const results=dialogBody.querySelectorAll('[data-pick-id]');
+   if(e.key==='ArrowDown'&&results.length){e.preventDefault();results[0].focus()}
+   if(e.key==='Enter'){e.preventDefault();if(results.length===1)results[0].click()}
+ });
+ listen(dialog,'click',e=>{
+   const btn=e.target.closest('[data-pick-id]');if(!btn)return;
+   const box=main.querySelector('.rv-compare'),picker=btn.closest('.peer-picker');
+   if(!box||box.dataset.compare!==picker.dataset.current)return;
+   const a=byId.get(box.dataset.compare),b=byId.get(btn.dataset.pickId);
+   if(!a?.bacterial||!b?.bacterial||a===b)return;
+   dialog.close();
+   if(box.dataset.peerId===b.id)return;
+   remembered.set(a.id,b.id);
    try{sessionStorage.setItem('atlas-peer-'+a.id,b.id)}catch{}
-   sel.closest('details').querySelector('[data-comparison]').innerHTML=comparison(a,b);
-  }
+   box.dataset.peerId=b.id;
+   box.querySelector('.peer-preview').textContent=caption(b);
+   box.querySelector('[data-comparison]').innerHTML=comparison(a,b);
+   box.querySelector('[data-peer-status]').textContent=t('对照菌已更换为','Now comparing with ')+caption(b);
+   box.querySelector('[data-pick-peer]').focus({preventScroll:true});
+   box.scrollIntoView({block:'start'});
  });
  function inline(item,view){
   const topics=linked(item.id);
@@ -3867,7 +4025,7 @@ function referenceRow(ref) {
     <div class="actions">${button("Edit","edit",ref.id)}${button("Remove","remove",ref.id)}</div></div>`;
 }
 const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
-const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead});
+const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead,openDialog,dialog,dialogBody});
 const finder=makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow,pageHead,empty,antibioticSearchMatches,libraryState:()=>library,routeState:()=>route,listen,main,query,dialog,sidebar});
 function searchPage(term=""){return finder.search(term);}
 function libraryPage(tab) {
@@ -3904,6 +4062,15 @@ function routeChange(focus = true) {
   if (dialog.open) dialog.close();
   toggleNavigation(false);
   render();
+  if(route[0]==='organism'&&route[2]==='view'&&route[4]==='compare'){
+    const box=main.querySelector('#compare-organisms');
+    if(box){
+      box.open=true;
+      box.scrollIntoView({block:'start'});
+      if(focus)box.querySelector('summary').focus({preventScroll:true});
+      return;
+    }
+  }
   const legacySpecimenView = route[2] === "view" && route[3] === "specimen-quality";
   const legacyViralMolecularView = route[0] === "organism" && route[2] === "view" && route[3] === "molecular"
     && Boolean(byId.get(route[1])?.viral);
@@ -5275,7 +5442,7 @@ function referenceRow(ref) {
     <div class="actions">${button("编辑","edit",ref.id)}${button("删除","remove",ref.id)}</div></div>`;
 }
 const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
-const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead});
+const review=clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead,openDialog,dialog,dialogBody});
 const finder=makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow,pageHead,empty,antibioticSearchMatches,libraryState:()=>library,routeState:()=>route,listen,main,query,dialog,sidebar});
 function searchPage(term=""){return finder.search(term);}
 function libraryPage(tab) {
@@ -5312,6 +5479,15 @@ function routeChange(focus = true) {
   if (dialog.open) dialog.close();
   toggleNavigation(false);
   render();
+  if(route[0]==='organism'&&route[2]==='view'&&route[4]==='compare'){
+    const box=main.querySelector('#compare-organisms');
+    if(box){
+      box.open=true;
+      box.scrollIntoView({block:'start'});
+      if(focus)box.querySelector('summary').focus({preventScroll:true});
+      return;
+    }
+  }
   const legacySpecimenView = route[2] === "view" && route[3] === "specimen-quality";
   const legacyViralMolecularView = route[0] === "organism" && route[2] === "view" && route[3] === "molecular"
     && Boolean(byId.get(route[1])?.viral);
