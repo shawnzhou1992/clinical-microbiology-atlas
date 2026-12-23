@@ -2,6 +2,14 @@
 
 [中文首页](https://shawnzhou1992.github.io/clinical-microbiology-atlas/zh.html) · [English](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=en) · [鉴别与报告审核](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#review)
 
+## 02 临床感染与诊断
+
+[专题目录](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#clinical) · [血流感染连续病例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#clinical/bsi) · [Clinical syndromes](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=en#clinical)
+
+- 12 个中英文专题从患者表现、标本和证据出发，提供沟通示例、模拟病例、判断依据、产品评审要点及相关资料。
+- 建议先读血流感染的三次报告，再对照导管相关血流感染、心内膜炎和脓毒症。可用 BSI、BALF、PJI 等词筛选。
+- 病例均为教学模拟。沟通示例仅供讨论，需结合具体患者、实验室规范和产品说明书。
+
 ## 产品开发
 
 [产品开发目录](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development) · [符合率计算器](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/agreement)
