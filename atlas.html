@@ -2301,13 +2301,12 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .sidebar .brand:lang(zh){font-size:1rem;letter-spacing:0}
 .cover-copy h1{font-size:clamp(1.85rem,2.7vw,2.85rem);text-wrap:balance}
 .cover-copy h1:lang(zh){font-size:clamp(1.6rem,2.47vw,2.65rem);letter-spacing:0}
-.rd,.rd-home{--sea:light-dark(#06695f,#85d9cc);--mist:color-mix(in srgb,var(--sea) 6%,var(--paper));min-width:0;overflow-wrap:anywhere}
-.rd-home{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:18px}
-.rd-home>a,.rd-grid a,.rd-tool,.rd-mini{display:block;color:var(--ink);padding:17px 19px;border:1px solid var(--line);background:var(--paper);text-decoration:none;border-radius:14px}
-.rd-home b,.rd-mini b,.rd-grid b,.rd-tool strong{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.48;font-weight:660}
-.rd-home a:first-child,.rd-tool,.rd-scope{background:var(--mist);color:var(--sea);border-color:color-mix(in srgb,var(--sea) 24%,var(--paper))}
-.rd-home small,.rd-grid p,.rd-mini span,.rd-fine,.rd-rates small{display:block;color:var(--muted);font-size:.89rem;line-height:1.65;margin:6px 0 0}
-.rd-home a:hover,.rd-grid a:hover,.rd-mini:hover,.rd-tool:hover{border-color:var(--sea);color:var(--sea)}
+.rd{--sea:light-dark(#06695f,#85d9cc);--mist:color-mix(in srgb,var(--sea) 6%,var(--paper));min-width:0;overflow-wrap:anywhere}
+.rd-grid a,.rd-tool,.rd-mini{display:block;color:var(--ink);padding:17px 19px;border:1px solid var(--line);background:var(--paper);text-decoration:none;border-radius:14px}
+.rd-mini b,.rd-grid b,.rd-tool strong{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.48;font-weight:660}
+.rd-tool,.rd-scope{background:var(--mist);color:var(--sea);border-color:color-mix(in srgb,var(--sea) 24%,var(--paper))}
+.rd-grid p,.rd-mini span,.rd-fine,.rd-rates small{display:block;color:var(--muted);font-size:.89rem;line-height:1.65;margin:6px 0 0}
+.rd-grid a:hover,.rd-mini:hover,.rd-tool:hover{border-color:var(--sea);color:var(--sea)}
 .rd-map,.rd-rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .rd-map span{border-bottom:2px solid var(--sea);padding:7px 0 11px;line-height:1.4;font-weight:620}
 .rd-map small,.rd-check small{color:var(--sea);font-weight:600;display:block;font-size:.85rem;margin-bottom:5px}
@@ -2343,8 +2342,7 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .rd-rates strong{display:block;font-size:1.6rem;color:var(--sea);margin:5px 0}
 .rd [data-rd-caption],.rd .rd-fine{line-height:1.7;margin:14px 0}
 @media(max-width:50rem){
- .rd-grid,.rd-home{grid-template-columns:minmax(0,1fr);gap:8px}
- .rd-home>a{padding:12px 15px}.rd-home small{margin:2px 0 0}
+ .rd-grid{grid-template-columns:minmax(0,1fr);gap:8px}
  .rd-map{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rd-seq>li{gap:11px}.rd-seq>li>span{width:32px;height:32px}
  .rd-table :is(th,td){padding:6px 3px;font-size:.85rem}
@@ -2355,34 +2353,46 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 }
 .rd-scope p+strong{display:block;margin-top:10px}
 
-.cl .cl-mark,.cl-grid small,.cl-course small{color:var(--sea);font-size:.82rem;font-weight:650;letter-spacing:.04em}
-.cl .page-head{margin:8px 0 18px}
-.cl-start,.cl-next{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.cl-start{border:1px solid var(--line);border-radius:14px;background:var(--mist);padding:18px 20px}
-.cl-start a{flex:2 1 300px;color:var(--sea);text-decoration:none}
-.cl-start span,.cl-grid p{display:block;margin:6px 0 0;font-size:.91rem;color:var(--muted);line-height:1.6}
-.cl-start input{min-width:0;width:100%;flex:1 1 210px;background:var(--paper);color:var(--ink);border:1px solid var(--strong-line);padding:12px 14px;border-radius:9px;font:inherit}
-.cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cl-grid a{display:block;background:var(--paper);padding:17px 20px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
-.cl-grid small{display:flex;justify-content:space-between;margin-bottom:7px}
-.cl-grid strong{line-height:1.5}
-.cl-grid a:is(:hover,:focus-visible){border-color:var(--sea);background:var(--mist)}
-.cl :is(.cl-report,.cl-course,.cl-quiz,.cl-ivd) p{line-height:1.8;margin:6px 0;color:var(--ink)}
-.cl .cl-report,.cl .cl-quiz{margin-top:20px;padding:16px 20px;background:var(--mist);border-radius:0 12px 12px 0;border-left:3px solid var(--sea)}
-.cl .cl-quiz{background:var(--paper);border:1px solid var(--strong-line);border-radius:12px}
-.cl :is(.cl-report,.cl-quiz) h2{font-size:1.02rem;margin:0;color:var(--sea)}
-.cl-course details,.cl-quiz details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
-.cl-course summary,.cl-quiz summary{cursor:pointer;line-height:1.65;font-weight:620}
-.cl-course small{margin-right:14px}
-.cl-quiz summary,.cl-course a,.cl-ivd a{color:var(--sea)}
-.cl-ivd a,.cl-course a{display:inline-block;margin:7px 18px 0 0;font-weight:600}
-.cl-ivd,.cl-next,.cl-related{border-bottom:1px solid var(--line);padding-bottom:16px}
-.cl-next,.cl-related{border-bottom:none;border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-size:.92rem}
-.cl-next a:first-child{margin-right:auto}
-.cl-related .chips{margin-top:10px}
-@media(max-width:46rem){.cl-grid{grid-template-columns:minmax(0,1fr);gap:8px}.cl-grid a,.cl-start,.cl .cl-report,.cl .cl-quiz{padding:14px}.cl-grid small{margin-bottom:3px}.cl-next{align-items:flex-start;flex-direction:column}}
-@media(min-width:50.01rem){.rd-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:86rem){.rd-home{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-directory .catalog-row .meta{font-weight:500;white-space:nowrap;margin-inline-start:.35em}
+.cl-directory .catalog-row span{line-height:1.6}
+.cl-directory .pf-group:last-child{margin-bottom:0}
+.cl-reader-end,.cl-cross{display:flex;align-items:baseline;gap:12px 20px;border-top:1px solid var(--line);margin-top:var(--chapter-gap,28px);padding-top:18px;font-size:.92rem}
+.cl-reader-end{justify-content:space-between}
+.cl-reader-end a,.cl-cross>a{font-weight:590;text-decoration:none}
+.cl-reader-end a:hover,.cl-cross>a:hover{text-decoration:underline}
+.cl-reader-end a:first-child{color:var(--muted);flex:none}
+.cl-reader-end a:last-child{text-align:right}
+.cl-cross{flex-wrap:wrap}
+.cl-cross>.chips{margin:0;flex:1 1 300px}
+.cl-cross .chip{max-width:100%;white-space:normal;line-height:1.5}
+.cl-caution{font-size:.81rem;line-height:1.7;margin-top:16px}
+.quick-profile[data-section=clinical] .pf-steps p{color:var(--ink)}
+.quick-profile[data-section=clinical] .pf-body>h2:first-child{margin-top:0}
+.quick-profile[data-section=clinical] .profile-disclosure summary span{line-height:1.65;white-space:normal;text-wrap:pretty}
+.quick-profile[data-section=clinical] .profile-disclosure p{line-height:1.8}
+.quick-profile[data-section=clinical] .catalog-list{margin-top:16px}
+.quick-profile[data-section=clinical] .catalog-list.cl-links{border-top:0;margin-top:0}
+.home-lines.cl-home{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-lines.cl-home .home-line{border:0;gap:10px;padding-inline:14px;min-width:0;overflow-wrap:anywhere}
+.cl-home .home-line+.home-line{border-inline-start:1px solid var(--line)}
+@media(max-width:76rem){
+ .home-lines.cl-home{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cl-home .home-line:nth-child(odd){border-inline-start:none}
+ .cl-home .home-line:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:44rem){
+ .home-lines.cl-home .home-line{font-size:.86rem;gap:6px;padding:10px;min-height:50px}
+ .cl-home .home-line svg{display:none}
+ .quick-profile[data-section=clinical] .chapter-bar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:2px}
+ .quick-profile[data-section=clinical] .chapter-bar nav a{min-width:0;justify-content:center;white-space:normal;font-size:clamp(.78rem,3.45vw,.89rem);padding:6px 2px;line-height:1.32;text-align:center}
+ .quick-profile[data-section=clinical] .chapter-bar nav:lang(en){grid-template-columns:1.28fr .75fr 1fr 1.12fr}
+ .quick-profile[data-section=clinical] .chapter-bar nav:lang(en) a{font-size:.78rem}
+}
+@media(max-width:375px){
+ .home-lines.cl-home .overview-icon{display:none}
+ .quick-profile[data-section=clinical] .chapter-bar nav:lang(en){grid-template-columns:1fr 1fr}
+ .quick-profile[data-section=clinical] .chapter-bar nav:lang(zh) a{font-size:.74rem}
+}
 </style>
 </head>
 <body>
@@ -2513,60 +2523,114 @@ function rdRates(v){
   return {m,n,p,lo:Math.max(0,center-r),hi:Math.min(1,center+r)};
  });
 }
-function clinicalModule({esc,main,listen,chipLinks,pageHead}){
+function clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,disclosure,sourceLink,facts}){
  const db=window.ATLAS,zh=db===atlasByLanguage.zh,t=(a,b)=>zh?a:b,all=db.syndromes;
  const name=t('临床感染与诊断','Clinical syndromes');
- const groups=[t('血流与血管内感染','Bloodstream and endovascular disease'),t('按感染部位判断','Site-specific syndromes'),t('深部感染与特殊情境','Deep infections and special contexts')];
  const find=id=>all.find(x=>x.id===id);
+ const groups=[
+  [t('血流与全身感染','Bloodstream and systemic infection'),['bsi','sepsis','line','ie']],
+  [t('按感染部位查阅','Infections by site'),['uti','air','gi','cns','ssti','joint']],
+  [t('侵袭性真菌病与耐药菌筛查','Invasive fungal disease and MDRO screening'),['fungal','mdro']]
+ ];
+ const sequence=groups.flatMap(([,ids])=>ids);
  const branches=db.pathways.find(x=>x.id==='culture-context').branches;
- const catalogue=(query='')=>{
-  const q=query.trim().toLowerCase();
-  const show=all.filter(x=>!q||[x.title,x.code,x.q,x.aliases,...x.links.map(i=>db.localizedNames?.[i]||i)].join(' ').toLowerCase().includes(q));
-  return groups.map((g,i)=>{
-   const matches=show.filter(x=>x.group===i);
-   if(!matches.length)return '';
-   return `<section><h2>${g}</h2><div class="cl-grid">${matches.map(x=>`<a href="#clinical/${x.id}"><small>${esc(x.code)} <span aria-hidden="true">↗</span></small><strong>${esc(x.title)}</strong><p>${esc(x.q)}</p></a>`).join('')}</div></section>`
-  }).join('')||`<p class="rd-fine">${t('没有匹配的专题。试试“菌尿”或“BSI”。','No matches. Try UTI or BSI.')}</p>`;
+ const panes=[['overview',t('临床判断','Assessment')],['cases',t('病例练习','Cases')],['development',t('产品开发','Product design')],['resources',t('相关资料','Resources')]];
+ const url=(x,v='overview')=>'#clinical/'+x.id+(v==='overview'?'':'/view/'+v);
+ const headings={
+   bsi:t(['先区分污染与真实感染','核对独立采集的证据','结合菌种和装置判断风险'],['Distinguish contamination from infection','Check independent collections','Weigh organism and device risk']),
+   sepsis:t(['区分脓毒症与菌血症','对照器官功能基线','理解阴性结果的局限'],['Separate sepsis from bacteremia','Compare organ function with baseline','Understand a negative result']),
+   line:t(['区分临床诊断与监测定义','比较导管和外周血结果','判断时间差能否用于归因'],['Distinguish diagnosis from surveillance','Compare line and peripheral findings','Assess the timing evidence']),
+   ie:t(['识别瓣膜和装置风险','串联血培养与影像证据','复核阴性检查的局限'],['Identify valve and device risks','Integrate cultures and imaging','Review limitations of negative tests']),
+   uti:t(['确认可归因的症状','结合导尿史和标本来源','识别无症状菌尿及特殊情况'],['Identify attributable symptoms','Check catheter and specimen history','Recognize asymptomatic bacteriuria and exceptions']),
+   air:t(['确认呼吸状态是否改变','对照既往结果和标本来源','区分气道定植与感染'],['Assess respiratory changes','Compare baseline findings and specimen source','Distinguish airway carriage from infection']),
+   gi:t(['明确腹泻的病程','排查其他原因','分别解读毒素基因和游离毒素'],['Establish the clinical course','Review competing causes','Distinguish toxin genes from free toxin']),
+   cns:t(['识别急性脑膜炎风险','整合脑脊液与病史','核对用药时序及面板覆盖'],['Recognize acute meningitis risk','Integrate CSF findings and history','Review prior therapy and panel scope']),
+   ssti:t(['评估炎症和进展速度','确定取材层次','判断表面结果能否代表深部病灶'],['Assess inflammation and progression','Establish specimen depth','Assess whether surface findings reflect deeper disease']),
+   joint:t(['区分原生关节和假体关节','核对独立标本及组织学','权衡单份阳性的意义'],['Identify joint and implant context','Review independent samples and histology','Weigh a single positive finding']),
+   fungal:t(['评估宿主风险','区分气道和血液证据','明确真菌标志物的局限'],['Assess host susceptibility','Distinguish airway and blood findings','Check biomarker limitations']),
+   mdro:t(['区分携带筛查与感染诊断','核对标本和菌株归属','界定药敏推断范围'],['Separate screening from diagnosis','Check specimen and organism linkage','Limit susceptibility inferences'])
  };
- listen(main,'input',e=>{if(e.target.matches('[data-cl-search]'))main.querySelector('.cl-list').innerHTML=catalogue(e.target.value)});
- function index(){
-  return `<div class="rd cl"><small class="cl-mark">02　/　${t('临床专题','Clinical topics')}</small>
-  ${pageHead(name,t('从患者表现出发，判断检出结果的临床意义，再界定产品能支持的结论。','Start with the patient, interpret the finding and define what the test can support.'))}
-  <div class="cl-start"><a href="#clinical/bsi"><strong>${t('从血培养阳性开始','Start with a positive blood culture')} →</strong><span>${t('跟随三次报告，逐步判断是否为真实感染、来源在哪里、何时需要升级沟通。','Follow three reports and reconsider significance, source and urgency.')}</span></a>
-  <input type="search" data-cl-search aria-label="${t('筛选临床专题','Filter clinical topics')}" placeholder="${t('查专题、缩写或菌名','Filter by topic or abbreviation')}"></div>
-  <div class="cl-list" aria-live="polite">${catalogue()}</div></div>`;
+ function catalogue(query=''){
+  const q=query.trim().toLowerCase();
+  const match=x=>!q||[x.title,x.code,x.q,x.aliases,...x.links.flatMap(i=>[atlasByLanguage.zh.localizedNames[i],byId.get(i)?.title])].join(' ').toLowerCase().includes(q);
+  return groups.map(([g,ids])=>{
+   const list=ids.map(find).filter(match);
+   return list.length?`<section class="pf-group method-category"><h2>${g}<small>${list.length}</small></h2>
+    <div class="catalog-list">${list.map(x=>`<a class="catalog-row catalog-link compact-row" href="${url(x)}"><strong>${esc(x.title)}${x.code.toLowerCase()===x.title.toLowerCase()?'':` <small class="meta" lang="en">${esc(x.code)}</small>`}</strong><span>${esc(x.q)}</span></a>`).join('')}</div></section>`:'';
+  }).join('')||`<p class="empty">${t('没有匹配的专题。试试“菌尿”或“BSI”。','No matches. Try UTI or BSI.')}</p>`;
  }
- function course(x){
-  return `<section class="cl-course"><h2>${t('连续病例 · 同一患者的三次报告','Serial case · three reports for one patient')}</h2>
-  <p>${t('一名带有人工主动脉瓣和中心静脉导管的患者出现寒战、发热。逐条阅读，每次先想清楚哪项结论需要改变。','A patient with a prosthetic aortic valve and a central line develops fever and rigors. Decide what changes at each update.')}</p>
-  ${x.course.map(([a,b,c,k],i)=>`<details><summary><small>0${i+1}　${esc(a)}</small>${esc(b)}</summary><p>${esc(c)}</p><a href="#clinical/${k}">${esc(find(k).title)} →</a></details>`).join('')}</section>`;
+ listen(main,'input',e=>{
+  if(!e.target.matches('[data-cl-search]'))return;
+  const term=e.target.value.slice(0,90);
+  main.querySelector('.cl-list').innerHTML=catalogue(term);
+ });
+ function index(){
+  return `<div class="pf-index-page cl-directory">${pageHead(name,t('12 个专题 · 按临床问题查阅','12 topics by clinical question'))}
+  <label class="pf-find"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input type="search" data-cl-search aria-label="${t('筛选临床专题','Filter clinical topics')}" autocomplete="off" maxlength="90" placeholder="${t('搜索感染部位、菌名或缩写，如血流、铜绿、PJI','Search by site, organism or abbreviation')}"></label>
+  <div class="pf-list cl-list" aria-live="polite">${catalogue()}</div></div>`;
+ }
+ const chips=links=>`<div class="chips related">${links.map(([path,label])=>`<a class="chip" href="${path}">${esc(label)}</a>`).join('')}</div>`;
+ const note=(label,text)=>`<div class="pf-body"><section class="pf-report"><header><b>${label}</b><span>${t('教学示例','For education')}</span></header><p>${esc(text)}</p></section></div>`;
+ const row=(path,label)=>`<a class="catalog-row catalog-link label-only" href="${path}"><strong>${esc(label)}</strong></a>`;
+ function assessment(x){
+  return `<section class="pf-body"><h2>${esc(x.q)}</h2><ol class="pf-steps">${x.rows.map((s,i)=>`<li><span aria-hidden="true">${i+1}</span><div><h3>${headings[x.id][i]}</h3><p>${esc(s)}</p></div></li>`).join('')}</ol></section>
+   ${note(t('临床沟通示例','Example communication'),x.report)}`;
+ }
+ function cases(x){
+  const course=x.course?`<h2>${t('连续病例 · 同一患者的三次报告','Serial case · three reports for one patient')}</h2>
+   <p>${t('患者有人工主动脉瓣和中心静脉导管，出现寒战、发热。每读到一份新报告，先判断哪些结论需要改变，再展开解析。','A patient with a prosthetic aortic valve and central line develops fever and rigors. Reconsider the evidence at each update before revealing the reasoning.')}</p>
+   ${x.course.map(([label,prompt,answer,key],i)=>disclosure('clinical-step-'+i,label+' · '+prompt,`<div><p>${esc(answer)}</p><p class="profile-related"><a href="#clinical/${key}">${esc(find(key).title)} →</a></p></div>`)).join('')}`:'';
+  return course+`<h2>${x.course?t('独立练习 · 混合阳性瓶','Separate exercise · a mixed result'):t('模拟病例','Practice case')}</h2>
+   <p>${esc(x.challenge)}</p>
+   ${disclosure('clinical-answer',t('查看判断依据','Show reasoning'),`<p>${esc(x.answer)}</p>`)}
+   ${x.cases.length?`<h2>${t('对照病例','Related cases')}</h2><div class="catalog-list">${x.cases.map(k=>row('#pathway/culture-context/view/interpretation/'+k,branches.find(c=>c.slug===k).label)).join('')}</div>`:''}`;
+ }
+ function product(x){
+  const dev=db.development.find(y=>y.id===x.dev);
+  return `<h2>${t('本专题的产品评审要点','Product review considerations')}</h2><p>${esc(x.ivd)}</p>
+   <h2>${t('关联产品场景','Related product scenario')} · ${esc(dev.title)}</h2>
+   ${facts([[t('临床需求','Clinical need'),dev.rows[0]],[t('产品设计','Design'),dev.rows[2]],[t('性能评价','Performance'),dev.rows[3]]])}
+   <div class="catalog-list cl-links">${row('#development/'+dev.id,t('查看完整产品专题','Open product brief'))}
+   ${x.id==='bsi'?row('#review/bcid-report',t('练习阳性血培养快速报告审核','Review a rapid blood culture report')):''}
+   ${x.id==='mdro'?row('#development/agreement',t('比较靶标级与样本级符合率','Compare target and sample agreement')):''}</div>`;
+ }
+ function resources(x){
+  const org=x.links.filter(k=>byId.get(k).family),methods=x.links.filter(k=>!byId.get(k).family);
+  const cross=(label,content)=>`<div><strong>${label}</strong>${content}</div>`;
+  return `<h2>${t('站内查阅','Knowledge base')}</h2><div class="pf-related">
+   ${cross(t('检验流程','Pathways'),chipLinks(x.flows))}
+   ${org.length?cross(t('病原体','Organisms'),chipLinks(org)):''}
+   ${methods.length?cross(t('检测方法','Methods'),chipLinks(methods)):''}
+   ${cross(t('关联专题','Related topics'),chips(x.next.map(k=>[url(find(k)),find(k).title])))}</div>
+   <h2>${t('指南与原始资料','Guidelines and primary sources')}</h2>
+   <section class="study-section"><ul class="source-list">${x.sources.map(k=>`<li>${sourceLink(db.sources[k])}</li>`).join('')}</ul></section>`;
  }
  function article(x){
-  const labels=[t('先看患者','Clinical context'),t('核对标本与证据','Specimen and evidence'),t('识别误判','Interpretation pitfalls')];
-  const dev=db.development.find(y=>y.id===x.dev);
-  return `<div class="rd rd-article cl"><a class="rd-back" href="#clinical">← 02 · ${name}</a>
-  ${pageHead(x.title,x.q)}
-  <ol class="rd-seq">${x.rows.map((v,i)=>`<li><span>0${i+1}</span><div><h2>${labels[i]}</h2><p>${esc(v)}</p></div></li>`).join('')}</ol>
-  <section class="cl-report"><h2>${t('沟通示例','Example communication')}</h2><p>${esc(x.report)}</p></section>
-  ${x.course?course(x):''}
-  <section class="cl-quiz"><h2>${t('模拟病例 · 你会怎么判断？','Case exercise · what would you conclude?')}</h2><p>${esc(x.challenge)}</p>
-  <details><summary>${t('展开判断依据','Show reasoning')}</summary><p>${esc(x.answer)}</p></details></section>
-  <section class="cl-ivd"><h2>${t('对诊断产品的启发','Implications for diagnostic products')}</h2><p>${esc(x.ivd)}</p><a href="#development/${dev.id}">${t('产品开发','Product development')} · ${esc(dev.title)} →</a>
-  ${x.id==='bsi'?`<a href="#review/bcid-report">${t('练习阳性血培养快速报告审核','Review a rapid blood culture report')} →</a>`:''}
-  ${x.id==='mdro'?`<a href="#development/agreement">${t('比较靶标级与样本级符合率','Compare target and specimen agreement')} →</a>`:''}</section>
-  <h2>${t('检验流程','Laboratory pathways')}</h2>${chipLinks(x.flows)}
-  ${x.cases.length?`<h2>${t('对照病例','Related cases')}</h2><div class="chips">${x.cases.map(k=>`<a class="chip" href="#pathway/culture-context/view/interpretation/${k}">${esc(branches.find(c=>c.slug===k).label)}</a>`).join('')}</div>`:''}
-  <h2>${t('相关病原体与方法','Organisms and methods')}</h2>${chipLinks(x.links)}
-  <details class="rd-refs"><summary>${t('指南与原始资料','Guidelines and primary sources')} (${x.sources.length})</summary>${x.sources.map(k=>db.sources[k]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.org)} · ${esc(r.title)} ↗</a>`).join('')}</details>
-  <p class="rd-fine">${t('用于学习和产品评审。模拟病例与沟通示例不能替代临床评估、本地报告规范或产品说明书。','For education and product review. Simulations do not replace clinical assessment, local reporting policies or assay instructions.')}</p>
-  <nav class="cl-next"><a href="#clinical">← ${name}</a>${x.next.map(k=>`<a href="#clinical/${k}">${esc(find(k).title)} →</a>`).join('')}</nav></div>`;
+  const group=groups.find(([,ids])=>ids.includes(x.id));
+  const sub=[x.code.toLowerCase()===x.title.toLowerCase()?'':x.code,group[0]].filter(Boolean).join(' · ');
+  const blocks=[assessment,cases,product,resources];
+  const views=panes.map(([id,label],i)=>({id,label,content:()=>blocks[i](x)}));
+  return detailLayout({...x,kind:'clinical'},{back:'#clinical',backLabel:t('全部临床专题','All clinical topics'),lineage:sub,views});
+ }
+ function footer(x,v){
+  const i=panes.findIndex(p=>p[0]===v),next=find(sequence[sequence.indexOf(x.id)+1]);
+  const dest=i+1<panes.length?[url(x,panes[i+1][0]),panes[i+1][1]]:next?[url(next),t('下一专题','Next topic')+' · '+next.title]:['#clinical',name];
+  return `<nav class="cl-reader-end" aria-label="${t('阅读导航','Reading navigation')}"><a href="#clinical">${t('返回目录','All topics')}</a><a href="${dest[0]}">${esc(dest[1])} →</a></nav>
+   <p class="meta cl-caution">${t('仅供学习和产品评审。模拟病例与沟通示例不能替代临床评估、本地报告规范或产品说明书。','For education and product review. Examples do not replace clinical assessment, local reporting policies or assay instructions.')}</p>`;
  }
  function related(item,view){
   if(view!=='clinical'&&view!=='pathway')return '';
   const list=all.filter(x=>(view==='clinical'?x.links:x.flows).includes(item.id));
-  return list.length?`<div class="cl-related"><strong>02 · ${name}</strong><div class="chips">${list.map(x=>`<a class="chip" href="#clinical/${x.id}">${esc(x.title)}</a>`).join('')}</div></div>`:'';
+  return clinicalLinks(list,esc);
  }
- return {name,related,page:id=>find(id)?article(find(id)):index(),label:id=>find(id)?.title};
+ return {name,related,footer,page:id=>find(id)?article(find(id)):index(),label:id=>find(id)?.title};
+}
+function clinicalLinks(list,esc){
+ if(!list.length)return '';
+ const zh=window.ATLAS===atlasByLanguage.zh;
+ const title=zh?'临床感染与诊断':'Clinical syndromes';
+ return `<aside class="cl-cross profile-related"><a href="#clinical">${title}</a><div class="chips related">${list.map(x=>`<a class="chip" href="#clinical/${x.id}">${esc(x.title)}</a>`).join('')}</div></aside>`;
 }
 
 function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
@@ -2592,7 +2656,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
   const nav=[...x.links,x.flow].map(id=>byId.get(id));
   return `<div class="rd rd-article">${back}${pageHead(x.title,x.q)}
   ${sequence(x.rows)}
-  ${db.syndromes.some(y=>y.dev===x.id)?`<div class="cl-related"><strong>02 · ${t('临床感染与诊断','Clinical syndromes')}</strong><div class="chips">${db.syndromes.filter(y=>y.dev===x.id).map(y=>`<a class="chip" href="#clinical/${y.id}">${esc(y.title)}</a>`).join('')}</div></div>`:''}
+  ${clinicalLinks(db.syndromes.filter(y=>y.dev===x.id),esc)}
   <details class="rd-check"><summary><small>${t('评审问题','Review question')}</small>${esc(x.challenge)}</summary><p>${esc(x.answer)}</p></details>
   <h2>${t('关联条目','Related entries')}</h2><div class="chips">${nav.map(i=>`<a class="chip" href="${href(i)}${i.steps?'':'/view/development'}">${esc(db.localizedNames?.[i.id]||i.title)}</a>`).join('')}<a class="chip" href="#review/${topic.id}">${esc(topic.title[zh?0:1])}</a></div>
   ${['mdro','panel','serology'].includes(x.id)?calcLink:''}${refs(x.sources)}</div>`;
@@ -2950,7 +3014,7 @@ function prepareOutline(main,cn){
  if(!contents)return;
  const list=contents.querySelector('.jump-list');
  const reading=main.querySelector('.quick-pane');
- const parts=[...main.querySelectorAll('.quick-pane h2,.quick-pane .specimen-quality h3,.quick-pane .profile-disclosure>summary,.rv-inline>h2,.strain-reference h2,.profile-notes>details>summary')].filter(el=>!el.parentElement.closest('details')||el.matches('summary'));
+ const parts=[...main.querySelectorAll('.quick-pane h2,.quick-profile[data-section=clinical] .pf-steps h3,.quick-pane .specimen-quality h3,.quick-pane .profile-disclosure>summary,.rv-inline>h2,.strain-reference h2,.profile-notes>details>summary')].filter(el=>!el.parentElement.closest('details')||el.matches('summary'));
  if(!parts.length||!reading.contains(parts[0])||parts[0].closest('details')||reading.firstElementChild?.matches('p,dl')){
    parts.unshift(reading);
  }
@@ -3312,11 +3376,8 @@ function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames}){
     </form>
     ${finder.overviewExtras()}</div>
   </section>
-  <nav class="rd-home" aria-label="${navigationNames.clinical} · ${navigationNames.development}">
-    <a href="#clinical"><b>02 · ${navigationNames.clinical}${arrow}</b><small>${t('12 个专题 · 模拟病例与报告解读','12 topics · clinical cases and reports')}</small></a>
-    <a href="#development"><b>${navigationNames.development}${arrow}</b><small>${t('6 个临床场景 · 4 个跨场景专题','6 clinical settings · 4 cross-cutting topics')}</small></a>
-    <a href="#development/rapid"><b>${t('快速药敏','Rapid AST')}${arrow}</b><small>${t('报告时效、分类与折点版本','Time to report, categories and breakpoints')}</small></a>
-    <a href="#development/agreement"><b>${t('符合率计算器','Agreement calculator')}${arrow}</b><small>PPA · NPA · OPA · 95% CI</small></a>
+  <nav class="home-lines cl-home" aria-label="${t('常用入口','Quick links')}">
+    ${[['clinical','pathways',navigationNames.clinical],['development','review',navigationNames.development],['development/rapid','ast',t('快速药敏','Rapid AST')],['development/agreement','methods',t('符合率计算器','Agreement calculator')]].map(([path,icon,label])=>`<a class="home-line" href="#${path}"><span class="overview-icon icon-${icon}" aria-hidden="true"></span>${esc(label)}${arrow}</a>`).join('')}
   </nav>
   <section class="home-families">${heading(navigationNames.organisms,'#organisms')}<div class="family-grid">${familyLinks}</div></section>
   <div class="home-resources">
@@ -4412,10 +4473,10 @@ function bookmark(id) {
 }
 function detailHead(item, back, label, subtitle) {
   const section=type(item);
-  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways'})[section];
+  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways','clinical':'pathways'})[section];
   const primary=window.ATLAS.organismVisuals[item.id]||item.practice?.figures?.[0];
   const shortcut=primary?`<button type="button" class="button plate-link" data-action="view-image" data-id="${esc(primary)}" aria-haspopup="dialog"><span class="icon-gallery" aria-hidden="true"></span>${window.ATLAS===atlasByLanguage.zh?'看图':'Image'}</button>`:'';
-  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div><div class="actions">${shortcut}${bookmark(item.id)}</div></header>`;
+  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div>${section==='clinical'?'':`<div class="actions">${shortcut}${bookmark(item.id)}</div>`}</header>`;
 }
 function plateImage(photo) {
   if(photo.chart)return `<img src="data:image/svg+xml;charset=utf-8,${esc(encodeURIComponent(photo.chart))}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async">`;
@@ -4475,15 +4536,15 @@ function detailLayout(item, {back, backLabel, lineage, views, extraSources = [],
        <div class="jump-list"></div>
       </details></div>
       <div class="${visual ? "organism-reading" : "text-reading"}">
-        <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${clinic.related(item,view.id)}${view.id==="development"?"":review.evidence(item,view.id)}</article>
+        <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${clinic.related(item,view.id)}${item.kind==="clinical"||view.id==="development"?"":review.evidence(item,view.id)}</article>
         ${visual}
       </div>
-      ${view.id==="development"?"":review.profile(item,view.id)}
+      ${item.kind==="clinical"||view.id==="development"?"":review.profile(item,view.id)}
       ${reference}
-      <div class="profile-notes">
+      ${item.kind==="clinical"?clinic.footer(item,view.id):`<div class="profile-notes">
           ${view.notes?.(legacySection) ?? ""}
           ${disclosure("sources","Sources",sourcePanel(item,extraSources),{open:legacySection === "sources"})}
-      </div>
+      </div>`}
     </div>`;
 }
 function specimenQualityContent(item, note) {
@@ -4793,7 +4854,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">Attached to ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("Edit","edit",ref.id)}${button("Remove","remove",ref.id)}</div></div>`;
 }
-const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead});
+const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,disclosure,sourceLink,facts});
 const rd=productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href});
 const pathwaysUI=clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,routeOf:()=>route,main,listen});
 const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
@@ -4821,7 +4882,7 @@ function render() {
   updateNavigation(page,selected,detail ? item : null);
   finder.afterRender(page,detail);
   main.dataset.atlasPage=page;
-  if(detail)prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
+  if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
   document.title = ["clinical","development"].includes(page) ? (page==="clinical"?(clinic.label(id)||clinic.name):(rd.label(id)||rd.name))+" | "+(window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base") : detail ? item.title + " | Microbiology Diagnostics Product Development Knowledge Base" : "Microbiology Diagnostics Product Development Knowledge Base";
 }
@@ -5816,10 +5877,10 @@ function bookmark(id) {
 }
 function detailHead(item, back, label, subtitle) {
   const section=type(item);
-  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways'})[section];
+  const pictogram=item.family?['bacteria','fungi','viruses','parasites'][familyNames.indexOf(item.family)]:({'ast-method':'ast','antibiotic':'antibiotics','method':'methods','pathway':'pathways','clinical':'pathways'})[section];
   const primary=window.ATLAS.organismVisuals[item.id]||item.practice?.figures?.[0];
   const shortcut=primary?`<button type="button" class="button plate-link" data-action="view-image" data-id="${esc(primary)}" aria-haspopup="dialog"><span class="icon-gallery" aria-hidden="true"></span>${window.ATLAS===atlasByLanguage.zh?'看图':'Image'}</button>`:'';
-  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div><div class="actions">${shortcut}${bookmark(item.id)}</div></header>`;
+  return `<a class="back detail-back" href="${back}">${label}</a><header class="page-head detail-head" data-section="${section}"><div class="record-title"><span aria-hidden="true" class="overview-icon icon-${pictogram||'organisms'}"></span><div class="record-heading"><h1>${title(item)}</h1>${subtitle}</div></div>${section==='clinical'?'':`<div class="actions">${shortcut}${bookmark(item.id)}</div>`}</header>`;
 }
 function plateImage(photo) {
   if(photo.chart)return `<img src="data:image/svg+xml;charset=utf-8,${esc(encodeURIComponent(photo.chart))}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async">`;
@@ -5879,15 +5940,15 @@ function detailLayout(item, {back, backLabel, lineage, views, extraSources = [],
        <div class="jump-list"></div>
       </details></div>
       <div class="${visual ? "organism-reading" : "text-reading"}">
-        <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${clinic.related(item,view.id)}${view.id==="development"?"":review.evidence(item,view.id)}</article>
+        <article class="quick-pane" aria-label="${esc(view.label)}">${view.content()}${clinic.related(item,view.id)}${item.kind==="clinical"||view.id==="development"?"":review.evidence(item,view.id)}</article>
         ${visual}
       </div>
-      ${view.id==="development"?"":review.profile(item,view.id)}
+      ${item.kind==="clinical"||view.id==="development"?"":review.profile(item,view.id)}
       ${reference}
-      <div class="profile-notes">
+      ${item.kind==="clinical"?clinic.footer(item,view.id):`<div class="profile-notes">
           ${view.notes?.(legacySection) ?? ""}
           ${disclosure("sources","参考资料",sourcePanel(item,extraSources),{open:legacySection === "sources"})}
-      </div>
+      </div>`}
     </div>`;
 }
 function specimenQualityContent(item, note) {
@@ -6197,7 +6258,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">关联条目 · ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("编辑","edit",ref.id)}${button("删除","remove",ref.id)}</div></div>`;
 }
-const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead});
+const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,disclosure,sourceLink,facts});
 const rd=productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href});
 const pathwaysUI=clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,routeOf:()=>route,main,listen});
 const figures=atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,listen,dialog,dialogBody,openDialog,pageHead,plateImage,routeOf:()=>route});
@@ -6225,7 +6286,7 @@ function render() {
   updateNavigation(page,selected,detail ? item : null);
   finder.afterRender(page,detail);
   main.dataset.atlasPage=page;
-  if(detail)prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
+  if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
   document.title = ["clinical","development"].includes(page) ? (page==="clinical"?(clinic.label(id)||clinic.name):(rd.label(id)||rd.name))+" | "+(window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base") : detail ? localizedName(item) + " | 微生物诊断产品开发知识库" : "微生物诊断产品开发知识库";
 }
