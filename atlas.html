@@ -2612,6 +2612,32 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 @media(max-width:570px){.wf-node{display:block;padding-right:0}.wf-node>a:first-child{padding:15px 0 5px}.wf-node>a.wf-case{display:inline-block;padding:4px 0 12px}.wf-review>div{grid-template-columns:1fr}.wf-switch{gap:10px}.wf-used{gap:6px}}
 .wf-recheck{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:8px;font-size:.89rem;font-weight:600}
 
+.main .rvw,.main .rvw-method,.main .rvw-answer{border:1px solid var(--line);border-radius:13px;margin:22px 0;background:var(--paper);overflow-wrap:anywhere}
+.main .rvw{padding:20px 22px}
+.main .rvw-label{font-size:.84rem;letter-spacing:.035em;color:var(--action);font-weight:650}
+.main .rvw h2{font-size:1.18rem;font-weight:660;line-height:1.6;margin:6px 0 10px}
+.main :is(.rvw,.rvw-method,.rvw-answer) p{margin:0;line-height:1.8;font-size:.965rem}
+.main .rvw .ra-box caption{font-size:.95rem}
+.rvw fieldset{border:0;margin:14px 0 0;min-width:0;padding:0}
+.rvw legend{font-weight:650;padding:0;font-size:1rem;line-height:1.65}
+.rvw-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rvw-choices button{border:1px solid var(--strong-line);border-radius:8px;background:var(--paper);padding:10px 13px;line-height:1.5;white-space:normal;text-align:left;font-weight:560;color:var(--ink);font-size:.92rem;min-height:44px}
+.rvw-choices button:hover{background:var(--surface)}
+.rvw-choices button[aria-pressed=true]{color:var(--action);border-color:var(--action);background:var(--selection)}
+.rvw-response:not(:empty){margin-top:12px;line-height:1.8;border-inline-start:3px solid var(--muted);background:var(--surface);padding:12px 15px;font-size:.94rem}
+.rvw-response[data-match=true]{border-color:var(--action)}
+.main .rvw-minutes{margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+.main :is(.rvw-method,.rvw-minutes,.rvw-answer) summary{cursor:pointer;font-weight:630;line-height:1.65;color:var(--action);font-size:.97rem}
+.main :is(.rvw-method,.rvw-answer) summary{padding:13px 17px}
+.main :is(.rvw-method,.rvw-answer)[open] summary{background:var(--surface);border-radius:13px 13px 0 0}
+.main .rvw-method>div,.main .rvw-answer p{padding:14px 17px}
+.main :is(.rvw-method,.rvw-minutes) dl{display:grid;grid-template-columns:minmax(6.5rem,17%) minmax(0,1fr);gap:12px 16px;font-size:.945rem;line-height:1.74;margin:15px 0 5px}
+.main :is(.rvw-method,.rvw-minutes) dt{font-weight:620}
+.main :is(.rvw-method,.rvw-minutes) dd{margin:0}
+.main .rvw-method .rvw-last{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+@media(max-width:650px){.main .rvw{padding:14px}.main :is(.rvw-method,.rvw-minutes) dl{grid-template-columns:1fr;gap:4px}.main :is(.rvw-method,.rvw-minutes) dd{margin-bottom:9px}.rvw-choices button{width:100%}.main .rvw h2{font-size:1.07rem}}
+.rvw-record>div{padding-inline:16px}.rvw-record>div .ra-box{margin-bottom:0}.main .rvw-further{font-size:1.18rem;padding-top:15px;border-top:1px solid var(--line)}
+
 </style>
 </head>
 <body>
@@ -2818,6 +2844,237 @@ function clinicalLinks(list,esc){
 
 // The design guide is independent of the clinical dataset. All output examples are illustrative.
 // One order for the general workflow, the case reader and all cross-links.
+function replayEvidence(t,table){
+ const title=t('复核记录 V-17 · B1.0 与 A 院接口配置','V-17 replay record · B1.0 with site A interface');
+ const lines=t([
+ '回放情景|事先约定的验收条件|模拟记录与判定',
+ '正常顺序|接收端显示 V2，能查到它与 I2 的关联，V1 保留为历史记录。|发送记录 S-01 与接收快照 L-01 一致。通过。',
+ '旧回执迟到|V2 已经生效时，V1 的回执只能更新 V1 的送达信息。|L-02 显示当前版本仍为 V2。历史记录新增一条 V1 回执。通过。',
+ '重复传输|重复收到 V2 时，传输尝试逐次记录，当前报告仍只有一份。|日志 S-03 有两次尝试，L-03 仅一份当前 V2。通过。',
+ '断网恢复|恢复连接后，即使先收到 V2 再收到旧 V1，当前版本也不得回退。|重连前后记录 L-04a、L-04b 显示当前 V2 未变。通过。'
+ ],[
+ 'Replay|Prespecified criterion|Illustrative record and decision',
+ 'Normal order','Late receipt','Duplicate transmission','Reconnection'
+ ].map((k,i)=>k+['','|Current V2 must link to I2 and preserve V1 history.|Sender S-01 matches receiver L-01. Pass.','|A delayed V1 receipt may update only its own history.|L-02 keeps V2 current and logs the V1 receipt. Pass.','|Retain attempts but show one current report.|S-03 lists two attempts. L-03 shows one current V2. Pass.','|A late V1 after V2 cannot roll the record back.|L-04a and L-04b retain V2 as current. Pass.'][i]));
+ return `<details class="rvw-answer rvw-record"><summary>${t('复核附件 · 查看 V-17 的四项验收记录','Evidence · Inspect the four V-17 checks')}</summary><div>${table(title,lines)}</div><p>${t('结论限于 R-03 的四种情景。仍需单独确认用户是否看懂更正提示，且本记录不覆盖 B 院的转换层。所有编号均为教学示例。','These checks cover four R-03 scenarios. User recognition of corrections and the converter at site B remain outside scope. All record IDs are illustrative.')}</p></details>`;
+}
+
+// Simulated design reviews. Counts refer to patient episodes, not AST comparisons.
+function designReviews(t){
+ return t([
+ {
+ name:'只缩短仪器时间，值得投入吗？',tags:'机会评估 价值假设 临床时效 TAT 基线 站点 反事实',
+ context:'产品部希望把交班前收到完整审核报告的比例从 35% 提高到 60%。临床团队从两家医院选取 100 个符合范围的夜班事件，逐条回放。07:00 为交班时间，60% 是本项目的模拟目标。',
+ caption:'立项记录 F-01 · 按首个限制因素互斥归类',
+ rows:['现状|事件数|只改变仪器完成时间的推演',
+ '交班前已送达|35|维持现状，不计入新增收益。',
+ '仅等待药敏|15|其他环节已就绪，假设这 15 例全部赶上交班。',
+ '鉴定或审核延迟|28|即使提前读数，审核或鉴定仍晚于交班时间。',
+ '关键结果不全|14|交班前仍缺必要信息，单纯提速无法补齐。',
+ '缺少送达回执|8|是否及时未知，不能算作已证实的成功。'],
+ question:'本轮预算只够优先做一件事，如何取舍？',
+ options:['直接投入整机提速','先核实鉴定、审核与送达环节','用 92 例重算并调整目标'],best:1,
+ feedback:['即使 15 例都能提前，已确认的及时报告最多为 50 例。再把 8 例未知全部视为及时也只有 58 例。按当前假设，仅靠提速无法达到 60 例。','有 28 例还受鉴定或审核限制。先区分可以改变的等待与不可改变的约束，再估计新增收益。不能默认这 28 例全部能被挽回。','把无回执事件删掉会改变问题。35/92 只能描述有回执者的表现，100 例的目标需要保留全部符合条件的事件。'],
+ decision:'批准小范围工作流程评估，暂缓整机提速投入。将“交班前有可核实的完整报告”写入用户需求 U-01。',
+ follow:'临床负责人按站点复核 28 个受阻事件。系统工程师查清 8 个缺失回执发生在哪一端。再次评审需要同口径的时间记录和可改变的延误清单。',
+ note:'这些数据只用于判断机会大小。下面的单条时间线说明一种延误原因，不能代表全部 100 例。'
+ },
+ {
+ name:'鉴定已更正，为什么旧报告又变成了当前版本？',tags:'系统工程 设计冻结 追溯矩阵 接口 乱序 消息重放 R-03 D-17 LIS',
+ context:'系统评审把 U-01 拆成两个条件。报告要及时送达，还必须对应当前有效的鉴定记录。工程样机 B0.9 的常规流程演示通过，但测试人员在断网恢复演练中记录了偏差 D-17。下表是同一模拟事件 E07 的记录。',
+ caption:'偏差 D-17 · 对照事件版本与消息到达顺序',
+ rows:['时刻|收到的消息|实际显示与验收预期',
+ '06:35|鉴定 I1，报告 V1 已审核|界面与 LIS 都显示 V1，等待送达回执。',
+ '06:38|鉴定更正为 I2|V1 转为待复核，原始记录仍可追溯。',
+ '06:44|复核后签发 V2，接收端确认|V2 为当前版本，关联 I2。V1 保留被替代标记。',
+ '06:46|迟到的 V1 回执到达|仪器端仍为 V2，接收端却回退到 V1。预期只补记 V1 的历史回执。'],
+ question:'常规演示已通过。是否允许冻结 B0.9？',
+ options:['按低频异常放行','仅修改仪器端提示语','暂停冻结，追查接收端版本变化'],best:2,
+ feedback:['发生频率低不能抵消错误版本被当作当前报告的后果。先保留原始消息和双端状态，判断哪些配置受影响。','本次异常发生在接收端。屏幕提示无法纠正对端状态，需要比对接口记录及接收端实际行为。','先核对事件标识、报告版本、替代关系与回执指向。按日志确定责任边界，再把“旧回执不得改变当前版本”补入验收条件。'],
+ decision:'B0.9 暂停冻结。将 R-03 细化为可验证的要求。迟到或重复的回执只能改变所指版本的送达记录，不能改变当前有效报告。',
+ follow:'接口负责人保存发送记录、接收日志和界面快照。质量负责人在 B1.0 对应配置复核正常顺序、回执迟到、重复和断网恢复四种情况，并检查其他接口是否共用同一逻辑。',
+ note:'追溯关系为 U-01 → R-03 → 偏差 D-17 → 复核记录 V-17。当前报告、审核状态和送达状态分别管理。'
+ },
+ {
+ name:'修复通过后，能否宣称达到了临床时效目标？',tags:'V-17 设计验证 设计确认 临床评价 配对分析 证据复用 时效',
+ context:'B1.0 在指定接口配置下通过 V-17 的四种回放。团队随后用立项时的 100 个事件回放新流程。结果按患者事件配对，交班前收到当前有效完整报告才算成功。这里的时效数据与下文 200 项分类结果属于不同分析。',
+ caption:'流程回放 E-01 · 同一批事件的新旧状态',
+ rows:['原流程|新流程及时|新流程未证实及时',
+ '及时 35 例|30 例仍及时|5 例失去原有优势',
+ '未证实及时 65 例|20 例新增及时|45 例仍未证实及时',
+ '合计 100 例|50 例|50 例中 34 例超时、8 例无回执、8 例未签发'],
+ question:'这批记录能支持哪项评审结论？',
+ options:['模拟净增 15 例，目标未达','新增 20 例，可以宣称改善 20 个百分点','V-17 通过，临床确认同步完成'],best:0,
+ feedback:['20 例改善、5 例退步，净增 15 例。50/100 仍低于预设的 60%。这批记录曾用于立项与方案选择，只支持探索性的流程估计。','漏掉了由及时变为未证实及时的 5 例。用配对结果分别报告改善与退步，并核查这 5 例是否集中于同一班次或站点。','V-17 只覆盖给定配置中的版本行为。真实用户是否识别更正、是否及时收到报告，需要各自独立的使用和临床证据。'],
+ decision:'在已复核配置下关闭 D-17 的技术问题。U-01 的时效目标仍未达成，不据此作出真实临床获益声明。',
+ follow:'统计负责人保留原始配对表，单列回执缺失。临床负责人复盘 5 例退步事件，并为后续独立评价锁定人群、起止点、缺失处理和版本。',
+ note:'从 35% 到 50% 是增加 15 个百分点。即使 8 例无回执全部及时，比例也只有 58%。'
+ },
+ {
+ name:'同一套系统，两家医院能一起上线吗？',tags:'转产 现场验收 成本 试点 发布决策 回退 变更 站点差异',
+ context:'项目组拆开查看 E-01 的 100 个事件。两家医院共享 B1.0，院内接口配置不同。A 使用已完成 V-17 的配置，B 新增了消息转换层。以下仅讨论下一步试点，不推定已取得市场准入。',
+ caption:'现场评审 L-01 · 按站点复核相同口径',
+ rows:['站点|原流程 → 新流程|影响交付的证据',
+ 'A · 60 例|25 → 40 例及时|新流程为 66.7%。接口版本与已复核配置一致，仍需独立现场确认。',
+ 'B · 40 例|10 → 10 例及时|新流程为 25%。8 例回执缺失全部来自 B，新转换层尚未纳入 V-17。',
+ '合计 · 100 例|35 → 50 例及时|净增 15 例全部来自 A，合并值不能说明两个站点均获益。'],
+ question:'下一次项目评审应批准哪些工作？',
+ options:['两院直接正式上线','A 进入受控现场确认，B 暂缓','从统计中删除 B 后宣布达标'],best:1,
+ feedback:['两个站点的时效与配置不同，测试环境中的通过记录不能直接覆盖新增转换层。两个站点目前都没有完成正式放行。','保留原来两院的总体结论。A 具备继续收集现场证据的理由。B 需要先验证新增接口，核查回执缺失与流程延误各自的影响。','事后筛选站点会改变预先设定的人群。可以提出范围更窄的新假设，需在独立数据中重新评价。'],
+ decision:'批准 A 的下一轮现场确认计划。B 暂缓，接口变更单 CR-04 保持开放。两院均未取得本次正式放行结论。',
+ follow:'站点实施负责人核对 B 的版本映射、回执去向和更正通知。若当前版本发生回退，停止该配置的试点并启动既定回退流程。复审材料包括原始日志、影响范围、复核结果和剩余风险。',
+ note:'沿用下面 12,000 元的模拟净增成本，按全体事件计算为 12,000 ÷ 15 = 800 元/份。由于缺少分站点成本，无法据此计算 A 的单站成本。'
+ }
+ ],[
+ {
+ name:'Is earlier instrument completion worth funding?',tags:'feasibility opportunity TAT assumptions baseline',
+ context:'The proposed target is to increase complete, confirmed reports before 07:00 handover from 35% to 60%. Reviewers reconstructed 100 eligible night episodes at two sites. The target is hypothetical.',
+ caption:'F-01 · Mutually exclusive groups by first constraint',
+ rows:['Baseline|Episodes|If only the instrument is faster','On time|35|Already counted. No incremental gain.','Waiting only for AST|15|Assume all 15 reach handover.','ID or review late|28|An earlier readout alone cannot move release before handover.','Critical information incomplete|14|Key data are still missing at handover.','No receipt|8|Delivery time is unknown. Do not count a confirmed success.'],
+ question:'Which work should receive the next budget allocation?',
+ options:['Fund speed alone','Review ID, staffing and delivery','Exclude eight unknowns and reset the target'],best:1,
+ feedback:['Even with all 15 gains, 50 successes are confirmed at best. Assigning all eight unknowns to success would yield only 58.','Review the constraints in the 28 delayed episodes. Separate avoidable waits from fixed limits. Do not assume all 28 can be recovered.','35/92 describes acknowledged episodes only. The stated target covers all 100 eligible events.'],
+ decision:'Approve a limited workflow assessment. Defer investment in speed alone. Record U-01 as confirmed receipt of a complete report before handover.',
+ follow:'Clinical leads review the 28 delayed episodes by site. Systems staff investigate the eight missing receipts. Return with comparable timestamps and potentially avoidable delays.',
+ note:'This is an opportunity estimate. The individual timeline below illustrates one delay, not the entire cohort.'
+ },
+ {
+ name:'Why did the old report reappear after an ID correction?',tags:'systems engineering traceability interface replay R-03 D-17 LIS',
+ context:'U-01 requires timely delivery of the currently valid report. Prototype B0.9 passed routine demonstrations. A reconnection exercise exposed D-17 for simulated episode E07.',
+ caption:'D-17 · Report versions versus message arrival order',
+ rows:['Time|Event|Expected and observed state','06:35|I1 and authorized V1|Both systems display V1. Receipt pending.','06:38|ID corrected to I2|V1 flagged for review. Its history remains available.','06:44|V2 released and acknowledged|V2 linked to I2 is current. V1 is superseded.','06:46|Delayed receipt for V1|Instrument still shows V2. Receiver reverts to V1. Only historical delivery status should change.'],
+ question:'Should B0.9 be frozen after a successful routine demonstration?',
+ options:['Accept the rare exception','Change only the instrument message','Hold and trace the receiver transition'],best:2,
+ feedback:['Low frequency cannot settle the risk from a superseded report. Preserve the messages and both states.','The receiver reverted. An instrument warning cannot fix that state. Compare the interface and receiving logs.','Trace the episode key, revision, supersession and acknowledgement target. Add a check that an older receipt cannot change the active report.'],
+ decision:'Hold B0.9. Refine R-03 so late or duplicate receipts update only the addressed delivery record and never change the current report.',
+ follow:'Interfaces retain sender, receiver and screen records. Quality reviews in-order, delayed, duplicate and reconnect cases on B1.0. Check other configurations for shared logic.',
+ note:'Trace U-01 → R-03 → D-17 → V-17. Keep report revision, authorization and delivery distinct.'
+ },
+ {
+ name:'Does passing the fix demonstrate the clinical time target?',tags:'V-17 validation verification paired evidence TAT',
+ context:'B1.0 passed all four V-17 replays on the specified interface. The team reused the original 100 episodes. Only confirmed receipt of a complete current report by handover qualifies. This analysis is separate from the 200 classifications below.',
+ caption:'E-01 · Paired episode replay',
+ rows:['Baseline|Now on time|Now unconfirmed or late','35 on time|30 maintained|5 no longer on time','65 unconfirmed or late|20 gained|45 still unconfirmed or late','Total 100|50|34 late, 8 missing receipts, 8 unreleased'],
+ question:'What do these records support?',
+ options:['Net gain of 15 in replay. Target missed.','Claim 20 percentage points of improvement','V-17 also completes clinical validation'],best:0,
+ feedback:['Twenty gains minus five losses gives 15. The 50% result falls below 60%. Reused planning data support only an exploratory estimate.','Count the five losses as well. Review whether they cluster by shift or site.','V-17 concerns version control in one configuration. Report recognition and delivery each need separate evidence.'],
+ decision:'Close the technical issue only for the reviewed configuration. U-01 remains unmet. Avoid inferring real clinical benefit from the replay.',
+ follow:'Statistics preserves the paired table and missing receipts. Clinical leads review the five losses. Specify population, endpoints, missing data and version for independent evaluation.',
+ note:'35% to 50% is a 15 percentage point gain. Even with all eight missing receipts on time, the total reaches only 58%.'
+ },
+ {
+ name:'Can both hospitals launch together?',tags:'site acceptance deployment cost transfer rollback',
+ context:'Split the 100 E-01 episodes by hospital. Both use B1.0. Site A matches the V-17 interface. Site B added a message converter. This exercise considers further assessment only and assumes no market authorization.',
+ caption:'L-01 · Comparable site summaries',
+ rows:['Site|Baseline → new|Readiness evidence','A · 60 episodes|25 → 40 on time|66.7%. Configuration matches V-17. Independent site validation remains open.','B · 40 episodes|10 → 10 on time|25%. All eight missing receipts are at B. The new converter was outside V-17.','Combined · 100|35 → 50 on time|All 15 net gains come from A. The pooled result does not demonstrate gains at both sites.'],
+ question:'Which work can proceed?',
+ options:['Release both sites','Plan controlled confirmation at A and hold B','Exclude B and declare success'],best:1,
+ feedback:['Different workflows and configurations limit reuse. Neither site has completed release review.','Retain the combined result. A merits further assessment. First check the new interface at B and separate missing receipts from genuine delays.','Post hoc site selection changes the population. A narrower hypothesis requires independent evaluation.'],
+ decision:'Approve planning for confirmation at A. Hold B with change CR-04 open. Neither site is released.',
+ follow:'Implementation checks mapping, receipts and corrections at B. If a revision reverts, suspend that pilot configuration and follow the fallback plan. Review logs, impact, repeat checks and residual risk.',
+ note:'At the illustrative ¥12,000 incremental cost below, the pooled cost is ¥12,000 ÷ 15 = ¥800 per extra report. Costs by site are unavailable.'
+ }
+ ]);
+}
+
+function reviewBox(t,esc,idx,table){
+ const m=designReviews(t)[idx];
+ return `<section class="rvw" data-design-review="${idx}">
+  <span class="rvw-label">${t('模拟项目评审','Simulated project review')}</span>
+  <h2>${esc(m.name)}</h2><p>${esc(m.context)}</p>
+  ${table(m.caption,m.rows)}
+  <fieldset><legend>${esc(m.question)}</legend><div class="rvw-choices">${m.options.map((o,i)=>`<button type="button" aria-pressed="false" data-design-choice="${i}">${esc(o)}</button>`).join('')}</div></fieldset>
+  <div class="rvw-response" role="status" aria-live="polite"></div>
+  <details class="rvw-minutes"><summary>${t('查看评审纪要与后续责任','Review minutes and owners')}</summary>
+   <dl>${[t('本轮决定','Decision'),t('责任与复审','Follow-up'),t('证据边界','Limits')].map((k,i)=>`<dt>${k}</dt><dd>${esc([m.decision,m.follow,m.note][i])}</dd>`).join('')}</dl>
+  </details>
+ </section>`;
+}
+function handleReviewChoice(e,t){
+ const choice=e.target.closest?.('[data-design-choice]');
+ const box=choice?.closest?.('[data-design-review]');
+ if(!box)return;
+ const i=Number(choice.dataset.designChoice),m=designReviews(t)[Number(box.dataset.designReview)];
+ if(!m?.options[i])return;
+ for(const b of box.querySelectorAll('[data-design-choice]'))b.setAttribute('aria-pressed',String(b===choice));
+ const out=box.querySelector('.rvw-response');
+ out.dataset.match=String(i===m.best);
+ out.textContent=(i===m.best?t('证据支持这项决定。','Supported. '):t('还要考虑一项限制。','Consider this limitation. '))+m.feedback[i];
+}
+
+function designPractice(t){
+ return t([
+ ['可行性评估 · 先估算收益上限','在申请样机预算前，把拟改善的用户任务写成可观察事件，约定人群、时间窗口、合格结果与缺失处理。逐条核对现有流程，区分产品可以控制的等待和外部约束。',[
+ ['临床负责人','按同一事件配对旧流程与候选流程。一个事件有多个延误时，先记录全部限制，再按互斥规则计数，避免重复计算潜在收益。'],
+ ['系统负责人','做一次乐观估计。即使消除产品可控制的全部延误，仍有多少事件会被其他环节卡住？再把未知事件按最好与最坏情况分别计算。'],
+ ['项目负责人','如果乐观估计仍低于目标，重审作用环节。即使上限足够，也只说明值得取得下一份证据，不能把上限写成预计性能。']
+ ],'立项记录至少保留现状、候选方案、未解决的假设、可能推翻假设的结果，以及下一轮投入的上限。'],
+ ['系统工程 · 把失效路径写进设计输入','把同一条用户需求拆到数据源、仪器、软件、接收系统和最终使用者。逐个交接点写明谁拥有数据、哪个状态可以改变、出现异常时谁负责恢复。',[
+ ['接口约定','区别事件标识、报告版本和消息标识。同一版本重发属于另一次传输，不能增加报告份数。标明哪个系统有权改变当前版本。'],
+ ['异常与恢复','用一组正常记录作为对照，再检查重复、延迟、更正和断网恢复。分别记录预期状态、实际状态及用户能看到的信息，不能只核对发送端。'],
+ ['冻结审查','把硬件、耗材、软件和接口配置放在同一份版本清单里。对共用组件的偏差逐项说明受影响范围。不能界定影响的关键偏差留在未关闭清单。']
+ ],'冻结会议要能从一项需求追到对应设计、异常情景、验收条件、实际记录及剩余风险。代码提交本身不能证明问题已关闭。'],
+ ['证据评审 · 把一项主张拆成可复核的结论','先写出拟对外表达的完整句子，圈出人群、比较对象、终点和范围。逐项核对证据能支持到哪一层。',[
+ ['技术行为','检查修订版本能否复现原失效，核实修复是否生效，并核对相邻功能。注明验证覆盖的配置与未覆盖的配置。'],
+ ['用户任务','检查代表性用户能否识别状态并正确完成任务。观察错误、迟疑和补救行为，将使用问题与接口功能错误分开。'],
+ ['临床或流程主张','同一事件的前后比较要同时呈现改善与退步，保留未完成事件。将参与方案选择的数据和用于独立评价的数据分开标识。']
+ ],'每项结论都写清支持范围、证据编号、尚缺资料和责任人。允许一项软件偏差关闭，同时保留一项尚未达成的用户需求。'],
+ ['变更评审 · 确定已有证据还能覆盖什么','从实际交付版本出发，建立“原配置、拟变更、影响、证据、决定”的对照记录。以变更影响划定复审范围。',[
+ ['配置差异','核对每个站点的仪器、软件、规则、接口和人员职责。区分共用模块与当地新增模块，避免按整机型号一概沿用结论。'],
+ ['证据复用','记录旧证据对应的版本、使用条件及不受影响的理由。发生变化的接口既看独立表现，也要看对报告链和用户任务的影响。'],
+ ['现场处置','为可预见的异常指定告警接收者、暂停条件和恢复依据。确认错误记录、更正通知及影响范围有迹可查。']
+ ],'试点、正式放行和变更后的重新放行分开记录。明确谁可以决定暂停，谁核实恢复条件，以及哪些使用场景仍受限制。']
+ ],[
+ ['Feasibility · Bound the potential gain','Define the population, deadline, complete result and missing data rule. Distinguish delays the product controls from external constraints.',[
+ ['Clinical lead','Pair baseline and proposed workflows by episode. Record overlapping constraints but count mutually exclusive outcomes to avoid double counting.'],
+ ['Systems lead','Estimate the best case if every controllable delay disappears. Count events still blocked elsewhere. Bound unknowns separately.'],
+ ['Project lead','If even the upper bound misses the target, revisit the intervention. A promising bound justifies further evidence, not a performance claim.']
+ ],'Document the baseline, options, uncertainties, observations that could reverse the decision and the next funding limit.'],
+ ['Systems engineering · Specify failure behavior','Allocate a need across source, instrument, software, receiver and user. Define data ownership, permitted state changes and recovery duties.',[
+ ['Interface','Distinguish episode, version and message identifiers. Resending one version creates a transmission attempt, not a second report. Name the authority for current revision.'],
+ ['Exceptions','Compare a normal record with duplicate, late, corrected and reconnect cases. Record expected and observed states at both ends, including the user view.'],
+ ['Freeze review','Baseline hardware, consumables, software and interfaces together. Trace shared component issues. Keep critical deviations open while their impact is unknown.']
+ ],'Trace each need to design, exception, acceptance, observed record and remaining risk. A code commit alone cannot close the issue.'],
+ ['Evidence · Review one claim at a time','Draft the exact claim and identify population, comparator, endpoint and scope. Check what each dataset can actually support.',[
+ ['Behavior','Revisit the original failure on the revised build. Check neighboring functions. Record which configurations were covered and which remain open.'],
+ ['User task','Observe representative users recognizing states and completing tasks. Separate confusion, recovery and use errors from functional defects.'],
+ ['Workflow','For paired events report gains and losses together. Retain incomplete events and distinguish design data from independent evidence.']
+ ],'For each conclusion record scope, evidence ID, gaps and owner. A defect can close while a user need remains unresolved.'],
+ ['Changes · Define the scope of evidence reuse','Compare delivered and proposed configurations. Map changes to affected evidence and review decisions.',[
+ ['Configuration','Inventory site hardware, software, rules, interfaces and responsibilities. Separate shared modules from local additions.'],
+ ['Reuse','Identify the exact revision and setting for prior evidence. Justify unaffected claims. Assess changed interfaces both locally and end to end.'],
+ ['Field response','Specify alert recipients, hold conditions and recovery evidence. Preserve superseded reports, correction notices and impact logs.']
+ ],'Document pilot, release and release after change separately. Name the authority to pause, the recovery reviewer and any remaining limits.']
+ ]);
+}
+function topicReview(t){
+ return t({
+ needs:'先核实交班前有多少份完整报告可供决策。若两组均等到次日，仪器时间改善可以记录，临床等待时间改善尚无证据。',
+ definition:'新增定量用途要重新界定测量结果、报告范围、对比依据、定量一致性与限制。原有分类符合率不能单独支持数值声明。',
+ compare:'用同一起止点列出纳入的全部事件，再拆开仪器耗时、待审核、未签发和未送达。只有成功报告者的中位时间会遗漏失败事件。',
+ inputs:'R-01 未通过。签发约束覆盖所有对外输出。保留发送与接收记录，定位发生状态变化的环节，修订后复核其他输出。',
+ system:'同一版本的重复传输应保留每次发送记录，同时只对应一份当前报告。检查接收端实际显示和审计记录是否一致。',
+ report:'只看打印件时也应能区分是否检测、是否可判读、是否完成审核。用缺失字段的样例观察接收者如何解释空白。',
+ risk:'指定更正通知的接收者、超时提醒和升级责任。技术回执只证明某个系统确认接收，不能替代人员已阅读或已采取行动的证据。',
+ vv:'设计输入可能已经验证通过。仍需回查使用情境和用户任务是否覆盖了区分初报与终报的需求，调查误读原因及其影响。',
+ change:'对照原始报告、原规则版本和变更记录，区分原始输入变化、解释规则变化和显示变化。重审结果单列，保留历史状态。'
+ },{
+ needs:'Count complete reports available before the decision. A runtime gain alone does not establish less waiting if review remains overnight.',
+ definition:'Adding a numeric claim requires its own measurand, range, comparator, quantitative evidence and limitations. Categories alone are insufficient.',
+ compare:'Align start and end events and account for pending, unreleased and undelivered reports. A median among successful reports omits failures.',
+ inputs:'R-01 fails. Preserve both logs, locate the state change and retest all outputs after correction.',
+ system:'Keep each transmission attempt but only one current revision. Compare the receiving view with its audit record.',
+ report:'A printout should distinguish testing, interpretability and review. Observe how recipients interpret blank fields.',
+ risk:'Assign a recipient, escalation owner and overdue alert. A system receipt alone cannot prove that a person read or acted on an update.',
+ vv:'An input can pass verification while users still misread a preliminary report. Revisit the task, context and consequences.',
+ change:'Compare the original report, rule revision and change record. Separate input, interpretation and display changes. Preserve prior status.'
+ });
+}
+function practicePanel(t,esc,i){
+ const [title,lead,rows,summary]=designPractice(t)[i];
+ return `<details class="rvw-method" open><summary>${esc(title)}</summary><div><p>${esc(lead)}</p><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="rvw-last">${esc(summary)}</p></div></details>`;
+}
+
 function projectFlow(t){
  const data=t([
  ['scope','首版值得做吗？应当解决谁的什么问题？','使用现场的延误记录、当前替代方案和用户反馈。','首版产品定义与待验证假设',
@@ -3017,6 +3274,9 @@ function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,
  const jump=(i,ar)=>`<a href="${url(pages[i][0])}">${ar?'← ':''}${pages[i][1]}${ar?'':' →'}</a>`;
  return `<div class="rd pd ra wf-detail"><a class="rd-back" href="#development">← ${t('研发流程','Workflow')}</a>${pageHead(t('快速药敏开发案例','Rapid AST development'),t('模拟项目 · 阳性血培养表型药敏，外部鉴定，首版仅报告分类。','Illustrative project · Phenotypic AST from positive blood cultures, external ID, categories only.'))}
  ${projectBar(t,idx,true)}
+ ${reviewBox(t,esc,idx,table)}
+ ${idx===2?replayEvidence(t,table):''}
+ <h2 class="rvw-further">${t('评审依据与补充分析','Evidence and further analysis')}</h2>
  ${sections[idx]()}
  <nav class="pd-next">${idx?jump(idx-1,true):''}${idx<3?jump(idx+1,false):`<a href="#development/brief">${t('返回立项','Back to scope')} →</a>`}</nav>
  ${rows([card(lookup.get('rapid')),seeEval(lookup.get('rapid'))])}
@@ -3082,12 +3342,14 @@ function designGuide(db){
  {url:url(''),label:tabs[0][1],children:flow.map(x=>({url:url(x.id),label:x.title}))},
  {url:url('topics'),label:tabs[1][1],children:list.map(x=>({url:url(x.id),label:x.title}))},
  {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:y.title}))}:{})}))}];
- const search=[...flow.map(x=>({...x,aliases:'研发流程 workflow '+x.a+' '+x.b})),...list,...astCasePages(t).slice(1).map(([id,title,aliases])=>({id,title:ast+' · '+title,aliases,q:flow.find(x=>x.caseId===id).story})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST R-01 TAT',q:t('从夜班交接需求追溯到验收与变更','From handover to acceptance and change control')}];
+ const minutes=designReviews(t),practice=designPractice(t),answers=topicReview(t);
+ const search=[...flow.map(x=>({...x,practice:practice[x.i],aliases:'研发流程 workflow '+x.a+' '+x.b})),...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
  return {list,cases,spec,tabs,url,tree,search};
 }
 
 function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const db=window.ATLAS,zh=db===atlasByLanguage.zh,t=(a,b)=>zh?a:b;
+ listen(main,'click',e=>handleReviewChoice(e,t));
  const name=t('产品开发','Product development'),calc=t('符合率计算器','Agreement calculator');
  const stages=[t('临床需求','Clinical need'),t('检测局限','Diagnostic limitations'),t('产品设计','Product design'),t('临床性能评价','Clinical performance')];
  const guide=designGuide(db),briefs=guide.cases,lookup=new Map(briefs.map(x=>[x.id,x]));
@@ -3122,7 +3384,9 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const seeEval=(x)=>bookRow('#evaluation/'+x.id,t('性能评价','Performance evaluation'),esc(x.title));
  const source=`<details class="rd-refs"><summary>${t('延伸阅读','Further reading')}</summary>
  <a href="https://www.fda.gov/media/116762/download" target="_blank" rel="noopener noreferrer">FDA · Design Controls ${t('（历史培训资料）','(historical training)')} ↗</a>
- <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices" target="_blank" rel="noopener noreferrer">FDA · Applying Human Factors and Usability Engineering to Medical Devices ↗</a></details>`;
+ <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices" target="_blank" rel="noopener noreferrer">FDA · Applying Human Factors and Usability Engineering to Medical Devices ↗</a>
+ <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions" target="_blank" rel="noopener noreferrer">FDA · Content of Premarket Submissions for Device Software Functions ↗</a>
+ <a href="https://www.iso.org/standard/72704.html" target="_blank" rel="noopener noreferrer">ISO 14971:2019 · ${t('医疗器械风险管理','Medical device risk management')} ↗</a></details>`;
  const flow=projectFlow(t),byPhase=id=>flow.find(p=>p.id===id);
  const topicSets=[
   [t('需求与产品定义','Needs and scope'),['needs','compare','definition']],
@@ -3141,7 +3405,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  }
  function index(id=''){
   const library=id==='cases',topics=id==='topics';
-  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('沿着四项决策推进项目。每个阶段都能切换到快速药敏案例。','Follow four project decisions and switch to the corresponding rapid AST case at any stage.');
+  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('按阶段查阅评审方法，或进入快速药敏案例，练习四次项目决策。','Review the method at each stage or practice four decisions in the rapid AST case.');
   const body=library?`<div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:topics?`<div class="index-category-groups kb-groups">${topicSets.map(([label,keys])=>bookGroup(label,listOf(keys),keys.length)).join('')}</div>`:flowIndex();
   return `<div class="rd pd wf-index">${pageHead(name,text)}${navBar(id)}${body}
   ${library?rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('对比依据与统计口径','Comparators and denominators')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')]):''}
@@ -3159,15 +3423,16 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
    ${pageHead(x.q)}${projectBar(t,x.i,false)}
    <div class="wf-input"><span>${t('起点','Start')}</span>${x.input}</div>
    ${section(x.a,x.workA)}${section(x.b,x.workB)}
+   ${practicePanel(t,esc,x.i)}
    <div class="wf-review"><h2>${t('评审决定','Review decision')}</h2>
     <div><strong>${t('继续推进','Proceed')}</strong><p>${x.pass}</p></div>
     <div><strong>${t('需要回查','Revisit')}</strong><div><p>${x.redo}</p><div class="wf-recheck">${backTo.map(([key,l])=>`<a href="${url(key)}">${l} →</a>`).join('')}</div></div></div>
    </div>
    <div class="wf-handoff"><strong>${t('本阶段交付','Handoff')}</strong><span>${x.out}</span><small>${x.docs}</small></div>
-   ${rows([bookRow(url(x.caseId),t('快速药敏案例','Rapid AST case'),x.story),...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品查看评价依据','Comparators by product'))]:[])])}
+   ${rows([bookRow(url(x.caseId),t('快速药敏 · 评审练习','Rapid AST · Review exercise'),esc(designReviews(t)[x.i].name)),...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品查看评价依据','Comparators by product'))]:[])])}
    <nav class="pd-next">${prev?stageLink(prev,'← '+prev.title):''}${next?stageLink(next,t('下一阶段','Next')+' · '+next.title+' →'):stageLink(flow[0],t('新需求回到立项','Reassess a new need')+' →')}</nav>
    <details class="profile-disclosure ra-extra"><summary><span>${t('本阶段参考专题','Related topics')}</span></summary>${relatedTopics(x.topics)}</details>
-   <p class="rd-fine">${note}</p></div>`;
+   ${source}<p class="rd-fine">${note}</p></div>`;
  }
  function lesson(x){
   const uses=flow.filter(p=>p.topics.includes(x.id));
@@ -3177,6 +3442,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
    ${section(t('需要明确的事项','Decisions to document'),x.how)}
    ${example(t('交付物示例 · ','Example · ')+x.out,x.example,url(x.id==='change'?'release':x.id==='risk'?'engineering':first.caseId),t('查看快速药敏案例','View rapid AST case'))}
    ${section(t('评审问题','Review question'),x.check)}
+   <details class="rvw-answer"><summary>${t('查看判断依据','View review rationale')}</summary><p>${esc(topicReview(t)[x.id])}</p></details>
    <h2>${t('相关产品案例','Related cases')}</h2>${examplesByStage(x)}
    <p class="rd-fine">${note}</p>${source}</div>`;
  }
