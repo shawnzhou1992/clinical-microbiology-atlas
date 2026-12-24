@@ -1,6 +1,20 @@
 # 微生物诊断产品开发知识库 · Microbiology Diagnostics Product Development Knowledge Base
 
-[中文首页](https://shawnzhou1992.github.io/clinical-microbiology-atlas/zh.html) · [English](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=en) · [鉴别与报告审核](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#review)
+[中文首页](https://shawnzhou1992.github.io/clinical-microbiology-atlas/zh.html) · [English](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=en) · [报告审核与自测](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#review)
+
+## 知识库导航
+
+[全库目录](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#reference) · [按场景阅读](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#overview/bsi) · [性能评价](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#evaluation)
+
+首页、侧栏和全库目录共用五组入口。
+
+- 临床与病原体　临床感染与诊断、病原体目录
+- 实验室检测　检测方法、药敏试验、抗菌药物
+- 结果解读　标本与结果解读、报告审核与自测
+- 产品开发与评价　产品开发、性能评价、符合率计算器
+- 资料与收藏　医学图库、细菌证据索引、资料库
+
+首页可切换 12 个临床场景。选择任一阅读环节后，可通过页顶导航切换环节或退出路径。每个场景选用一个相关方法和一条解读流程作为阅读示例。原有检验参考链接现在打开全库目录。
 
 ## 临床感染与诊断
 
@@ -21,7 +35,7 @@
 ## 学习与查阅
 
 - 在细菌详情页展开「与其他细菌对照」，选择另一种细菌，比较形态、鉴别线索、临床意义和药敏报告规则。默认对照对象只作阅读起点。
-- 进入「检验参考 → 鉴别与报告审核」，按专题自测和复习。答题记录仅保存在当前浏览器。
+- 进入「结果解读 → 报告审核与自测」，按专题自测和复习。答题记录仅保存在当前浏览器。
 - 在首页搜索 AmpC、BLNAR、PYR、HLGR 或 VME，可以找到相关专题、菌种、方法及药物条目。
 - 本图谱用于学习。临床报告需核对适用的标准全文、勘误、方法及实验室现行 SOP。未完成全库逐条临床审校。
 

@@ -2393,6 +2393,121 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
  .quick-profile[data-section=clinical] .chapter-bar nav:lang(en){grid-template-columns:1fr 1fr}
  .quick-profile[data-section=clinical] .chapter-bar nav:lang(zh) a{font-size:.74rem}
 }
+/* Shared navigation and section directories */
+.km-sidebar{gap:10px;min-width:0;padding-top:8px}
+.km-sidebar .nav-section{gap:2px;min-width:0}
+.km-sidebar .nav-section+.nav-section{padding-top:10px}
+.km-sidebar .nav-section-label{padding:0 10px;margin:0 0 3px;line-height:1.55;letter-spacing:.025em}
+.km-sidebar .km-row{display:flex;align-items:stretch;border-radius:9px;min-width:0}
+.km-row>.nav-link{flex:1;min-width:0;min-height:36px;font-size:.9rem;font-weight:570;grid-template-columns:19px minmax(0,1fr);padding:6px 8px 6px 10px}
+.km-row button{background:none;border:0;display:grid;place-items:center;width:34px;flex:none;border-radius:8px;padding:0}
+.km-row button:hover{background:var(--selection)}
+.km-row button .nav-disclosure{grid-area:auto}
+.km-row .nav-disclosure:before{width:6px;height:6px}
+.km-row button[aria-expanded=true] .nav-disclosure:before{transform:rotate(135deg)}
+.km-row:has(.nav-link[aria-current]){background:var(--sidebar-active)}
+.km-row .nav-link[aria-current]{color:var(--sidebar-focus);box-shadow:none;font-weight:660}
+.km-sidebar .km-tree[hidden]{display:none}
+.km-sidebar .km-tree{border-left:1px solid var(--strong-line);margin:1px 0 5px 19px;padding-left:9px}
+.km-sidebar .km-tree>.tree-group{grid-template-columns:minmax(0,1fr)}
+.km-tree>.tree-group .nav-label{grid-column:1}
+.km-sidebar .km-tree .nav-row{font-size:.845rem;min-height:33px;padding:6px 8px;line-height:1.42;overflow-wrap:anywhere;white-space:normal}
+.km-sidebar .km-tree .nav-row:not([aria-current]){color:var(--sidebar-muted)}
+.km-sidebar .km-tree .tree-branch{margin-inline-start:9px;padding-inline-start:7px}
+.km-sidebar .km-tree .tree-subbranch>summary{grid-template-columns:minmax(0,1fr) 9px;gap:7px}
+.km-sidebar .km-tree .tree-subbranch>summary .nav-label{grid-column:1}
+.km-sidebar .km-tree .tree-subbranch>summary .nav-disclosure{grid-column:2}
+.km-sidebar .km-tree [data-current-branch]>summary.nav-row{color:var(--sidebar-focus)}
+.km-sidebar .km-tree .nav-label{white-space:normal;overflow:visible}
+.km-sidebar .km-tree .nav-row[aria-current]{box-shadow:inset 3px 0 var(--accent)}
+.km-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 26px}
+.km-section{min-width:0}
+.km-map .km-section h2{font-size:1.035rem;font-weight:650;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.km-section .home-line{min-height:52px;padding:11px 15px}
+.km-section .home-line strong{font-weight:600}
+.km-section .home-line small,.km-stages small{display:block;margin-top:4px;font-size:.84rem;line-height:1.5;color:var(--muted);font-weight:400}
+.km-section[data-area=tools]{grid-column:1/-1}
+.km-section[data-area=tools] .home-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.km-section[data-area=tools] .home-line+.home-line{border-top:0;border-left:1px solid var(--line)}
+.km-short{display:flex;gap:6px 15px;align-items:center;flex-wrap:wrap;margin:10px 4px 0;font-size:.835rem}
+.km-short a,.km-guide a{text-decoration:none;font-weight:550}
+.km-family span{color:var(--muted);font-size:.78rem}
+.km-short a:hover,.km-guide a:hover{text-decoration:underline}
+.km-home,.km-route{margin-top:28px}
+.km-home>.section-head{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.km-route-head,.km-guide{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.km-route-head select{font:inherit;font-size:.9rem;max-width:100%;border:1px solid var(--strong-line);background:var(--paper);color:var(--ink);border-radius:var(--radius-sm);padding:8px 11px;min-height:40px}
+.km-route p{margin:5px 0 15px;font-size:.945rem;color:var(--muted)}
+.km-stages{border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--fine-shadow);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
+.km-stages a{display:flex;gap:11px;align-items:flex-start;text-decoration:none;padding:19px 14px;line-height:1.5;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.km-stages a+a{border-inline-start:1px solid var(--line)}
+.km-stages .overview-icon{flex:none;width:33px;height:33px;border-radius:10px}
+.km-stages .overview-icon:before{width:20px;height:20px}
+.km-stages a svg{margin-left:auto;margin-top:4px;flex:none;color:var(--muted)}
+.km-stages strong{font-weight:650;font-size:.97rem}
+.km-stages a:focus-visible{outline-offset:-3px}
+.km-stages a:hover{background:var(--hover);color:var(--accent)}
+.km-guide{padding:10px 14px;margin-bottom:18px;border-radius:var(--radius-sm);background:var(--surface);font-size:.855rem}
+.km-guide div{display:flex;gap:4px;flex-wrap:wrap}
+.km-guide div a{color:var(--muted);padding:6px 10px;border-radius:7px}
+.km-guide div a[aria-current]{color:var(--accent);background:var(--selection);font-weight:660}
+.km-guide>a:last-child{color:var(--muted)}
+.km-guide+.detail-back{display:none}
+.main .kb-groups{margin-top:20px}
+.main .kb-groups>.index-group>.kb-rows{margin:0;border:0;padding:3px 16px 6px}
+.main .kb-rows .catalog-row,.main .reference-group-body .catalog-row{padding:13px 10px;min-height:54px;line-height:1.6}
+.main .kb-rows .catalog-row>strong,.main .reference-group-body .catalog-row>strong{font-size:.945rem;font-weight:600}
+.main .kb-rows .catalog-row>.meta,.main .kb-rows .catalog-row>span{font-size:.89rem}
+.main .kb-rows .topic-cards{display:block}
+.main .kb-rows .rv-entry{border:0;border-radius:0;box-shadow:none;padding:0 10px}
+.main .kb-rows .rv-entry+.rv-entry{border-top:1px solid var(--line)}
+.main .kb-rows .rv-entry:hover{background:var(--surface)}
+.main .kb-rows .rv-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;min-height:54px;padding:12px 0;flex:1}
+.main .kb-rows .rv-open strong{font-size:.945rem;font-weight:600}
+.main .kb-rows .rv-open small{margin:0;font-size:.89rem}
+.main .kb-rows .rv-test{flex:none;min-height:33px}
+.main .rd{--sea:var(--accent);--mist:var(--surface)}
+.main .rd-article,.main .topic-detail{max-width:62rem}
+.main .topic-menu a,.main .index-categories a,.main .plate-filters .chip,.main .finder-filters .chip,.main .rd-tabs button{border-radius:9px;font-size:.88rem;line-height:1.45;min-height:36px;padding:7px 12px;text-decoration:none}
+.main :is(.topic-menu a,.index-categories a,.plate-filters .chip,.finder-filters .chip,.rd-tabs button):is([aria-current=page],[aria-pressed=true]){background:var(--action);color:var(--on-action);border-color:var(--action)}
+.main .index-category-groups>.index-group>summary,.main .index-category-groups>.index-others>summary{grid-template-columns:minmax(0,1fr) auto 12px;gap:12px;min-height:52px;font-size:1rem;line-height:1.5;padding:11px 18px}
+.main .index-category-groups>:is(.index-group,.index-others)>summary>span{grid-area:1/1}
+.main .index-category-groups>:is(.index-group,.index-others)>summary:after{grid-area:1/3}
+.main .index-entries .index-genus>summary{grid-template-columns:minmax(0,1fr) auto 12px}
+.main .index-entries .index-genus>summary>span{grid-area:1/1}
+.main .index-entries .index-genus>summary small.branch-total{grid-area:1/2}
+.main .index-entries .index-genus>summary:after{grid-area:1/3}
+.main .index-entries .index-genus>.genus-entries{margin-left:12px}
+.main .pf-find,.main .topic-find,.main .plate-search{border:1px solid var(--strong-line);background:var(--paper);border-radius:11px;min-height:45px}
+.main .topic-find:focus-within,.main .plate-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:72rem){
+ .km-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .km-stages a:nth-child(3){border-left:0}
+ .km-stages a:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:44rem){
+ .km-map{grid-template-columns:minmax(0,1fr);gap:19px}
+ .km-section[data-area=tools] .home-lines{display:block}
+ .km-section[data-area=tools] .home-line+.home-line{border-left:0;border-top:1px solid var(--line)}
+ .km-stages a{padding:12px;gap:6px}.km-stages .overview-icon{display:none}
+ .km-route-head select{width:100%}.km-route p{margin:10px 0}
+ .km-guide div{order:3;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .km-guide div a{text-align:center;font-size:.77rem;padding:7px 1px;overflow-wrap:anywhere}
+ .main .kb-groups>.index-group>.kb-rows{padding-inline:7px}
+ .main .kb-rows .rv-open{display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+ .main .kb-rows .catalog-row.compact-row{grid-template-columns:minmax(0,1fr) 10px;gap:4px 10px}
+ .main .kb-rows .catalog-row.compact-row>span{grid-column:1}
+ .main .index-category-groups>.index-group>summary{padding-inline:12px}
+ .km-sidebar .km-row a,.km-sidebar .km-tree .nav-row{min-height:42px}
+ .km-row button{width:42px}
+}
+
+.icon-directory{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%204h7v7H3zM14%204h7v7h-7zM3%2015h7v6H3zM14%2015h7v6h-7z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+.icon-design{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203%202%208l10%205%2010-5-10-5ZM2%2012l10%205%2010-5M2%2016l10%205%2010-5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+.icon-calc{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%202h12q2%200%202%202v16q0%202-2%202H6q-2%200-2-2V4q0-2%202-2ZM8%206h8v3H8ZM8%2013h.4m3.4%200h.4m3.4%200h.4M8%2017h.4m3.4%200h.4m3.4%200h.4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+.icon-evidence{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%206Q7%203%202%205v14q5-2%2010%201%205-3%2010-1V5Q17%203%2012%206v14%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+.icon-evaluation{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%203v18h18M7%2016v-5m6%205V6m6%2010V9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -2406,25 +2521,7 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 27h20m-14 0v-4h7a8 8 0 0 0 .6-16m-1.2-3.5 4 2.5M7 20h9M11 14l-1 2m6-12 5 3-5.5 9-5-3z"/><circle cx="19.6" cy="10.4" r="2.2" fill="#175dd2"/></svg></span>
         <span>Microbiology Diagnostics<br>Product Development<br>Knowledge Base</span>
       </a>
-      <nav class="atlas-nav" aria-label="Main navigation">
-        <section class="nav-section" aria-labelledby="nav-heading-atlas">
-          <h2 class="nav-section-label" id="nav-heading-atlas">Knowledge base</h2>
-          <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">Overview</span></a>
-          <a class="nav-row nav-link" href="#clinical" data-nav="clinical"><span class="nav-icon icon-pathways" aria-hidden="true"></span><span class="nav-label">Clinical syndromes</span></a>
-          <a class="nav-row nav-link" href="#development" data-nav="development"><span class="nav-icon icon-review" aria-hidden="true"></span><span class="nav-label">Product development</span></a>
-          <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">Organisms</span></a>
-          <div class="nav-tree" id="organism-tree"></div>
-          <a class="nav-row nav-link" href="#gallery" data-nav="gallery"><span class="nav-icon icon-gallery" aria-hidden="true"></span><span class="nav-label">Image gallery</span></a>
-        </section>
-        <section class="nav-section" aria-labelledby="nav-heading-clinical">
-          <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">Laboratory reference</span></a>
-          <div class="nav-tree" id="reference-tree"></div>
-        </section>
-        <section class="nav-section" aria-labelledby="nav-heading-personal">
-          <h2 class="nav-section-label" id="nav-heading-personal">Personal</h2>
-          <a class="nav-row nav-link" href="#library" data-nav="library"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">Library</span></a>
-        </section>
-      </nav>
+      <nav class="atlas-nav km-sidebar" aria-label="Main navigation" id="reference-tree"></nav>
     </aside>
     <div class="atlas-workspace">
       <header class="top">
@@ -2464,25 +2561,7 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 27h20m-14 0v-4h7a8 8 0 0 0 .6-16m-1.2-3.5 4 2.5M7 20h9M11 14l-1 2m6-12 5 3-5.5 9-5-3z"/><circle cx="19.6" cy="10.4" r="2.2" fill="#175dd2"/></svg></span>
         <span>微生物诊断产品开发知识库</span>
       </a>
-      <nav class="atlas-nav" aria-label="主导航">
-        <section class="nav-section" aria-labelledby="nav-heading-atlas">
-          <h2 class="nav-section-label" id="nav-heading-atlas">知识库</h2>
-          <a class="nav-row nav-link" href="#overview" data-nav="overview"><span class="nav-icon icon-overview" aria-hidden="true"></span><span class="nav-label">概览</span></a>
-          <a class="nav-row nav-link" href="#clinical" data-nav="clinical"><span class="nav-icon icon-pathways" aria-hidden="true"></span><span class="nav-label">临床感染与诊断</span></a>
-          <a class="nav-row nav-link" href="#development" data-nav="development"><span class="nav-icon icon-review" aria-hidden="true"></span><span class="nav-label">产品开发</span></a>
-          <a class="nav-row nav-link" href="#organisms" data-nav="organisms"><span class="nav-icon icon-organisms" aria-hidden="true"></span><span class="nav-label">病原体目录</span></a>
-          <div class="nav-tree" id="organism-tree"></div>
-          <a class="nav-row nav-link" href="#gallery" data-nav="gallery"><span class="nav-icon icon-gallery" aria-hidden="true"></span><span class="nav-label">医学图库</span></a>
-        </section>
-        <section class="nav-section" aria-labelledby="nav-heading-clinical">
-          <a class="nav-row nav-link" id="nav-heading-clinical" href="#reference" data-nav="reference"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">检验参考</span></a>
-          <div class="nav-tree" id="reference-tree"></div>
-        </section>
-        <section class="nav-section" aria-labelledby="nav-heading-personal">
-          <h2 class="nav-section-label" id="nav-heading-personal">个人资料</h2>
-          <a class="nav-row nav-link" href="#library" data-nav="library"><span class="nav-icon icon-library" aria-hidden="true"></span><span class="nav-label">资料库</span></a>
-        </section>
-      </nav>
+      <nav class="atlas-nav km-sidebar" aria-label="主导航" id="reference-tree"></nav>
     </aside>
     <div class="atlas-workspace">
       <header class="top">
@@ -2555,8 +2634,7 @@ function clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,di
   const match=x=>!q||[x.title,x.code,x.q,x.aliases,...x.links.flatMap(i=>[atlasByLanguage.zh.localizedNames[i],byId.get(i)?.title])].join(' ').toLowerCase().includes(q);
   return groups.map(([g,ids])=>{
    const list=ids.map(find).filter(match);
-   return list.length?`<section class="pf-group method-category"><h2>${g}<small>${list.length}</small></h2>
-    <div class="catalog-list">${list.map(x=>`<a class="catalog-row catalog-link compact-row" href="${url(x)}"><strong>${esc(x.title)}${x.code.toLowerCase()===x.title.toLowerCase()?'':` <small class="meta" lang="en">${esc(x.code)}</small>`}</strong><span>${esc(x.q)}</span></a>`).join('')}</div></section>`:'';
+   return list.length?bookGroup(g,list.map(x=>bookRow(url(x),esc(x.title)+(x.code.toLowerCase()===x.title.toLowerCase()?'':` <small class="meta" lang="en">${esc(x.code)}</small>`),esc(x.q))).join(''),list.length):'';
   }).join('')||`<p class="empty">${t('没有匹配的专题。试试“菌尿”或“BSI”。','No matches. Try UTI or BSI.')}</p>`;
  }
  listen(main,'input',e=>{
@@ -2568,7 +2646,7 @@ function clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,di
   return `<div class="pf-index-page cl-directory">${pageHead(name,t('12 个专题 · 按临床问题查阅','12 topics by clinical question'))}
   <label class="pf-find"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
   <input type="search" data-cl-search aria-label="${t('筛选临床专题','Filter clinical topics')}" autocomplete="off" maxlength="90" placeholder="${t('搜索感染部位、菌名或缩写，如血流、铜绿、PJI','Search by site, organism or abbreviation')}"></label>
-  <div class="pf-list cl-list" aria-live="polite">${catalogue()}</div></div>`;
+  <div class="pf-list cl-list index-category-groups kb-groups" aria-live="polite">${catalogue()}</div></div>`;
  }
  const chips=links=>`<div class="chips related">${links.map(([path,label])=>`<a class="chip" href="${path}">${esc(label)}</a>`).join('')}</div>`;
  const note=(label,text)=>`<div class="pf-body"><section class="pf-report"><header><b>${label}</b><span>${t('教学示例','For education')}</span></header><p>${esc(text)}</p></section></div>`;
@@ -2592,6 +2670,7 @@ function clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,di
    <h2>${t('关联产品场景','Related product scenario')} · ${esc(dev.title)}</h2>
    ${facts([[t('临床需求','Clinical need'),dev.rows[0]],[t('产品设计','Design'),dev.rows[2]],[t('性能评价','Performance'),dev.rows[3]]])}
    <div class="catalog-list cl-links">${row('#development/'+dev.id,t('查看完整产品专题','Open product brief'))}
+   ${row('#evaluation/'+dev.id,t('查看相关性能评价','View related performance evaluation'))}
    ${x.id==='bsi'?row('#review/bcid-report',t('练习阳性血培养快速报告审核','Review a rapid blood culture report')):''}
    ${x.id==='mdro'?row('#development/agreement',t('比较靶标级与样本级符合率','Compare target and sample agreement')):''}</div>`;
  }
@@ -2647,8 +2726,9 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const lane=[t('临床场景','Clinical settings'),t('跨场景专题','Cross-cutting topics')];
  function index(){
   return `<div class="rd">${pageHead(name,t('从临床决策出发，明确产品可以报告什么，以及需要哪些证据。','Start with the clinical decision, then define the claim and the evidence it needs.'))}
-  <div class="rd-map">${stages.map((x,i)=>`<span><small>${num(i)}</small>${x}</span>`).join('')}</div>
-  ${lane.map((title,n)=>`<section><h2>${title}</h2><div class="rd-grid">${briefs.filter(x=>x.group===n).map(x=>`<a href="${link(x)}"><b>${esc(x.title)}<span aria-hidden="true">↗</span></b><p>${esc(x.q)}</p></a>`).join('')}</div></section>`).join('')}${calcLink}
+
+  <div class="index-category-groups kb-groups">${lane.map((title,n)=>{const subset=briefs.filter(x=>x.group===n);return bookGroup(title,subset.map(x=>bookRow(link(x),esc(x.title),esc(x.q))).join(''),subset.length)}).join('')}</div>
+  <div class="catalog-list section">${bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品场景查评价要点','Evidence by product claim'))}${bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')}</div>
   <p class="rd-fine">${t('用于需求讨论与学习。页面中的设计建议和评价示例需按具体产品、目标市场与适用标准核对。','For product planning and learning. Check proposals against the product, jurisdiction and applicable standards.')}</p></div>`;
  }
  function article(x){
@@ -2656,6 +2736,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
   const nav=[...x.links,x.flow].map(id=>byId.get(id));
   return `<div class="rd rd-article">${back}${pageHead(x.title,x.q)}
   ${sequence(x.rows)}
+  <p class="profile-related"><a href="#evaluation/${x.id}">${t('查看本专题的性能评价','View performance evaluation')} →</a></p>
   ${clinicalLinks(db.syndromes.filter(y=>y.dev===x.id),esc)}
   <details class="rd-check"><summary><small>${t('评审问题','Review question')}</small>${esc(x.challenge)}</summary><p>${esc(x.answer)}</p></details>
   <h2>${t('关联条目','Related entries')}</h2><div class="chips">${nav.map(i=>`<a class="chip" href="${href(i)}${i.steps?'':'/view/development'}">${esc(db.localizedNames?.[i.id]||i.title)}</a>`).join('')}<a class="chip" href="#review/${topic.id}">${esc(topic.title[zh?0:1])}</a></div>
@@ -2710,7 +2791,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
    <div class="rd-scope"><strong>${method?t('测量信号','Measured signal'):t('标本与适用范围','Specimen and scope')}</strong><p>${esc(method?i.signal:i.specimen)}</p>${method?'<strong>'+t('报告输出','Report output')+'</strong><p>'+esc(i.output)+'</p>':''}</div>
    ${sequence(data)}
    ${bridges.length?`<h2>${t('场景与评审问题','Settings and review questions')}</h2>${bridges.map(x=>`<a class="rd-mini" href="${link(x)}"><b>${esc(x.title)} ↗</b><span>${esc(x.q)}</span></a>`).join('')}`:''}
-   ${path.length?`<h2>${t('临床解读流程','Clinical pathways')}</h2>${chipLinks(path.map(p=>p.id))}`:''}
+   ${path.length?`<h2>${t('标本与结果解读','Specimen interpretation')}</h2>${chipLinks(path.map(p=>p.id))}`:''}
    <nav class="rd-tools"><a href="#development">${name} →</a><a href="#development/agreement">${calc} →</a></nav>
    ${refs([...new Set(evidence)])}</section>`;
  }
@@ -2760,7 +2841,7 @@ function atlasGroups(list,key){
 function makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow,pageHead,empty,antibioticSearchMatches,libraryState,routeState,listen,main,query,dialog,sidebar}){
   const zh=window.ATLAS===atlasByLanguage.zh;
   const t=(cn,en)=>zh?cn:en;
-  const labels={clinical:t("临床感染与诊断","Clinical syndromes"),development:t("产品开发","Product development"),review:t("鉴别与审核","Clinical review"),all:t("全部","All"),organism:t("病原体","Organisms"),antibiotic:t("抗菌药物","Antibiotics"),method:t("检测与药敏","Methods & AST"),pathway:t("临床流程","Pathways"),source:t("参考资料","Sources"),note:t("个人笔记","Notes")};
+  const labels={evaluation:t("性能评价","Performance evaluation"),clinical:t("临床感染与诊断","Clinical syndromes"),development:t("产品开发","Product development"),review:t("报告审核与自测","Report review"),all:t("全部","All"),organism:t("病原体","Organisms"),antibiotic:t("抗菌药物","Antibiotics"),method:t("检测与药敏","Methods & AST"),pathway:t("标本与结果解读","Specimen interpretation"),source:t("参考资料","Sources"),note:t("个人笔记","Notes")};
   const norm=v=>String(v??"").normalize("NFKC").toLowerCase().replace(/β/g," beta ").replace(/[\p{P}\p{Z}\s]+/gu," ").trim();
   const textFields=obj=>{
     if(typeof obj==="string"||typeof obj==="number") return String(obj);
@@ -2777,7 +2858,7 @@ function makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow
         titles.get(item.id).push(item.title,item.aliases);
       }
     }
-    return [...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...window.ATLAS.development,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("临床专题与报告审核","Clinical topics & reporting")+'</span></div></div>')),...all.map(item=>{
+    return [...window.ATLAS.development.map(x=>pack("evaluation",[x.title],x.aliases+" 性能评价 统计 evaluation performance",x.rows[3],()=>`<div class="panel"><div><h3><a href="#evaluation/${x.id}">${labels.evaluation} · ${esc(x.title)}</a></h3><span class="meta">${esc(x.rows[3])}</span></div></div>`)),...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...window.ATLAS.development,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("报告审核与自测","Report review and quizzes")+'</span></div></div>')),...all.map(item=>{
       const category=type(item)==="ast-method"?"method":type(item);
       return {...pack(category,[item.title,atlasByLanguage.zh.localizedNames[item.id],...(titles.get(item.id)??[])],item.aliases,textFields(item),()=>entryRow(item)),url:href(item)};
     }),...Object.entries(window.ATLAS.sources).map(([id,item])=>pack("source",[item.title],item.org,textFields(item),()=>sourceRow(id)))];
@@ -3052,7 +3133,7 @@ function prepareOutline(main,cn){
 }
 function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,routeOf,main,listen}){
  const zh=window.ATLAS===atlasByLanguage.zh,t=(a,b)=>zh?a:b;
- const name=t('临床解读流程','Clinical pathways');
+ const name=t('标本与结果解读','Specimen interpretation');
  const groups=[t('血液、体液与组织','Blood, body fluids and tissue'),t('常见标本与症状','Common samples and syndromes'),t('专项检测与报告审核','Special assays and reporting')];
  const letters=['A','B','C'];
  const key=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s·._/–-]/g,'');
@@ -3069,12 +3150,12 @@ function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,r
   if(!sel.length)return '<p role="status">'+t('没有匹配的流程。可试试“痰”“RPR”或“MIC”。','No matching pathway. Try sputum, RPR or MIC.')+'</p>';
   return groups.map((g,i)=>{
    const rows=sel.filter(x=>x.groupIndex===i);
-   return !rows.length?'':`<section class="pf-group pf-tone-${i}"><h2>${g}<small>${rows.length}</small></h2><div class="pf-cards">${rows.map(x=>`<a href="${href(x)}"><span class="pf-index">${String(pathways.indexOf(x)+1).padStart(2,'0')}</span><div><strong>${esc(x.title)}</strong><span>${esc(x.subtitle)}</span></div>${chevron}</a>`).join('')}</div></section>`;
+   return rows.length?bookGroup(g,rows.map(x=>bookRow(href(x),esc(x.title),esc(x.subtitle))).join(''),rows.length):'';
   }).join('');
  }
  function index(){
   return '<div class="pf-index-page">'+pageHead(name,t('13 条流程 · 36 个模拟报告 · 18 个对照病例','13 pathways · 36 sample reports · 18 practice cases'))+
-  `<label class="pf-find"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" data-pf-search maxlength="90" autocomplete="off" aria-label="${t('查找解读流程','Search pathways')}" placeholder="${t('搜索标本、菌名或结果，如血培养、念珠菌、RPR','Find a specimen, organism or result, e.g. blood, Candida, RPR')}"></label><div class="pf-list" aria-live="polite">${catalog()}</div></div>`;
+  `<label class="pf-find"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" data-pf-search maxlength="90" autocomplete="off" aria-label="${t('查找解读流程','Search pathways')}" placeholder="${t('搜索标本、菌名或结果，如血培养、念珠菌、RPR','Find a specimen, organism or result, e.g. blood, Candida, RPR')}"></label><div class="pf-list index-category-groups kb-groups" aria-live="polite">${catalog()}</div></div>`;
  }
  listen(main,'input',e=>{
   if(e.target.matches('[data-pf-search]'))main.querySelector('.pf-list').innerHTML=catalog(e.target.value);
@@ -3134,7 +3215,7 @@ function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,r
     <div class="pf-related">${chipLinks(c.organismIds.concat(c.group==='screening'?[]:[c.group]))}</div></section>
     <details class="cx-all"><summary>${t('切换病例','Choose another case')}</summary>${groups}</details></section>`;
   }
-  return detailLayout(x,{back:'#pathways',backLabel:t('全部临床解读流程','All clinical pathways'),lineage:x.subtitle,views:[{id:'overview',label:t('判读与目录','Guide & cases'),content:overview},{id:'interpretation',label:t('病例练习','Practice'),content:practice}]});
+  return detailLayout(x,{back:'#pathways',backLabel:t('全部标本与结果解读','All specimen pathways'),lineage:x.subtitle,views:[{id:'overview',label:t('判读与目录','Guide & cases'),content:overview},{id:'interpretation',label:t('病例练习','Practice'),content:practice}]});
  }
  listen(main,'click',e=>{
   const btn=e.target.closest?.('[data-cx-pick]');
@@ -3161,27 +3242,174 @@ function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,r
   const results=()=>`<section class="pf-body ${tone}">${note}<h2>${t('报告情形','Report patterns')}</h2>${choices(selected)}
     <section class="pf-report"><header><b>${t('模拟报告','Sample report')} · ${letters[selected]}</b><span>${t('教学示例','For education')}</span></header><p>${esc(b.example)}</p></section>
     <dl class="pf-readout"><div><dt>${t('结果说明','Interpretation')}</dt><dd>${esc(b.text)}</dd></div><div><dt>${t('下一步核对','What to check')}</dt><dd>${esc(b.next)}</dd></div></dl>${related()}</section>`;
-  return detailLayout(x,{back:'#pathways',backLabel:t('全部临床解读流程','All clinical pathways'),lineage:x.subtitle,views:[{id:'overview',label:t('判读流程','Workflow'),content:start},{id:'interpretation',label:t('按结果解读','Report examples'),content:results}]});
+  return detailLayout(x,{back:'#pathways',backLabel:t('全部标本与结果解读','All specimen pathways'),lineage:x.subtitle,views:[{id:'overview',label:t('判读流程','Workflow'),content:start},{id:'interpretation',label:t('按结果解读','Report examples'),content:results}]});
  }
  return {index,detail,contextLinks};
 }
 
-function readingIndex(cn,esc,hash,names){
- const t=(z,e)=>cn?z:e;
- const groups=[
- [t('检验与用药','Testing and antimicrobials'),[
- ['methods',t('按检测原理查找方法和图示','Browse methods and illustrations by principle')],
- ['antibiotics',t('按药物类别或临床用途查找','Browse drug classes and clinical uses')],
- ['ast',t('查阅药敏方法、耐药机制和报告规则','Find susceptibility methods, resistance mechanisms and reporting rules')]]],
- [t('临床解读与复习','Interpretation and review'),[
- ['pathways',t('按标本与报告结果查阅 13 条解读流程','Explore 13 pathways by specimen and report pattern')],
- ['review',t('解读试剂报告，复习菌种鉴别与药敏','Review assay reports, identification and AST cases')],
- ['review/evidence',t('按菌名和临床表现检索文献','Search evidence by organism or presentation')]]]
+// One directory for the homepage, sidebar, breadcrumbs and the full index.
+function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n}){
+ const db=window.ATLAS,cn=db===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
+ const dev=db.development,topics=db.syndromes;
+ const rows=[
+  ['care',t('临床与病原体','Clinical context'),[
+   ['clinical','pathways',t('按感染部位和临床问题查阅 12 个专题','12 topics by syndrome and site')],
+   ['organisms','organisms',t('按分类、属和种查阅病原体','Explore groups, genera and species')]]],
+  ['lab',t('实验室检测','Laboratory testing'),[
+   ['methods','methods',t('从检测原理查到方法和图示','Tests, principles and illustrations')],
+   ['ast','ast',t('药敏方法、耐药机制和报告规则','AST methods, resistance and reporting')],
+   ['antibiotics','antibiotics',t('按药物类别或临床用途查找','Classes and clinical uses')]]],
+  ['reports',t('结果解读','Interpretation'),[
+   ['pathways','pathways',t('按标本和结果查阅 13 条判读流程','13 pathways by specimen and result')],
+   ['review','review',t('用 24 个专题练习审核和复核','24 topics with practice cases')]]],
+  ['design',t('产品开发与评价','Product development'),[
+   ['development','design',t('临床需求、检测局限和产品设计','Needs, limitations and design decisions')],
+   ['evaluation','evaluation',t('按产品场景查评价对象和证据要求','Compare evaluation questions across products')],
+   ['development/agreement','calc',t('PPA、NPA、OPA 与 95% 置信区间','PPA, NPA, OPA and 95% intervals')]]],
+  ['tools',t('资料与收藏','Resources'),[
+   ['gallery','gallery',t('按类别查阅图片和方法示意图','Images and method diagrams')],
+   ['review/evidence','evidence',t('查阅 136 种细菌的临床文献','Clinical sources for 136 bacteria')],
+   ['library','library',t('收藏条目、个人笔记与参考文献','Bookmarks, personal notes and sources')]]]
  ];
- return '<div class="reference-map">'+groups.map(([heading,rows])=>'<section><h2>'+heading+'</h2>'+rows.map(([id,desc])=>{
- const label=names[id]||t('细菌证据索引','Bacterial evidence index');
- return '<a class="map-row" href="'+hash(...id.split('/'))+'"><span class="overview-icon icon-'+(id.includes('/')?'library':id)+'" aria-hidden="true"></span><span><strong>'+esc(label)+'</strong><small>'+desc+'</small></span></a>';
- }).join('')+'</section>').join('')+'</div>';
+ const getGroup=key=>rows.find(r=>r[2].some(a=>a[0]===key));
+ const rootKey=(section,id)=>['development/agreement','review/evidence'].includes(section+'/'+id)?section+'/'+id:section;
+ const icon=(key,kind='overview')=>`<span class="${kind}-icon icon-${key}" aria-hidden="true"></span>`;
+ const chevron='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+ const topicsById=new Map(topics.map(x=>[x.id,x]));
+ const selectTopic=id=>topicsById.get(id)||topicsById.get('bsi');
+ const focusMethods={bsi:'blood-culture',line:'blood-culture',ie:'blood-culture',sepsis:'blood-culture',uti:'culture',air:'gram-stain',gi:'multiplex-naat',cns:'multiplex-naat',ssti:'culture',joint:'culture',fungal:'fungal-antigen',mdro:'resistance-markers'};
+ function stages(x){
+  const method=byId.get(focusMethods[x.id]),flow=byId.get(x.flows[0]);
+  return [
+   ['clinical/'+x.id,'pathways',t('临床判断','Clinical context'),x.title],
+   [(method.kind||'method')+'/'+method.id,'methods',t('检测方法','Testing'),method.title],
+   ['pathway/'+flow.id,'review',t('结果解读','Interpretation'),flow.title],
+   ['clinical/'+x.id+'/view/development','design',t('产品开发','Product design'),t('设计与评价要点','Design and evaluation')]
+  ];
+ }
+ const via=(path,x)=>'#'+path+'/via/'+x.id;
+ function pathPanel(x){
+  return `<div class="km-route" data-route-panel><div class="km-route-head">
+    <h2>${t('按临床场景阅读','Explore a clinical scenario')}</h2>
+    <select data-km-select aria-label="${t('切换临床场景','Select a clinical scenario')}">${topics.map(o=>`<option value="${o.id}"${o===x?' selected':''}>${esc(o.title)}</option>`).join('')}</select></div>
+    <p>${esc(x.q)}</p>
+    <nav class="km-stages" aria-label="${t('场景阅读路径','Scenario pathway')}">${stages(x).map(([path,key,title,sub])=>`<a href="${via(path,x)}">${icon(key)}<span><strong>${title}</strong><small>${esc(sub)}</small></span>${chevron}</a>`).join('')}</nav></div>`;
+ }
+ listen(main,'change',e=>{
+  if(!e.target.matches?.('[data-km-select]'))return;
+  const x=selectTopic(e.target.value),panel=main.querySelector('[data-route-panel]');
+  if(!panel)return;
+  panel.querySelector('p').textContent=x.q;
+  const links=panel.querySelectorAll('a');
+  stages(x).forEach(([path,,,sub],i)=>{links[i].setAttribute('href',via(path,x));links[i].querySelector('small').textContent=sub});
+  try{history.replaceState(history.state,'','#overview/'+x.id)}catch{}
+ });
+ let context=null;
+ function parse(route){
+  context=null;
+  if(route.length>=4&&route.at(-2)==='via'&&topicsById.has(route.at(-1))){
+   const x=topicsById.get(route.at(-1)),base=route.slice(0,-2),stem=base.slice(0,2).join('/');
+   if(stages(x).some(([path])=>path===stem)){
+    context=x;return base;
+   }
+  }
+  return route;
+ }
+ function guide(route){
+  if(!context)return '';
+  const x=context,path=route.join('/'),list=stages(x);
+  const selected=path===list[3][0]?3:list.findIndex(([key])=>path===key||path.startsWith(key+'/'));
+  return `<nav class="km-guide" aria-label="${t('临床场景','Clinical scenario')}"><a href="#overview/${x.id}">${esc(x.title)}</a><div>${list.map(([key,,text],i)=>`<a href="${via(key,x)}"${i===selected?' aria-current="step"':''}>${text}</a>`).join('')}</div><a href="#${esc(path)}">${t('退出路径','Exit')}</a></nav>`;
+ }
+ function carry(route){
+  if(!context)return;
+  const base='#'+route.slice(0,2).join('/');
+  for(const a of main.querySelectorAll('.quick-profile a[href^="#"]')){
+   const raw=a.getAttribute('href');
+   if(raw===base||raw.startsWith(base+'/view/'))a.setAttribute('href',raw+'/via/'+context.id);
+  }
+ }
+ function directory(full=false,quick=""){
+  return `<div class="km-map${full?' km-full':''}">${rows.map(([id,title,items])=>`<section class="km-section" data-area="${id}"><h2>${title}</h2><div class="home-lines">${items.map(([key,pic,desc])=>`<a class="home-line" href="#${key}">${icon(pic)}<span><strong>${esc(n[key])}</strong>${full?`<small>${desc}</small>`:''}</span>${chevron}</a>`).join('')}</div>${id==='care'?quick:''}${id==='design'?`<div class="km-short"><a href="#development/rapid">${t('快速药敏','Rapid AST')}</a><a href="#development/panel">${t('多靶标评价','Panel evaluation')}</a></div>`:''}</section>`).join('')}</div>`;
+ }
+ function sidebarHTML(sections,entry){
+  const children=new Map(sections.map(x=>[x.id,x.children]));
+  children.set('clinical',topics.map(x=>({url:'#clinical/'+x.id,label:x.title})));
+  children.set('development',dev.map(x=>({url:'#development/'+x.id,label:x.title})));
+  children.set('evaluation',dev.map(x=>({url:'#evaluation/'+x.id,label:x.title})));
+  children.set('review',children.get('review').filter(x=>x.url!=='#review/evidence'));
+  const link=([key,pic])=>{
+   const sub=children.get(key),has=!!sub||key==='organisms',label=esc(n[key]);
+   const id=key==='organisms'?'organism-tree':'branch-'+key;
+   return `<div class="km-row"><a class="nav-row nav-link" data-nav="${key}" href="#${key}">${icon(pic,'nav')}<span class="nav-label">${label}</span></a>${has?`<button type="button" data-km-toggle="${key}" aria-label="${t('展开或收起','Toggle')} ${label}" aria-controls="${id}" aria-expanded="false"><span class="nav-disclosure" aria-hidden="true"></span></button>`:''}</div>${has?`<div class="nav-tree km-tree" hidden id="${id}">${sub?sub.map(entry).join(''):''}</div>`:''}`;
+  };
+  return `<div class="nav-section">${link(['overview','overview'])}${link(['reference','directory'])}</div>`+
+   rows.map(([id,title,items])=>`<section class="nav-section" aria-labelledby="nav-${id}"><h2 class="nav-section-label" id="nav-${id}">${title}</h2>${items.map(link).join('')}</section>`).join('');
+ }
+ function expand(btn,open){
+  btn.setAttribute('aria-expanded',String(open));
+  sidebar.querySelector('#'+btn.getAttribute('aria-controls')).hidden=!open;
+ }
+ listen(sidebar,'click',e=>{
+  const btn=e.target.closest('[data-km-toggle]');
+  if(!btn)return;
+  const open=btn.getAttribute('aria-expanded')!=='true';
+  for(const el of sidebar.querySelectorAll('[data-km-toggle]'))expand(el,el===btn&&open);
+  if(btn.getBoundingClientRect().top<sidebar.querySelector('.brand').getBoundingClientRect().bottom)btn.scrollIntoView({block:'center'});
+ });
+ let prevKey='';
+ function sync(key,isDetail){
+  if(key===prevKey&&!isDetail)return;
+  prevKey=key;
+  for(const btn of sidebar.querySelectorAll('[data-km-toggle]'))expand(btn,isDetail&&btn.dataset.kmToggle===key);
+  const current=sidebar.querySelector('.km-row a[aria-current]');
+  if(current?.getClientRects?.().length){
+   const r=current.getBoundingClientRect();
+   if(r.top<sidebar.querySelector('.brand').getBoundingClientRect().bottom||r.bottom>sidebar.clientHeight)sidebar.scrollTop+=r.top-sidebar.clientHeight/2;
+  }
+ }
+ const evaluationLabels={
+ bsi:t('阳性瓶、患者与报告时效','Bottle, patient and reporting time'),uti:t('菌尿与症状性感染','Bacteriuria and symptomatic infection'),air:t('靶标检出与肺炎判断','Target detection and pneumonia'),gi:t('单一检出与共同检出','Single and multiple findings'),mdro:t('基因检出与筛查声明','Gene detection and screening claims'),fungal:t('标志物与疾病判定','Markers and clinical disease'),rapid:t('分类一致性与错误方向','Categorical agreement and error direction'),panel:t('逐靶标符合率与分母','Agreement and denominators by target'),id:t('鉴定准确性与分辨率','Identification accuracy and resolution'),serology:t('单项反应与组合判读','Single results and combined interpretation')};
+ function assessment(id){
+  const x=dev.find(y=>y.id===id);
+  if(!x)return pageHead(n.evaluation,t('从产品要回答的问题出发，核对评价对象、统计口径和结果解释。','Check the claim, unit of analysis and interpretation for each product.'),`<a class="button" href="#development/agreement">${n['development/agreement']}</a>`)+
+   '<div class="index-category-groups kb-groups">'+[t('按临床场景','By clinical setting'),t('按检测技术','By technology')].map((title,i)=>{
+    const choices=dev.filter(y=>y.group===i);
+    return bookGroup(title,choices.map(y=>bookRow('#evaluation/'+y.id,esc(y.title),esc(evaluationLabels[y.id]))).join(''),choices.length);
+   }).join('')+'</div>';
+  const rev=reviewTopics.find(r=>r.id===x.review);
+  const prompts={
+    bsi:t('同一患者有多瓶阳性，哪项指标按瓶统计，哪项按患者统计？','Which endpoints use bottles and which use patients?'),
+    uti:t('数据记录了哪些症状和导尿信息？缺失时怎样标注？','Which symptoms and catheter details are captured? How are missing observations flagged?'),
+    air:t('同一个靶标在不同标本类型中的结果是否分开呈现？','Are results for each target shown by specimen type?'),
+    gi:t('一份标本检出多个靶标，在各张统计表里分别计几次？','How is a multi-positive sample counted in each table?'),
+    fungal:t('病例定义是否包含待评价的标志物？这会怎样影响解释？','Does the case definition include the marker under review, and how might that affect interpretation?'),
+    mdro:t('对比方法验证的是耐药基因、药敏表型，还是患者携带状态？','Does the comparator assess a marker, phenotype or carriage?'),
+    rapid:t('哪些结果不能分类？这些结果是否仍在评价总数中可见？','Are unclassified results still visible in the study totals?'),
+    panel:t('总体结果会不会掩盖某个靶标的低符合率或小样本量？','Could an aggregate hide a weak result or small denominator?'),
+    id:t('只报告到属的结果，是按什么规则计入种水平分析的？','How are genus-only results handled in species-level analysis?'),
+    serology:t('没有完成随访的病例在流程图和分析表里能否追溯？','Can cases without follow-up be traced in the study flow and analysis?')
+  };
+  return `<a class="back detail-back" href="#evaluation">${n.evaluation}</a>${pageHead(x.title,evaluationLabels[id])}
+    <div class="quick-profile"><div class="text-reading"><article class="quick-pane">
+     <h2>${t('评审时先问','Review question')}</h2><p>${esc(prompts[id])}</p>
+     <h2>${t('检测局限','Limitations')}</h2><p>${esc(x.rows[1])}</p>
+     <h2>${t('评价要点','What to evaluate')}</h2><p>${esc(x.rows[3])}</p>
+     <details class="profile-disclosure"><summary><span>${esc(x.challenge)}</span></summary><p>${esc(x.answer)}</p></details>
+     <h2>${t('对照查阅','Related reading')}</h2><div class="catalog-list">
+      ${bookRow('#development/'+id,n.development,esc(x.title))}${bookRow('#review/'+rev.id,n.review,esc(rev.title[cn?0:1]))}
+      ${['panel','mdro','serology','gi','air'].includes(id)?bookRow('#development/agreement',n['development/agreement'],'PPA · NPA · OPA · 95% CI'):''}
+     </div>
+     <h2>${t('参考资料','References')}</h2><ul class="source-list">${x.sources.map(k=>db.sources[k]).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.org)}</small></li>`).join('')}</ul>
+    </article></div></div>`;
+ }
+ return {group:key=>getGroup(key)?.[1],rootKey,guide,parse,carry,sync,sidebarHTML,directory,assessment,home:id=>pathPanel(selectTopic(id))};
+}
+function bookGroup(label,content,count){
+ return `<details class="profile-disclosure index-group reference-group" open><summary><span>${label}</span><small class="group-size">${count}</small></summary><div class="method-category kb-rows catalog-list">${content}</div></details>`;
+}
+function bookRow(path,title,desc){
+ return `<a class="catalog-row catalog-link compact-row" href="${path}"><strong>${title}</strong><span>${desc}</span></a>`;
 }
 
 function targetFigure(item,classes,esc,href){
@@ -3349,18 +3577,14 @@ function atlasFigures({esc,hash,href,media,organisms,methods,familyNames,byId,li
  return {name,figure,show,gallery};
 }
 
-function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames}){
+function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames,map,id}){
  const cn=window.ATLAS===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
  const arrow='<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
  const heading=(label,url,action=t('查看全部','View all'))=>`<div class="section-head"><h2>${esc(label)}</h2><a href="${url}">${action}${arrow}</a></div>`;
- const topics=['xpert-invalid','cdiff-discordance','esbl-ampc','ast-review'].map(k=>reviewTopics.find(x=>x.id===k));
- const kinds=['bacteria','fungi','viruses','parasites'];
  const familyLinks=familyNames.map((name,i)=>{
    const count=organisms.filter(o=>o.family===name).length;
-   return `<a class="family-tile" href="${hash("organisms",name)}"><span class="overview-icon icon-${kinds[i]}" aria-hidden="true"></span><span><strong>${esc(name)}</strong><small>${count}${t(' 个条目',' entries')}</small></span>${arrow}</a>`;
+   return `<a class="km-family" href="${hash("organisms",name)}">${esc(name)} <span>${count} ${t('条','entries')}</span></a>`;
  }).join('');
- const more=['methods','ast','antibiotics','pathways'];
- const tools=more.map(id=>`<a class="home-line" href="#${id}"><span class="overview-icon icon-${id}" aria-hidden="true"></span>${esc(navigationNames[id])}${arrow}</a>`).join('');
  const label=t('搜索知识库','Search the knowledge base');
  return `<div class="atlas-overview">
   <section class="atlas-cover">
@@ -3376,18 +3600,9 @@ function atlasHome({familyNames,organisms,hash,esc,finder,navigationNames}){
     </form>
     ${finder.overviewExtras()}</div>
   </section>
-  <nav class="home-lines cl-home" aria-label="${t('常用入口','Quick links')}">
-    ${[['clinical','pathways',navigationNames.clinical],['development','review',navigationNames.development],['development/rapid','ast',t('快速药敏','Rapid AST')],['development/agreement','methods',t('符合率计算器','Agreement calculator')]].map(([path,icon,label])=>`<a class="home-line" href="#${path}"><span class="overview-icon icon-${icon}" aria-hidden="true"></span>${esc(label)}${arrow}</a>`).join('')}
-  </nav>
-  <section class="home-families">${heading(navigationNames.organisms,'#organisms')}<div class="family-grid">${familyLinks}</div></section>
-  <div class="home-resources">
-   <section>${heading(navigationNames.reference,'#reference')}<div class="home-lines">${tools}</div></section>
-   <section>${heading(navigationNames.review,'#review',t('全部专题','All topics'))}<div class="home-lines">
-    ${topics.map(x=>`<a class="home-line" href="#review/${x.id}"><span class="topic-symbol" aria-hidden="true"></span>${esc(x.title[cn?0:1])}${arrow}</a>`).join('')}
-   </div></section>
-  </div>
-  <section class="home-indexes"><h2>${t('图片与文献','Images and literature')}</h2><div class="home-atlas-links"><a class="index-shortcut" href="#gallery"><span class="overview-icon icon-gallery" aria-hidden="true"></span><strong>${navigationNames.gallery}</strong><span>${Object.keys(window.ATLAS.media).length}${t(' 张图片与示意图',' images and diagrams')}</span>${arrow}</a>
-  <a class="index-shortcut" href="#review/evidence"><span class="overview-icon icon-library" aria-hidden="true"></span><strong>${t('细菌证据索引','Bacterial evidence index')}</strong><span>${t('按菌名或临床表现查阅原始文献','Find clinical references by name or presentation')}</span>${arrow}</a></div></section>
+  ${map.home(id)}
+  <section class="km-home"><div class="section-head"><h2>${t('按模块查阅','Browse by section')}</h2><a href="#reference">${navigationNames.reference}${arrow}</a></div>
+  ${map.directory(false,`<div class="km-short">${familyLinks}</div>`)}</section>
  </div>`;
 }
 function bindAtlasReadingControls(){
@@ -3410,7 +3625,7 @@ function bindAtlasReadingControls(){
 
 function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pageHead,openDialog,dialog,dialogBody}){
  const cn=window.ATLAS===atlasByLanguage.zh, t=(z,e)=>cn?z:e, pick=a=>a[cn?0:1];
- const name=t('临床专题与报告审核','Clinical topics & reporting');
+ const name=t('报告审核与自测','Report review and quizzes');
  const categories={rapid:t('抗原、毒素与血清学','Antigen, toxin and serology'),molecular:t('分子检测与联检报告','Molecular assays and panels'),quality:t('试剂评价与报告质量','Assay performance and reporting'),id:t('菌种鉴别','Identification'),amr:t('耐药机制','Resistance'),clinical:t('标本与临床意义','Specimens'),ast:t('药敏质量审核','AST quality')};
  const bacteria=organisms.filter(i=>i.bacterial);
  const caption=i=>cn?(window.ATLAS.localizedNames[i.id]||i.title):i.title;
@@ -3478,7 +3693,7 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
    const groups=bands.map(group=>{
      const subset=items.filter(x=>x.group===group);
      if(!subset.length)return '';
-     return `<section class="topic-band" data-band="${group}"><header><h2 class="review-group">${topicIcon(group)}${categories[group]}</h2><small>${subset.length}${t(' 篇',subset.length===1?' topic':' topics')}</small></header><div class="topic-cards">${subset.map(line).join('')}</div></section>`;
+     return bookGroup(categories[group],`<div class="topic-cards">${subset.map(line).join('')}</div>`,subset.length);
    }).join('');
    if(groups)return groups;
    return '<p class="topic-empty">'+(filter==='retry'&&!itemsFor('retry').length?t('暂无错题。完成自测后，可以在这里重新练习答错的题目。','No missed cases yet. Revisit them here after taking a quiz.'):t('当前分类没有匹配的专题。请清空搜索或切换分类。','No match in this category. Clear the search or change category.'))+'</p>';
@@ -3497,7 +3712,7 @@ function clinicalReview({byId,organisms,esc,hash,href,title,table,listen,main,pa
     ${next?'<a href="'+url(next)+'/test">'+(filter==='retry'?t('重做错题','Retry missed cases'):done||itemsFor('retry').length?t('继续自测','Continue'):t('开始自测','Start cases'))+' →</a>':''}</div>
     <div class="topic-tools"><nav class="topic-menu" aria-label="${t('专题分类','Topic categories')}">${['all','ivd','core','retry'].map(filterLink).join('')}${bands.includes(filter)?filterLink(filter):''}</nav>
     <label class="topic-find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="${placeholder}" placeholder="${placeholder}" data-topic-search autocomplete="off" maxlength="90"></label></div>
-    <div class="topic-groups">${renderDirectory(chosen,filter)}</div>
+    <div class="topic-groups index-category-groups kb-groups">${renderDirectory(chosen,filter)}</div>
     <footer>${t('病例和数值为教学模拟。答题记录保存在当前浏览器。','Cases and figures are illustrative. Progress is saved in this browser.')}</footer>
     </div>`;
  }
@@ -3751,12 +3966,12 @@ const notice = document.querySelector("#notice");
 const query = document.querySelector("#search-text");
 const sidebar = document.querySelector("#atlas-sidebar");
 const menu = document.querySelector("#atlas-menu");
-const tree = document.querySelector("#organism-tree");
+let tree;
 const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways","review"]);
-const navigationNames = {clinical:window.ATLAS===atlasByLanguage.zh?'临床感染与诊断':'Clinical syndromes',development:window.ATLAS===atlasByLanguage.zh?'产品开发':'Product development',gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"临床专题与报告审核":"Clinical topics & reporting",reference:"Laboratory reference",overview:"Overview",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Clinical pathways",library:"Library",search:"Search"};
+const navigationNames = {evaluation:window.ATLAS===atlasByLanguage.zh?'性能评价':'Performance evaluation',"development/agreement":window.ATLAS===atlasByLanguage.zh?'符合率计算器':'Agreement calculator',"review/evidence":window.ATLAS===atlasByLanguage.zh?'细菌证据索引':'Bacterial evidence index',clinical:window.ATLAS===atlasByLanguage.zh?'临床感染与诊断':'Clinical syndromes',development:window.ATLAS===atlasByLanguage.zh?'产品开发':'Product development',gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"报告审核与自测":"Report review and quizzes",reference:"Full directory",overview:"Home",organisms:"Organisms",methods:"Diagnostic methods",antibiotics:"Antibiotics",ast:"Susceptibility testing",pathways:"Specimen interpretation",library:"Library",search:"Search"};
 const commonOrganismViews = [
   {id:"clinical", label:"Clinical significance", sections:["diagnosis","clinical"]},
   {id:"identification", label:"Identification", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -3875,9 +4090,9 @@ function referenceNavigation() {
     ]},
     {id:"ast",children:Object.entries(astSections).map(([id,label]) => ({url:hash("ast",id),label}))},
     {id:"review",overview:review.name,children:review.links},
-    {id:"pathways",overview:"All clinical pathways",children:pathways.map(item => ({url:href(item),label:item.title}))}
+    {id:"pathways",overview:"All specimen pathways",children:pathways.map(item => ({url:href(item),label:item.title}))}
   ];
-  return sections.map(({id,...entry}) => referenceTreeEntry({...entry,url:hash(id),icon:id,label:navigationNames[id]})).join("");
+  return map.sidebarHTML(sections,referenceTreeEntry);
 }
 function antibioticTarget(value) {
   return antibioticTargets.has(value) ? value : antibiotics.find(item => item.group === value)?.targetId;
@@ -3912,18 +4127,20 @@ function updateReferenceNavigation(section, item) {
   const active = referencePages.has(section)
     ? referenceLinks.get(referenceLocation(section,item)) ?? referenceLinks.get(hash(section))
     : null;
+  const highlighted = active ?? (['clinical','development','evaluation'].includes(section)?referenceLinks.get(hash(section,route[1])):null);
   for (const link of referenceLinks.values()) {
-    if (link === active) link.setAttribute("aria-current",item && section !== "pathways" ? "location" : "page");
+    if (link === highlighted) link.setAttribute("aria-current",item && section !== "pathways" ? "location" : "page");
     else link.removeAttribute("aria-current");
   }
   for (const branch of referenceTree.querySelectorAll("[data-reference-branch]")) {
-    const current = active && branch.contains(active);
+    const current = highlighted && branch.contains(highlighted);
     branch.toggleAttribute("data-current-branch",Boolean(current));
     if (current) branch.open = true;
   }
   return active;
 }
 function updateNavigation(page, section, item) {
+  const activeKey=map.rootKey(section,route[1]);
   const browsingFamily = page === "organisms" && familyNames.includes(route[1]) ? route[1] : "";
   const requested = page === "organisms" ? groupByName.get(route[2]) : undefined;
   const browsingGroup = !browsingFamily || requested?.family === browsingFamily ? requested : undefined;
@@ -3938,10 +4155,8 @@ function updateNavigation(page, section, item) {
   }
   for (const anchor of sidebar.querySelectorAll("[data-nav], [data-tree-group], [data-tree-index]")) {
     let current;
-    if (anchor.dataset.nav === section) {
-      current = item || family ? "location" : "page";
-    } else if (anchor.dataset.nav === "reference" && referencePages.has(section)) {
-      current = "location";
+    if (anchor.dataset.nav === activeKey) {
+      current = item || family || route[1]&&!activeKey.includes("/")&&page!=="overview" ? "location" : "page";
     } else if (anchor.dataset.treeGroup && anchor.dataset.treeGroup === group?.name) {
       current = item || genus ? "location" : "page";
     } else if (anchor.dataset.treeIndex && anchor.dataset.treeIndex === browsingFamily && !group) {
@@ -3951,11 +4166,12 @@ function updateNavigation(page, section, item) {
     else anchor.removeAttribute("aria-current");
   }
   const reference = updateReferenceNavigation(section,item);
+  map.sync(activeKey,!!(item||family||route[1]));
   const referenceUrl = reference?.getAttribute("href");
   const antibioticTopic = item?.betaLactamGuide && referenceUrl?.startsWith(href(item) + "/");
   const hasReferenceTopic = referenceUrl && referenceUrl !== hash(section) && !(item && (section === "pathways" || referenceUrl === href(item) || antibioticTopic));
   const trail = [[navigationNames[section] ?? "Atlas", item || browsingFamily || browsingGroup || hasReferenceTopic ? hash(section) : ""]];
-  if (referencePages.has(section)) trail.unshift([navigationNames.reference,"#reference","group"]);
+
   if (hasReferenceTopic) trail.push([reference.textContent.trim(),item ? referenceUrl : ""]);
   if (family) trail.push([family, item || browsingGroup ? hash("organisms",family) : ""]);
   if (group) trail.push([group.name,item || genus ? outlineHref(group) : "","group"]);
@@ -3965,6 +4181,12 @@ function updateNavigation(page, section, item) {
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
   if(page==="development" && rd.label(route[1])){trail[0][1]="#development";trail.push([rd.label(route[1]),""])}
+  if(section==="evaluation"&&route[1]){
+    const point=window.ATLAS.development.find(x=>x.id===route[1]);
+    if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
+  }
+  if(activeKey.includes('/'))trail.splice(0,trail.length,[navigationNames[activeKey],""]);
+  if(map.group(activeKey))trail.unshift([map.group(activeKey),"#reference","group"]);
   breadcrumb.innerHTML = `<ol>${trail.map(([label,url,variant],i) => `<li${variant ? ' class="breadcrumb-group"' : ""}>
     ${url ? `<a href="${url}">${esc(label)}</a>` : `<span${i === trail.length - 1 ? ' aria-current="page"' : ""}>${esc(label)}</span>`}
   </li>`).join("")}</ol>`;
@@ -4027,10 +4249,10 @@ function overviewLink(url,label,icon) {
   return `<a class="overview-link" href="${url}"><span class="overview-icon ${icon}" aria-hidden="true"></span><strong>${esc(label)}</strong></a>`;
 }
 function referenceIndex() {
-  return pageHead(navigationNames.reference) + readingIndex(window.ATLAS===atlasByLanguage.zh,esc,hash,navigationNames);
+  return pageHead(navigationNames.reference) + map.directory(true);
 }
-function overview() {
-  return atlasHome({familyNames,organisms,hash,esc,finder,navigationNames});
+function overview(id) {
+  return atlasHome({familyNames,organisms,hash,esc,finder,navigationNames,map,id});
 }
 function chapterLinks(group) {
   return `<ul class="source-list chapter-links">
@@ -4854,6 +5076,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">Attached to ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("Edit","edit",ref.id)}${button("Remove","remove",ref.id)}</div></div>`;
 }
+const map=knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames});
 const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,disclosure,sourceLink,facts});
 const rd=productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href});
 const pathwaysUI=clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,routeOf:()=>route,main,listen});
@@ -4874,9 +5097,11 @@ function render() {
   const [page,id] = route;
   const item = ["clinical","development"].includes(page)?null:byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {evaluation:map.assessment,clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
-  main.innerHTML = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("Page unavailable","Choose a section from the navigation.");
+  const markup = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("Page unavailable","Choose a section from the navigation.");
+  main.innerHTML = map.guide(route) + markup;
+  map.carry(route);
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
   main.classList.toggle("reference-page",selected === "reference" || referencePages.has(selected));
   updateNavigation(page,selected,detail ? item : null);
@@ -4884,13 +5109,15 @@ function render() {
   main.dataset.atlasPage=page;
   if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
-  document.title = ["clinical","development"].includes(page) ? (page==="clinical"?(clinic.label(id)||clinic.name):(rd.label(id)||rd.name))+" | "+(window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base") : detail ? item.title + " | Microbiology Diagnostics Product Development Knowledge Base" : "Microbiology Diagnostics Product Development Knowledge Base";
+  const site=window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base";
+  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?window.ATLAS.development.find(x=>x.id===id)?.title:null;
+  document.title=page==="overview"?site:(pageTitle||navigationNames[map.rootKey(selected,id)]||navigationNames.overview)+" | "+site;
 }
 function routeChange(focus = true) {
   route = (location.hash.slice(1) || "overview").split("/").map(part => {
     try { return decodeURIComponent(part); } catch { return part; }
   });
-  route = routeForLanguage(route);
+  route = map.parse(routeForLanguage(route));
   query.value = route[0] === "search" ? route[1] ?? "" : "";
   if (dialog.open) dialog.close();
   toggleNavigation(false);
@@ -5067,8 +5294,9 @@ listen(document,"change",async event => {
   event.target.value = "";
 });
 listen(window,"hashchange",() => routeChange());
-tree.innerHTML = organismTree();
 referenceTree.innerHTML = referenceNavigation();
+tree=document.querySelector("#organism-tree");
+tree.innerHTML = organismTree();
 for (const link of referenceTree.querySelectorAll("[data-reference-link]")) referenceLinks.set(link.getAttribute("href"),link);
 routeChange(false);
 
@@ -5144,12 +5372,12 @@ const notice = document.querySelector("#notice");
 const query = document.querySelector("#search-text");
 const sidebar = document.querySelector("#atlas-sidebar");
 const menu = document.querySelector("#atlas-menu");
-const tree = document.querySelector("#organism-tree");
+let tree;
 const referenceTree = document.querySelector("#reference-tree");
 const breadcrumb = document.querySelector("#atlas-breadcrumb");
 const familyNames = [...new Set(organismGroups.map(group => group.family))];
 const referencePages = new Set(["methods","antibiotics","ast","pathways","review"]);
-const navigationNames = {clinical:window.ATLAS===atlasByLanguage.zh?'临床感染与诊断':'Clinical syndromes',development:window.ATLAS===atlasByLanguage.zh?'产品开发':'Product development',gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"临床专题与报告审核":"Clinical topics & reporting",reference:"检验参考",overview:"概览",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"临床解读流程",library:"资料库",search:"搜索"};
+const navigationNames = {evaluation:window.ATLAS===atlasByLanguage.zh?'性能评价':'Performance evaluation',"development/agreement":window.ATLAS===atlasByLanguage.zh?'符合率计算器':'Agreement calculator',"review/evidence":window.ATLAS===atlasByLanguage.zh?'细菌证据索引':'Bacterial evidence index',clinical:window.ATLAS===atlasByLanguage.zh?'临床感染与诊断':'Clinical syndromes',development:window.ATLAS===atlasByLanguage.zh?'产品开发':'Product development',gallery:window.ATLAS===atlasByLanguage.zh?"医学图库":"Image gallery",review:window.ATLAS===atlasByLanguage.zh?"报告审核与自测":"Report review and quizzes",reference:"全库目录",overview:"首页",organisms:"病原体目录",methods:"检测方法",antibiotics:"抗菌药物",ast:"药敏试验",pathways:"标本与结果解读",library:"资料库",search:"搜索"};
 const commonOrganismViews = [
   {id:"clinical", label:"临床意义", sections:["diagnosis","clinical"]},
   {id:"identification", label:"鉴定", sections:["biochemistry","taxonomy","culture-conditions","biology"]}
@@ -5277,9 +5505,9 @@ function referenceNavigation() {
     ]},
     {id:"ast",children:Object.entries(astSections).map(([id,label]) => ({url:hash("ast",id),label}))},
     {id:"review",overview:review.name,children:review.links},
-    {id:"pathways",overview:"全部临床解读流程",children:pathways.map(item => ({url:href(item),label:item.title}))}
+    {id:"pathways",overview:"全部标本与结果解读",children:pathways.map(item => ({url:href(item),label:item.title}))}
   ];
-  return sections.map(({id,...entry}) => referenceTreeEntry({...entry,url:hash(id),icon:id,label:navigationNames[id]})).join("");
+  return map.sidebarHTML(sections,referenceTreeEntry);
 }
 function antibioticTarget(value) {
   return antibioticTargets.has(value) ? value : antibiotics.find(item => item.group === value)?.targetId;
@@ -5314,18 +5542,20 @@ function updateReferenceNavigation(section, item) {
   const active = referencePages.has(section)
     ? referenceLinks.get(referenceLocation(section,item)) ?? referenceLinks.get(hash(section))
     : null;
+  const highlighted = active ?? (['clinical','development','evaluation'].includes(section)?referenceLinks.get(hash(section,route[1])):null);
   for (const link of referenceLinks.values()) {
-    if (link === active) link.setAttribute("aria-current",item && section !== "pathways" ? "location" : "page");
+    if (link === highlighted) link.setAttribute("aria-current",item && section !== "pathways" ? "location" : "page");
     else link.removeAttribute("aria-current");
   }
   for (const branch of referenceTree.querySelectorAll("[data-reference-branch]")) {
-    const current = active && branch.contains(active);
+    const current = highlighted && branch.contains(highlighted);
     branch.toggleAttribute("data-current-branch",Boolean(current));
     if (current) branch.open = true;
   }
   return active;
 }
 function updateNavigation(page, section, item) {
+  const activeKey=map.rootKey(section,route[1]);
   const browsingFamily = page === "organisms" && familyNames.includes(route[1]) ? route[1] : "";
   const requested = page === "organisms" ? groupByName.get(route[2]) : undefined;
   const browsingGroup = !browsingFamily || requested?.family === browsingFamily ? requested : undefined;
@@ -5340,10 +5570,8 @@ function updateNavigation(page, section, item) {
   }
   for (const anchor of sidebar.querySelectorAll("[data-nav], [data-tree-group], [data-tree-index]")) {
     let current;
-    if (anchor.dataset.nav === section) {
-      current = item || family ? "location" : "page";
-    } else if (anchor.dataset.nav === "reference" && referencePages.has(section)) {
-      current = "location";
+    if (anchor.dataset.nav === activeKey) {
+      current = item || family || route[1]&&!activeKey.includes("/")&&page!=="overview" ? "location" : "page";
     } else if (anchor.dataset.treeGroup && anchor.dataset.treeGroup === group?.name) {
       current = item || genus ? "location" : "page";
     } else if (anchor.dataset.treeIndex && anchor.dataset.treeIndex === browsingFamily && !group) {
@@ -5353,11 +5581,12 @@ function updateNavigation(page, section, item) {
     else anchor.removeAttribute("aria-current");
   }
   const reference = updateReferenceNavigation(section,item);
+  map.sync(activeKey,!!(item||family||route[1]));
   const referenceUrl = reference?.getAttribute("href");
   const antibioticTopic = item?.betaLactamGuide && referenceUrl?.startsWith(href(item) + "/");
   const hasReferenceTopic = referenceUrl && referenceUrl !== hash(section) && !(item && (section === "pathways" || referenceUrl === href(item) || antibioticTopic));
   const trail = [[navigationNames[section] ?? "图谱", item || browsingFamily || browsingGroup || hasReferenceTopic ? hash(section) : ""]];
-  if (referencePages.has(section)) trail.unshift([navigationNames.reference,"#reference","group"]);
+
   if (hasReferenceTopic) trail.push([reference.textContent.trim(),item ? referenceUrl : ""]);
   if (family) trail.push([family, item || browsingGroup ? hash("organisms",family) : ""]);
   if (group) trail.push([group.name,item || genus ? outlineHref(group) : "","group"]);
@@ -5367,6 +5596,12 @@ function updateNavigation(page, section, item) {
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
   if(page==="development" && rd.label(route[1])){trail[0][1]="#development";trail.push([rd.label(route[1]),""])}
+  if(section==="evaluation"&&route[1]){
+    const point=window.ATLAS.development.find(x=>x.id===route[1]);
+    if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
+  }
+  if(activeKey.includes('/'))trail.splice(0,trail.length,[navigationNames[activeKey],""]);
+  if(map.group(activeKey))trail.unshift([map.group(activeKey),"#reference","group"]);
   breadcrumb.innerHTML = `<ol>${trail.map(([label,url,variant],i) => `<li${variant ? ' class="breadcrumb-group"' : ""}>
     ${url ? `<a href="${url}">${esc(label)}</a>` : `<span${i === trail.length - 1 ? ' aria-current="page"' : ""}>${esc(label)}</span>`}
   </li>`).join("")}</ol>`;
@@ -5429,10 +5664,10 @@ function overviewLink(url,label,icon) {
   return `<a class="overview-link" href="${url}"><span class="overview-icon ${icon}" aria-hidden="true"></span><strong>${esc(label)}</strong></a>`;
 }
 function referenceIndex() {
-  return pageHead(navigationNames.reference) + readingIndex(window.ATLAS===atlasByLanguage.zh,esc,hash,navigationNames);
+  return pageHead(navigationNames.reference) + map.directory(true);
 }
-function overview() {
-  return atlasHome({familyNames,organisms,hash,esc,finder,navigationNames});
+function overview(id) {
+  return atlasHome({familyNames,organisms,hash,esc,finder,navigationNames,map,id});
 }
 function chapterLinks(group) {
   return `<ul class="source-list chapter-links">
@@ -5812,7 +6047,7 @@ function astPage(selected) {
     `<a class="chip"${id === active ? ' aria-current="page"' : ""} href="${id ? hash("ast",id) : "#ast"}">${esc(label)}</a>`
   ).join("");
   const actions = active ? "" : '<a class="button" href="#antibiotics/clinical-use">临床常用药物</a><a class="button" href="#antibiotics">查看抗菌药物</a>';
-  const heading = pageHead("抗菌药物敏感性试验","",actions) + referenceFilters("药敏栏目导航",links);
+  const heading = pageHead("药敏试验","",actions) + referenceFilters("药敏栏目导航",links);
   if (active) return heading + review.astLinks(active) + content[active]();
   const directory = sections.map(([id,label]) => catalogRow(hash("ast",id),esc(label))).join("");
   return heading + review.astLinks(active) + `<div class="reference-pathways"><div class="catalog-list">${directory}</div></div>`;
@@ -6258,6 +6493,7 @@ function referenceRow(ref) {
   return `<div class="panel"><div><h3>${refTitle(ref)}</h3>${entry ? `<div class="meta">关联条目 · ${link(entry)}</div>` : ""}${ref.note ? `<p class="muted">${esc(ref.note)}</p>` : ""}</div>
     <div class="actions">${button("编辑","edit",ref.id)}${button("删除","remove",ref.id)}</div></div>`;
 }
+const map=knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames});
 const clinic=clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,disclosure,sourceLink,facts});
 const rd=productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href});
 const pathwaysUI=clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,routeOf:()=>route,main,listen});
@@ -6278,9 +6514,11 @@ function render() {
   const [page,id] = route;
   const item = ["clinical","development"].includes(page)?null:byId.get(id);
   const detail = item && type(item) === page;
-  const pages = {clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
+  const pages = {evaluation:map.assessment,clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
-  main.innerHTML = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("页面不可用","请从导航中选择栏目。");
+  const markup = detail ? profiles[page](item) : Object.prototype.hasOwnProperty.call(pages,page) ? pages[page](id) : pageHead("页面不可用","请从导航中选择栏目。");
+  main.innerHTML = map.guide(route) + markup;
+  map.carry(route);
   const selected = detail ? page === "ast-method" ? "ast" : page + "s" : page;
   main.classList.toggle("reference-page",selected === "reference" || referencePages.has(selected));
   updateNavigation(page,selected,detail ? item : null);
@@ -6288,13 +6526,15 @@ function render() {
   main.dataset.atlasPage=page;
   if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
-  document.title = ["clinical","development"].includes(page) ? (page==="clinical"?(clinic.label(id)||clinic.name):(rd.label(id)||rd.name))+" | "+(window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base") : detail ? localizedName(item) + " | 微生物诊断产品开发知识库" : "微生物诊断产品开发知识库";
+  const site=window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base";
+  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?window.ATLAS.development.find(x=>x.id===id)?.title:null;
+  document.title=page==="overview"?site:(pageTitle||navigationNames[map.rootKey(selected,id)]||navigationNames.overview)+" | "+site;
 }
 function routeChange(focus = true) {
   route = (location.hash.slice(1) || "overview").split("/").map(part => {
     try { return decodeURIComponent(part); } catch { return part; }
   });
-  route = routeForLanguage(route);
+  route = map.parse(routeForLanguage(route));
   query.value = route[0] === "search" ? route[1] ?? "" : "";
   if (dialog.open) dialog.close();
   toggleNavigation(false);
@@ -6471,8 +6711,9 @@ listen(document,"change",async event => {
   event.target.value = "";
 });
 listen(window,"hashchange",() => routeChange());
-tree.innerHTML = organismTree();
 referenceTree.innerHTML = referenceNavigation();
+tree=document.querySelector("#organism-tree");
+tree.innerHTML = organismTree();
 for (const link of referenceTree.querySelectorAll("[data-reference-link]")) referenceLinks.set(link.getAttribute("href"),link);
 routeChange(false);
 
