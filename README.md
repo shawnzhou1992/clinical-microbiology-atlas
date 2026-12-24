@@ -26,9 +26,11 @@
 
 ## 产品开发
 
-[产品开发目录](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development) · [符合率计算器](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/agreement)
+[研发框架](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development) · [产品案例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/cases) · [快速药敏示例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/brief) · [符合率计算器](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/agreement)
 
-- 六个场景覆盖血流感染、尿路感染、呼吸道感染、胃肠道感染、耐药菌筛查与侵袭性真菌病。跨场景专题包括快速药敏、多靶标评价、鉴定层级和血清学判读。
+- 研发框架分为需求与定位、设计与实现、风险与验证及变更三组，包含九个专题。每个专题提供交付物示例、评审问题及关联案例。
+- 产品案例展示六类临床场景和五类平台或判读问题，分别说明报告边界、设计输入和验收示例。各案例链接到相应的性能评价页，便于核对对比依据和统计口径。
+- 快速药敏项目使用模拟夜班记录展示报告时效，串联九份交付物示例。示例仅供研发讨论，不能作为产品性能数据或注册标准。
 - 从病原体、检测方法或药敏方法的「产品开发」页签查看临床需求、检测局限、产品设计和临床性能评价。完整版条目复用原有临床资料和分类评价框架，重点场景配有专门的评审问题。仅有目录的条目保留提示。
 - 计算器采用双侧 95% Wilson 区间。示例为模拟汇总数据，供学习与讨论。切换页面后不会保存输入。
 

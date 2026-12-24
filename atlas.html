@@ -2507,6 +2507,38 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .icon-calc{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%202h12q2%200%202%202v16q0%202-2%202H6q-2%200-2-2V4q0-2%202-2ZM8%206h8v3H8ZM8%2013h.4m3.4%200h.4m3.4%200h.4M8%2017h.4m3.4%200h.4m3.4%200h.4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
 .icon-evidence{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%206Q7%203%202%205v14q5-2%2010%201%205-3%2010-1V5Q17%203%2012%206v14%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
 .icon-evaluation{--icon-mask:url('data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%203v18h18M7%2016v-5m6%205V6m6%2010V9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');--icon-color:var(--accent)}
+.pd .pd-tabs,.pd-next{display:flex;flex-wrap:wrap;gap:5px 22px;align-items:center;border-bottom:1px solid var(--line);margin:0 0 20px}
+.pd .pd-tabs a{display:flex;align-items:center;padding:8px 1px 10px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:580}
+.pd .pd-tabs a[aria-current],.pd .pd-tabs a:hover{border-color:var(--action);color:var(--action)}
+.main .pd :is(.pd-intro,.pd-sample){background:var(--surface);border:1px solid var(--line);border-radius:13px;margin:20px 0;padding:18px 21px}
+.main .pd .pd-sample h2,.main .pd .pd-section h2,.main .pd .pd-intro strong{font-size:1.04rem;line-height:1.6;margin:0;font-weight:670}
+.main .pd .pd-section{margin:22px 0}
+.main .pd :is(.pd-section,.pd-intro,.pd-sample,.pd-sheet) p{font-size:.985rem;margin:6px 0 0;line-height:1.83;overflow-wrap:anywhere}
+.pd :is(.pd-sample,.pd-sheet,.pd-next) a{font-size:.92rem;font-weight:600;text-decoration:none}
+.pd :is(.pd-sample,.pd-sheet,.pd-next) a:hover{text-decoration:underline}
+.pd .pd-sample a{display:inline-block;margin-top:12px}
+.pd .pd-sheet section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.main .pd .pd-sheet p{margin:0}
+.pd .pd-rows{margin:20px 0}
+.pd .pd-next{justify-content:space-between;padding:7px 0 16px}
+.pd-next a:last-child{margin-left:auto}
+.pd .rd-fine{margin-top:22px}
+@media(max-width:640px){
+.pd .pd-sheet section{grid-template-columns:minmax(0,1fr);gap:5px}
+.pd .pd-tabs{column-gap:13px}
+.pd .pd-tabs a{font-size:.86rem}
+.main .pd .pd-sample{padding:14px}
+}
+.pd-time{margin:22px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.pd-time table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:.93rem;font-variant-numeric:tabular-nums}
+.pd-time caption{text-align:left;font-weight:630;padding-bottom:10px}
+.pd-time :is(th,td){padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:normal}
+.pd-time tr>:first-child{text-align:left;width:40%}
+.pd-time th{font-weight:540}
+.pd-time thead,.pd-time tbody tr:last-child{background:var(--surface)}
+.pd-time tr:last-child td{font-weight:650;color:var(--action)}
+.pd-time p{margin:13px 0 0;line-height:1.75}
+@media(max-width:560px){.pd-time :is(th,td){font-size:.85rem;padding:8px 4px}}
 
 </style>
 </head>
@@ -2669,7 +2701,7 @@ function clinicalModule({esc,main,listen,chipLinks,pageHead,detailLayout,byId,di
   return `<h2>${t('本专题的产品评审要点','Product review considerations')}</h2><p>${esc(x.ivd)}</p>
    <h2>${t('关联产品场景','Related product scenario')} · ${esc(dev.title)}</h2>
    ${facts([[t('临床需求','Clinical need'),dev.rows[0]],[t('产品设计','Design'),dev.rows[2]],[t('性能评价','Performance'),dev.rows[3]]])}
-   <div class="catalog-list cl-links">${row('#development/'+dev.id,t('查看完整产品专题','Open product brief'))}
+   <div class="catalog-list cl-links">${row('#development/'+dev.id,t('查看设计输入与验收示例','See design inputs and acceptance examples'))}
    ${row('#evaluation/'+dev.id,t('查看相关性能评价','View related performance evaluation'))}
    ${x.id==='bsi'?row('#review/bcid-report',t('练习阳性血培养快速报告审核','Review a rapid blood culture report')):''}
    ${x.id==='mdro'?row('#development/agreement',t('比较靶标级与样本级符合率','Compare target and sample agreement')):''}</div>`;
@@ -2712,36 +2744,148 @@ function clinicalLinks(list,esc){
  return `<aside class="cl-cross profile-related"><a href="#clinical">${title}</a><div class="chips related">${list.map(x=>`<a class="chip" href="#clinical/${x.id}">${esc(x.title)}</a>`).join('')}</div></aside>`;
 }
 
+// The design guide is independent of the clinical dataset. All output examples are illustrative.
+function designGuide(db){
+ const zh=db===atlasByLanguage.zh,t=(a,b)=>zh?a:b;
+ const list=[
+ ['needs','Clinical needs TAT VOC',
+ '临床需求分析|谁在等待什么结果，延误发生在哪一段？|临床需求记录|访谈检验人员和报告接收者，分别记录当前流程、等待时间和受影响的决策。区分实际记录与访谈估计。|夜班医生希望交班前收到已审核的药敏结果。需求记录分别列出报阳、仪器完成、审核和临床接收时间，先核实耗时最多的环节。|如果仪器提前完成，审核仍要等到次日，临床获益体现在哪里？|bsi uti',
+ 'Clinical needs|Who is waiting for a result, and where is the delay?|Clinical needs record|Interview laboratory staff and recipients. Document the workflow, waiting time and affected decision. Distinguish observed timestamps from estimates.|The night team wants a reviewed AST result before handover. Log the positive alert, instrument completion, release and receipt to locate the delay.|If the instrument finishes earlier but review waits until morning, what changes for the user?|bsi uti'],
+ ['definition','Intended use TPP Target product profile',
+ '产品定位与预期用途|谁使用产品，测什么，报告到哪一层？|目标产品概况（TPP）|把预期用户、适用人群、标本、场所、检测对象和报告范围写在同一页。把尚未证实的目标与已获证据支持的用途分开。|拟供医院微生物实验室专业人员使用，针对适用范围内的阳性血培养样本，仅报告已验证菌药组合的药敏分类。本例不输出 MIC，不提供用药建议。|如果将分类报告改为定量 MIC 报告，需要重新论证哪些主张？|mdro air',
+ 'Positioning and intended use|Who uses the product, what is measured and what can be reported?|Target product profile (TPP)|Specify users, population, specimen, setting, analyte and reporting scope together. Separate targets from supported claims.|Proposed for hospital laboratory staff using eligible positive blood culture samples. Report susceptibility categories only for supported organism–drug pairs. No MIC or prescribing advice.|Which claims need new evidence if quantitative MIC is added?|mdro air'],
+ ['compare','Benchmarking comparator',
+ '竞品与技术分析|产品之间的时效和覆盖范围可比吗？|竞品对照表|为每个数据点记录资料来源、版本、适用市场和口径。按相同起点、终点与可报告范围对齐，缺失项保留为未知。|方案甲公布上机至读数时间，方案乙公布报阳至签发时间。对照表分列这两个区间，暂不据此给出快慢排名。|比较时是否漏掉了待审核和最终无法报告的样本？|rapid automated',
+ 'Technology and alternatives|Can turnaround and coverage be compared fairly?|Comparison matrix|Record source, version, market and definition for each figure. Align endpoints and reporting scope. Keep missing values unknown.|One system quotes instrument start to readout, another quotes positive alert to release. Keep these in separate columns and defer ranking.|Are pending and unreportable results visible in the comparison?|rapid automated'],
+ ['inputs','User requirements URS Design inputs',
+ '用户需求与设计输入|怎样把“更快、更清楚”写成可检查的要求？|用户需求与设计输入追溯表|为每项需求写出触发条件、系统行为、可观察的验收条件和证据来源。时效目标需有基线和使用场景支持。|用户需要区分已审核和待审核结果。设计输入 R-01 规定，待审核结果不得进入正式报告。验收时检查界面、导出文件和 LIS 接收记录，三处均不得显示为已签发。R-02 要求缺少接收回执时显示“送达未确认”，不得用仪器完成时间代填。|如果屏幕显示待审核，接口却发送为最终结果，能否通过验收？|panel automated',
+ 'User needs and design inputs|How do you turn a request into a testable requirement?|User requirements and traceability matrix|Give each need a trigger, system response, observable acceptance criterion and evidence source. Justify time targets against the baseline and use setting.|Users must distinguish pending results from released results. R-01 excludes pending findings from final reports. The screen, export and LIS must all exclude a final status for such findings. R-02 requires unconfirmed delivery when receipt is missing, with no substitution of instrument time.|Does R-01 pass if the screen shows pending but the interface sends final?|panel automated'],
+ ['system','Product architecture interfaces LIS',
+ '产品架构与接口|仪器、软件和 LIS 分别承担什么责任？|系统边界与接口表|标出试剂与耗材标识、仪器记录、软件判读、人工审核和 LIS 接收的边界。为每个接口指定数据来源、状态和异常处理责任。|仪器提供运行标识和完成时间，软件管理结果版本与审核状态，LIS 返回接收状态。发送失败时保留原记录，并提示尚未送达。|网络恢复后重复收到同一版本的报告，会不会生成两条最终记录？|id automated',
+ 'Architecture and interfaces|Which responsibilities belong to the instrument, software and LIS?|System boundary and interface table|Map consumable identifiers, instrument records, software interpretation, user review and LIS receipt. Assign ownership for each status and exception.|The instrument records run ID and completion time. Software owns revision and release status. The LIS acknowledges receipt. Failed delivery preserves the record and remains visible.|Could a retried transmission create duplicate final reports?|id automated'],
+ ['report','Reporting result LIS',
+ '结果与报告设计|哪些信息能签发，哪些状态需要解释？|报告样稿与状态表|为每种输出写出用户可见文字、允许的操作和接口含义。把检测状态、审核状态、送达状态分开，保留更正前后的差异。|示例报告显示“暂无法分类｜待审核｜未发送”。分类栏留空并显示原因，MIC 栏不展示。审核完成也不会自动把无法分类转换成有效分类。|仅看到打印件的接收者能否分辨未检测、无法分类和待审核？|gi bsi serology',
+ 'Results and reporting|Which findings can be released, and which states need explanation?|Report mock-up and status table|Map each output to display text, permitted actions and interface meaning. Separate test, review and delivery status. Preserve correction history.|Example display “No category available · Pending review · Not sent”. Explain the missing category and omit the MIC field. Review alone cannot turn a no-call into a valid category.|Can a printout distinguish untested, unclassified and pending findings?|gi bsi serology'],
+ ['risk','Risk management FMEA',
+ '风险管理|哪种误读可能影响决策，怎么检查防护是否有效？|风险记录与控制证据|从可预见的使用情境写到事件、潜在伤害、控制措施及验证证据。记录控制后仍然存在的风险和责任人。|旧版本报告被当成最新结果，可能误导临床判断。将替代关系写入报告和接口，核对更正通知是否送达，另列已打印旧报告无法撤回的风险。|更正通知未被接收时，谁能发现并处理？|mdro fungal',
+ 'Risk management|Which misinterpretation matters, and how is the control checked?|Risk record and control evidence|Document the use scenario, sequence of events, possible harm, controls and checks. Assign ownership for residual risks.|An obsolete report could mislead a decision. Link the replacement on screen and in the interface, confirm delivery and record the remaining risk from printed copies.|Who can detect and resolve an unacknowledged correction?|mdro fungal'],
+ ['vv','Design verification validation V&V',
+ '设计验证与确认|设计输出符合输入吗？用户能否完成预期任务？|验证与确认矩阵|设计验证逐项核对输出与设计输入。设计确认关注预期用户在代表性环境中能否满足使用需求。产品性能声明另与相应评价证据关联。|验证 R-01 时核对待审核记录在界面、导出和 LIS 的状态。验证 R-02 时核对缺失回执的显示。确认时让代表性夜班用户在模拟交班中辨认可用报告，记录误读、迟疑和任务完成情况。|接口状态全部正确，但用户仍把初报当终报，缺少哪方面证据？|rapid panel',
+ 'Design verification and validation|Do outputs meet inputs? Can users complete the intended task?|Verification and validation matrix|Verification checks outputs against design inputs. Validation examines intended use and user needs in representative settings. Link performance claims to separate evidence.|Verify R-01 by checking pending status on screen, in exports and in the LIS. Verify R-02 with a missing receipt. Validate with representative night staff identifying usable reports at simulated handover. Record confusion and task outcomes.|If every status is correct but users mistake a preliminary report for a final one, which evidence is missing?|rapid panel'],
+ ['change','Lifecycle change control PMS',
+ '产品生命周期管理|规则、数据库或软件更新会影响哪些结论？|变更影响评估表|记录变更来源和受影响的版本，追溯到需求、风险、报告及已有证据。明确复核范围、发布条件与后续监测项目。|判读规则版本更新时，列出受影响的报告字段与适用范围，回查 R-01、R-02 和更正流程。历史报告保留原版本，重新判读需单独记录。|升级后能否解释同一条记录为何得到不同的显示结果？|automated id',
+ 'Lifecycle management|Which conclusions could change after an update?|Change impact assessment|Trace affected versions to requirements, risks, reports and evidence. Define review scope, release conditions and monitoring.|After a rules update, list affected report fields and scope, revisit R-01, R-02 and corrections, and retain original versions. Record any reinterpretation separately.|Can a reviewer explain why a record looks different after the update?|automated id']
+ ].map(([id,aliases,cn,en],i)=>{const [title,q,out,how,example,check,links]=(zh?cn:en).split('|');return {id,aliases,title,q,out,how,example,check,links:links.split(' '),i}});
+ const rapid=db.development.find(x=>x.id==='rapid');
+ const auto={...rapid,id:'automated',title:t('全自动药敏系统','Automated AST systems'),aliases:'automated AST LIS MIC 全自动药敏',links:['ast','automated-ast'],
+ q:t('更正结果时，仪器、LIS 和临床端能否看到同一版本？','Does a correction reach the instrument record, LIS and clinical viewer consistently?'),
+ rows:zh?['实验室需要把已审核的分类结果准确送到临床，出现更正时能追溯原报告。','显示值一致仍可能存在状态或版本差异。一次成功发送无法证明临床端已经收到最新报告。','为每次发布保留报告标识、菌药组合、审核状态、规则版本、替代关系和接收回执。','按报告版本核对发送、更正和接收状态，另按菌药组合评价分类表现。分别列出重复、延迟与未送达记录。']:['The lab must deliver reviewed categories while preserving the original report after corrections.','Matching values can hide different revisions. Successful transmission alone cannot prove receipt.','Keep the report ID, organism–drug pair, review status, rules version, replacement link and acknowledgement.','Track delivery and corrections by revision. Assess classification by organism–drug pair separately. List duplicates, delays and missing acknowledgements.'],
+ challenge:t('同一版本重发三次，是否应计作三份独立报告？','Do three transmissions of one version count as three independent reports?'),
+ answer:t('报告按唯一标识及版本计数。发送尝试另列，用来检查接口可靠性。','Count unique reports by identifier and revision. Analyze delivery attempts separately.')};
+ const cases=[...db.development,auto];
+ const specs={
+ bsi:['report','阳性血培养快速鉴定（BCID）|混合检出且标记归属不明时，菌名与标记分栏，归属显示为“未确定”。|检查报告和 LIS。两端均不应把未归属标记自动挂到任一菌名下。','Positive blood culture identification (BCID)|In a mixed result, display unresolved markers separately from species and mark attribution unknown.|Verify that neither report nor LIS assigns an unresolved marker to a species.'],
+ uti:['definition','尿液病原体检测|症状资料缺失时，报告保留“症状未知”，只呈现有证据支持的检测结果。|分别查看症状否认和未记录两份示例，确认系统能区分两种状态。','Urine pathogen testing|Preserve unknown symptom status and limit the output to supported findings.|Compare absent symptoms with missing history. The two states must remain distinct.'],
+ air:['definition','呼吸道病原体联检|报告逐项显示标本类型与检出结果，避免自动生成肺炎病因结论。|同一检出结果更换标本来源后，报告应带出对应来源并保留解释限制。','Respiratory panels|Show specimen type and each finding without assigning the cause of pneumonia automatically.|Change the specimen label in a mock record. Check the correct source and limitations travel with the report.'],
+ gi:['report','胃肠道病原体联检|同时检出多个靶标时，逐项呈现被测对象和结果。|一项无效、其余有效的模拟报告中，无效项不得被汇总成未检出。','Gastrointestinal panels|Show the analyte and result for every component in a multiple detection.|An invalid item must never be summarized as negative when other results are valid.'],
+ mdro:['definition','耐药基因检测与携带筛查|仅声明五类基因检测的产品，阴性报告限定为“本面板覆盖的靶标未检出”。|检查报告、导出和 LIS，均不得自动写入“已排除 CRE 携带”或药物敏感结论。','Resistance markers and carriage screening|For a five-family gene panel, limit the negative statement to the covered targets.|The report, export and LIS must not infer exclusion of CRE carriage or drug susceptibility.'],
+ fungal:['risk','真菌标志物检测|将标志物结果、标本来源与解释限制同时显示，保留未知风险状态。|宿主信息缺失时，系统不得默认为低风险或自动生成确诊结论。','Fungal markers|Display the marker, specimen and limitations together. Preserve unknown host risk.|Missing host data must not default to low risk or produce an automatic diagnosis.'],
+ rapid:['inputs','快速药敏（Rapid AST）|分别记录仪器完成、审核签发和临床接收时间，待审核结果不得作为终报。|模拟夜班延迟审核，确认仪器运行时间与临床等待时间分开显示。','Rapid AST|Record completion, release and receipt separately. Exclude pending findings from final reports.|Simulate delayed review. Check that runtime and clinical waiting time remain distinct.'],
+ automated:['change','全自动药敏系统|同一报告更正后，以新版本作为当前记录，保留旧版与替代关系。|模拟旧版回执晚于新版到达，核对当前报告不会回退。','Automated AST systems|Publish a correction as the current revision and retain the superseded one.|Deliver an old acknowledgement after the new one. Confirm it cannot roll back the current report.'],
+ panel:['vv','多靶标检测系统|保留每个靶标的独立状态及整份报告的汇总逻辑。|两份报告均阳性但分项不同时，仍应能定位具体差异。','Multiplex systems|Preserve individual target states and the overall summary rule.|If two reports are positive but components differ, reviewers must still be able to locate each discrepancy.'],
+ id:['system','微生物鉴定系统（ID）|结果字段明确区分属、种与复合群，并保存数据库版本。|仅支持属级的记录进入 LIS 后不得自动补全种名。','Microbial identification (ID)|Separate genus, species and complex and retain database version.|A genus-only record must not acquire a species name during transfer.'],
+ serology:['report','血清学组合判读|单项结果和完整流程状态分栏，缺少后续资料时明确显示未完成。|移除后续结果，确认原始分项保持可见，组合结论不会变为阴性。','Serology algorithms|Separate individual results from workflow status and flag incomplete follow-up.|Remove a follow-up result. The original finding remains visible and the overall conclusion cannot default to negative.']
+ };
+ const spec=id=>{const a=specs[id]; const [title,input,accept]=a[zh?1:2].split('|');return {title,input,accept,stage:list.find(s=>s.id===a[0])}};
+ const groups=[t('需求与定位','Needs and positioning'),t('设计与实现','Design and implementation'),t('风险、验证与变更','Risk, validation and change')];
+ const tabs=[['',t('研发框架','Framework')],['cases',t('产品案例','Cases')],['brief',t('快速药敏示例','Rapid AST example')]];
+ const url=id=>'#development'+(id?'/'+id:'');
+ const tree=()=>[{url:url(''),label:tabs[0][1],children:list.map(x=>({url:url(x.id),label:x.title}))},{url:url('cases'),label:tabs[1][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title}))},{url:url('brief'),label:tabs[2][1]}];
+ const search=[...list,...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:tabs[2][1],aliases:'Rapid AST R-01 TAT',q:t('从夜班交接需求追溯到验收与变更','From handover to acceptance and change control')}];
+ return {list,cases,spec,groups,tabs,url,tree,search};
+}
+
 function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const db=window.ATLAS,zh=db===atlasByLanguage.zh,t=(a,b)=>zh?a:b;
  const name=t('产品开发','Product development'),calc=t('符合率计算器','Agreement calculator');
  const stages=[t('临床需求','Clinical need'),t('检测局限','Diagnostic limitations'),t('产品设计','Product design'),t('临床性能评价','Clinical performance')];
- const briefs=db.development,lookup=new Map(briefs.map(x=>[x.id,x]));
+ const guide=designGuide(db),briefs=guide.cases,lookup=new Map(briefs.map(x=>[x.id,x]));
  const link=x=>'#development/'+x.id;
  const num=i=>String(i+1).padStart(2,'0');
  const calcLink=`<a class="rd-tool" href="#development/agreement"><strong>${calc}</strong><span>PPA · NPA · OPA · 95% CI　→</span></a>`;
  const sequence=rows=>`<ol class="rd-seq">${rows.map((v,i)=>`<li><span>${num(i)}</span><div><h2>${stages[i]}</h2><p>${esc(v)}</p></div></li>`).join('')}</ol>`;
  const refs=keys=>`<details class="rd-refs"><summary>${t('依据与延伸阅读','Evidence and further reading')}</summary>${keys.map(k=>db.sources[k]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.org)} · ${esc(r.title)} ↗</a>`).join('')}</details>`;
  const back=`<a class="rd-back" href="#development">← ${t('产品开发目录','All development topics')}</a>`;
- const lane=[t('临床场景','Clinical settings'),t('跨场景专题','Cross-cutting topics')];
- function index(){
-  return `<div class="rd">${pageHead(name,t('从临床决策出发，明确产品可以报告什么，以及需要哪些证据。','Start with the clinical decision, then define the claim and the evidence it needs.'))}
-
-  <div class="index-category-groups kb-groups">${lane.map((title,n)=>{const subset=briefs.filter(x=>x.group===n);return bookGroup(title,subset.map(x=>bookRow(link(x),esc(x.title),esc(x.q))).join(''),subset.length)}).join('')}</div>
-  <div class="catalog-list section">${bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品场景查评价要点','Evidence by product claim'))}${bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')}</div>
-  <p class="rd-fine">${t('用于需求讨论与学习。页面中的设计建议和评价示例需按具体产品、目标市场与适用标准核对。','For product planning and learning. Check proposals against the product, jurisdiction and applicable standards.')}</p></div>`;
+ function timeline(){
+  const periods=[t('报阳','Positive alert'),t('仪器完成','Readout'),t('审核签发','Release'),t('临床接收','Receipt'),t('报阳至接收','Alert to receipt')];
+  const runs=[['00:00','04:00','07:10','07:15'],['00:00','02:00','07:10','07:15']];
+  const format=min=>t(min+' 分钟',min+' min');
+  const minutes=time=>Number(time.slice(0,2))*60+Number(time.slice(3));
+  const body=periods.map((p,i)=>`<tr><th scope="row">${p}</th>${runs.map(r=>`<td>${i===4?format(minutes(r[3])-minutes(r[0])):r[i]}</td>`).join('')}</tr>`).join('');
+  return `<section class="pd-time"><table><caption>${t('交班时间 07:00 · 模拟记录','07:00 handover · Illustrative records')}</caption>
+  <thead><tr><th scope="col">${t('事件','Event')}</th><th scope="col">${t('原流程','Baseline')}</th><th scope="col">${t('提前读数','Earlier readout')}</th></tr></thead><tbody>${body}</tbody></table>
+  <p>${t('仪器提前 120 分钟完成，等待审核的时间却从 190 分钟增至 310 分钟。两次报告均在交班后 15 分钟送达。','The instrument finished 120 minutes earlier. The wait for review grew from 190 to 310 minutes. Both reports arrived 15 minutes after handover.')}</p>
+  <p><strong>${t('评审决定','Review decision')}</strong> · ${t('先核实夜班审核与通知安排。以交班前收到已审核结果的比例评价时效，同时记录未签发和未送达的报告。','Review overnight staffing and notifications. Track the proportion of reviewed reports received before handover, including unreleased and undelivered reports in the accounting.')}</p></section>`;
+ }
+ const {list,spec,groups,tabs,url}=guide;
+ const stage=id=>list.find(x=>x.id===id);
+ const note=t('以下为研发评审示例。实际交付物、适用标准和验收要求随产品与目标市场确定。','Illustrative design reviews. Deliverables, standards and acceptance criteria depend on the device and market.');
+ const navBar=key=>`<nav class="pd-tabs" aria-label="${name}">${tabs.map(([id,title])=>`<a href="${url(id)}"${id===key?' aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
+ const section=(title,txt)=>`<section class="pd-section"><h2>${esc(title)}</h2><p>${esc(txt)}</p></section>`;
+ const example=(heading,txt,route,label)=>`<section class="pd-sample"><h2>${esc(heading)}</h2><p>${esc(txt)}</p><a href="${route}">${esc(label)} →</a></section>`;
+ const rows=items=>`<div class="catalog-list pd-rows">${items.join('')}</div>`;
+ const card=x=>bookRow(link(x),esc(spec(x.id).title),esc(x.q));
+ const step=x=>bookRow(url(x.id),esc(x.title),esc(x.q));
+ const links=x=>briefs.filter(y=>spec(y.id).stage===x||x.links.includes(y.id));
+ const examplesByStage=x=>rows(links(x).map(card));
+ const seeEval=(x)=>bookRow('#evaluation/'+x.id,t('性能评价','Performance evaluation'),esc(x.title));
+ const source=`<details class="rd-refs"><summary>${t('延伸阅读','Further reading')}</summary>
+ <a href="https://www.fda.gov/media/116762/download" target="_blank" rel="noopener noreferrer">FDA · Design Controls ${t('（历史培训资料）','(historical training)')} ↗</a>
+ <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices" target="_blank" rel="noopener noreferrer">FDA · Applying Human Factors and Usability Engineering to Medical Devices ↗</a></details>`;
+ function index(id=''){
+  const library=id==='cases',brief=id==='brief';
+  const text=library?t('从具体产品查看预期用途、报告边界和验收示例。','Explore scope, reporting limits and acceptance examples by product.'):brief?t('同一个夜班交接问题，如何写进产品需求、报告规则和验证记录？','Follow one handover problem through product requirements, report rules and verification.'):t('将临床需求写成产品要求，再用可检查的条件判断设计是否满足需求。','Translate clinical needs into product requirements with observable acceptance criteria.');
+  const body=library?`<div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:
+  brief?`<div class="pd-intro"><strong>${t('快速药敏项目 · 夜班交接','Rapid AST · Night shift handover')}</strong><p>${t('假设仪器已提前完成，交班时医生仍找不到已审核的报告。沿着下方记录，追踪同一项需求如何影响产品设计。','The instrument finishes early, but the reviewed report is missing at handover. Trace how that need shapes the design.')}</p></div>
+  ${timeline()}<div class="pd-sheet">${list.map(x=>`<section><a href="${url(x.id)}">${esc(x.out)} ↗</a><p>${esc(x.example)}</p></section>`).join('')}</div>${rows([card(lookup.get('rapid')),seeEval(lookup.get('rapid'))])}`:
+  `<div class="index-category-groups kb-groups">${groups.map((label,i)=>bookGroup(label,list.slice(i*3,i*3+3).map(step).join(''),3)).join('')}</div>
+  ${rows([bookRow(url('cases'),tabs[1][1],t('按产品查阅设计要求与验收示例','Design and acceptance by product')),bookRow(url('brief'),tabs[2][1],t('连续阅读一份完整的项目示例','Read the worked example across all stages'))])}`;
+  return `<div class="rd pd">${pageHead(name,text)}${navBar(id)}${body}
+  ${brief?'':rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('查看评价对象、对比依据和统计口径','Review endpoints, comparators and units of analysis')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')])}
+  <p class="rd-fine">${note}</p>${source}</div>`;
+ }
+ function lesson(x){
+  const prev=list[x.i-1],next=list[x.i+1];
+  return `<div class="rd rd-article pd">${back}${pageHead(x.title,x.q)}
+   ${section(t('需要明确的事项','Decisions to document'),x.how)}
+   ${example(t('交付物示例 · ','Example · ')+x.out,x.example,url('brief'),t('查看快速药敏项目全貌','View the full rapid AST example'))}
+   ${section(t('评审问题','Review question'),x.check)}
+   <h2>${t('相关产品案例','Related cases')}</h2>${examplesByStage(x)}
+   <nav class="pd-next">${prev?`<a href="${url(prev.id)}">← ${prev.title}</a>`:''}<a href="${url(next?.id||'cases')}">${next?.title||tabs[1][1]} →</a></nav>
+   <p class="rd-fine">${note}</p>${source}</div>`;
  }
  function article(x){
   const topic=reviewTopics.find(y=>y.id===x.review);
   const nav=[...x.links,x.flow].map(id=>byId.get(id));
-  return `<div class="rd rd-article">${back}${pageHead(x.title,x.q)}
-  ${sequence(x.rows)}
-  <p class="profile-related"><a href="#evaluation/${x.id}">${t('查看本专题的性能评价','View performance evaluation')} →</a></p>
-  ${clinicalLinks(db.syndromes.filter(y=>y.dev===x.id),esc)}
-  <details class="rd-check"><summary><small>${t('评审问题','Review question')}</small>${esc(x.challenge)}</summary><p>${esc(x.answer)}</p></details>
-  <h2>${t('关联条目','Related entries')}</h2><div class="chips">${nav.map(i=>`<a class="chip" href="${href(i)}${i.steps?'':'/view/development'}">${esc(db.localizedNames?.[i.id]||i.title)}</a>`).join('')}<a class="chip" href="#review/${topic.id}">${esc(topic.title[zh?0:1])}</a></div>
-  ${['mdro','panel','serology'].includes(x.id)?calcLink:''}${refs(x.sources)}</div>`;
+  const s=spec(x.id);
+  return `<div class="rd rd-article pd"><a class="rd-back" href="#development/cases">← ${tabs[1][1]}</a>${pageHead(s.title,x.q)}
+   ${section(t('临床需求','Clinical need'),x.rows[0])}
+   ${section(t('报告边界','Reporting limits'),x.rows[1])}
+   ${section(t('设计决策','Design decision'),x.rows[2])}
+   ${example(t('设计输入示例','Example design input'),s.input,url(s.stage.id),s.stage.title)}
+   ${section(t('验收示例','Acceptance example'),s.accept)}
+   ${rows([...(x.id==='rapid'?[bookRow(url('brief'),tabs[2][1],t('查看九个阶段的交付物','Read all nine deliverables'))]:[]),seeEval(x),bookRow('#review/'+topic.id,t('报告审核与自测','Report review'),esc(topic.title[zh?0:1]))])}
+   ${clinicalLinks(db.syndromes.filter(y=>y.dev===x.id),esc)}
+   <h2>${t('关联条目','Related entries')}</h2><div class="chips">${nav.map(i=>`<a class="chip" href="${href(i)}${i.steps?'':'/view/development'}">${esc(db.localizedNames?.[i.id]||i.title)}</a>`).join('')}</div>
+   <p class="rd-fine">${note}</p>${refs(x.sources)}</div>`;
  }
+ function page(id){
+  if(id==='agreement')return calculator();
+  if(stage(id))return lesson(stage(id));
+  return lookup.has(id)?article(lookup.get(id)):index(tabs.some(v=>v[0]===id)?id:'');
+ }
+ const label=id=>id==='agreement'?calc:stage(id)?.title||(lookup.has(id)?spec(id).title:null)||tabs.find(v=>v[0]===id&&id)?.[1];
+
  function entry(i){
   const method=!i.family,related=briefs.filter(x=>x.links.includes(i.id));
   const path=db.pathways.filter(x=>x.id!=='culture-context'&&x.organismIds.includes(i.id));
@@ -2830,7 +2974,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
   const btn=e.target.closest?.('[data-rd-example]');
   if(btn?.dataset?.rdExample!=null)update(btn.closest('[data-rd-calc]'),Number(btn.dataset.rdExample),true);
  });
- return {name,entry,calc,page:id=>id==='agreement'?calculator():lookup.has(id)?article(lookup.get(id)):index(),label:id=>id==='agreement'?calc:lookup.get(id)?.title};
+ return {name,entry,calc,page,label,isCase:id=>lookup.has(id),caseTitle:tabs[1][1]};
 }
 
 function atlasGroups(list,key){
@@ -2858,7 +3002,7 @@ function makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow
         titles.get(item.id).push(item.title,item.aliases);
       }
     }
-    return [...window.ATLAS.development.map(x=>pack("evaluation",[x.title],x.aliases+" 性能评价 统计 evaluation performance",x.rows[3],()=>`<div class="panel"><div><h3><a href="#evaluation/${x.id}">${labels.evaluation} · ${esc(x.title)}</a></h3><span class="meta">${esc(x.rows[3])}</span></div></div>`)),...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...window.ATLAS.development,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("报告审核与自测","Report review and quizzes")+'</span></div></div>')),...all.map(item=>{
+    return [...designGuide(window.ATLAS).cases.map(x=>pack("evaluation",[x.title],x.aliases+" 性能评价 统计 evaluation performance",x.rows[3],()=>`<div class="panel"><div><h3><a href="#evaluation/${x.id}">${labels.evaluation} · ${esc(x.title)}</a></h3><span class="meta">${esc(x.rows[3])}</span></div></div>`)),...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...designGuide(window.ATLAS).search,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("报告审核与自测","Report review and quizzes")+'</span></div></div>')),...all.map(item=>{
       const category=type(item)==="ast-method"?"method":type(item);
       return {...pack(category,[item.title,atlasByLanguage.zh.localizedNames[item.id],...(titles.get(item.id)??[])],item.aliases,textFields(item),()=>entryRow(item)),url:href(item)};
     }),...Object.entries(window.ATLAS.sources).map(([id,item])=>pack("source",[item.title],item.org,textFields(item),()=>sourceRow(id)))];
@@ -3250,7 +3394,7 @@ function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,r
 // One directory for the homepage, sidebar, breadcrumbs and the full index.
 function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n}){
  const db=window.ATLAS,cn=db===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
- const dev=db.development,topics=db.syndromes;
+ const guideData=designGuide(db),dev=guideData.cases,topics=db.syndromes;
  const rows=[
   ['care',t('临床与病原体','Clinical context'),[
    ['clinical','pathways',t('按感染部位和临床问题查阅 12 个专题','12 topics by syndrome and site')],
@@ -3263,7 +3407,7 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
    ['pathways','pathways',t('按标本和结果查阅 13 条判读流程','13 pathways by specimen and result')],
    ['review','review',t('用 24 个专题练习审核和复核','24 topics with practice cases')]]],
   ['design',t('产品开发与评价','Product development'),[
-   ['development','design',t('临床需求、检测局限和产品设计','Needs, limitations and design decisions')],
+   ['development','design',t('研发框架、产品案例与快速药敏项目示例','Design framework, cases and a rapid AST example')],
    ['evaluation','evaluation',t('按产品场景查评价对象和证据要求','Compare evaluation questions across products')],
    ['development/agreement','calc',t('PPA、NPA、OPA 与 95% 置信区间','PPA, NPA, OPA and 95% intervals')]]],
   ['tools',t('资料与收藏','Resources'),[
@@ -3330,12 +3474,12 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
   }
  }
  function directory(full=false,quick=""){
-  return `<div class="km-map${full?' km-full':''}">${rows.map(([id,title,items])=>`<section class="km-section" data-area="${id}"><h2>${title}</h2><div class="home-lines">${items.map(([key,pic,desc])=>`<a class="home-line" href="#${key}">${icon(pic)}<span><strong>${esc(n[key])}</strong>${full?`<small>${desc}</small>`:''}</span>${chevron}</a>`).join('')}</div>${id==='care'?quick:''}${id==='design'?`<div class="km-short"><a href="#development/rapid">${t('快速药敏','Rapid AST')}</a><a href="#development/panel">${t('多靶标评价','Panel evaluation')}</a></div>`:''}</section>`).join('')}</div>`;
+  return `<div class="km-map${full?' km-full':''}">${rows.map(([id,title,items])=>`<section class="km-section" data-area="${id}"><h2>${title}</h2><div class="home-lines">${items.map(([key,pic,desc])=>`<a class="home-line" href="#${key}">${icon(pic)}<span><strong>${esc(n[key])}</strong>${full?`<small>${desc}</small>`:''}</span>${chevron}</a>`).join('')}</div>${id==='care'?quick:''}${id==='design'?`<div class="km-short"><a href="#development/rapid">${t('快速药敏','Rapid AST')}</a><a href="#development/panel">${t('多靶标检测','Multiplex testing')}</a></div>`:''}</section>`).join('')}</div>`;
  }
  function sidebarHTML(sections,entry){
   const children=new Map(sections.map(x=>[x.id,x.children]));
   children.set('clinical',topics.map(x=>({url:'#clinical/'+x.id,label:x.title})));
-  children.set('development',dev.map(x=>({url:'#development/'+x.id,label:x.title})));
+  children.set('development',guideData.tree());
   children.set('evaluation',dev.map(x=>({url:'#evaluation/'+x.id,label:x.title})));
   children.set('review',children.get('review').filter(x=>x.url!=='#review/evidence'));
   const link=([key,pic])=>{
@@ -3369,6 +3513,7 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
   }
  }
  const evaluationLabels={
+ automated:t('版本追溯与传输一致性','Revision history and transmission integrity'),
  bsi:t('阳性瓶、患者与报告时效','Bottle, patient and reporting time'),uti:t('菌尿与症状性感染','Bacteriuria and symptomatic infection'),air:t('靶标检出与肺炎判断','Target detection and pneumonia'),gi:t('单一检出与共同检出','Single and multiple findings'),mdro:t('基因检出与筛查声明','Gene detection and screening claims'),fungal:t('标志物与疾病判定','Markers and clinical disease'),rapid:t('分类一致性与错误方向','Categorical agreement and error direction'),panel:t('逐靶标符合率与分母','Agreement and denominators by target'),id:t('鉴定准确性与分辨率','Identification accuracy and resolution'),serology:t('单项反应与组合判读','Single results and combined interpretation')};
  function assessment(id){
   const x=dev.find(y=>y.id===id);
@@ -3377,8 +3522,22 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
     const choices=dev.filter(y=>y.group===i);
     return bookGroup(title,choices.map(y=>bookRow('#evaluation/'+y.id,esc(y.title),esc(evaluationLabels[y.id]))).join(''),choices.length);
    }).join('')+'</div>';
+  const comparison={
+    bsi:t('菌名和标记分别对照可追溯的鉴定结果与标记结果。通知时效采用带时间记录的接收回执。','Compare identities and markers with traceable results for each. Use time-stamped receipt for delivery endpoints.'),
+    uti:t('菌尿以预设的尿液检测判定为依据。症状性感染需另有临床病例定义，单列症状信息缺失者。','Use a defined urine test criterion for bacteriuria and a separate clinical case definition for symptomatic infection. Flag missing histories.'),
+    air:t('检测声明逐靶标对照同类检测结果。肺炎归因另用独立的临床病例判定。','Compare like targets for detection claims. Use separate clinical adjudication for attribution of pneumonia.'),
+    gi:t('按被测对象选择对照。核酸、毒素及临床诊断分别记录，不能合成一个阳性分母。','Match the comparator to the analyte. Keep nucleic acid, toxin and clinical status in separate analyses.'),
+    mdro:t('基因检测与覆盖相同目标的独立方法对比。药敏表型不能单独用来判定某一基因的有无。','Compare against an independent method for the same markers. Susceptibility alone cannot establish gene presence.'),
+    rapid:t('按同一适用规则核对参比分类。评价时效时，两组从相同事件起算，到临床收到审核报告为止。','Compare classifications using the same applicable rules. For timing, compare workflows from a common start to receipt of a reviewed report.'),
+    automated:t('逐版本对照已签发记录与接收端记录。接口一致性和药敏分类的正确性需要分别评价。','Compare each authorized revision against its received copy. Separate transmission integrity from classification accuracy.'),
+    panel:t('每个靶标对照对应的独立结果。整份报告完全相符、任一阳性和逐项相符分别统计。','Use a corresponding independent result for each target. Separate exact matches, any positive and per-target agreement.'),
+    fungal:t('检测声明使用相应标志物对照，疾病声明需独立病例判定，检查是否引入循环论证。','Match markers to comparable marker results. For disease claims, check independent case adjudication for incorporation bias.'),
+    id:t('采用支持目标分类层级的对比结果。核对命名版本和同义名后，再判定是否一致。','Use a comparator capable of the intended resolution. Reconcile nomenclature and synonyms first.'),
+    serology:t('单项结果对照相同分析物。组合结论依据预先确定的完整判定流程，区分证据缺失和阴性。','Compare individual analytes separately. Evaluate final status against a predefined complete algorithm and distinguish missing evidence from negative findings.')
+  };
   const rev=reviewTopics.find(r=>r.id===x.review);
   const prompts={
+    automated:t('重发、报告更正和新增报告是否使用同一套计数规则？','How are resends, corrections and new reports counted?'),
     bsi:t('同一患者有多瓶阳性，哪项指标按瓶统计，哪项按患者统计？','Which endpoints use bottles and which use patients?'),
     uti:t('数据记录了哪些症状和导尿信息？缺失时怎样标注？','Which symptoms and catheter details are captured? How are missing observations flagged?'),
     air:t('同一个靶标在不同标本类型中的结果是否分开呈现？','Are results for each target shown by specimen type?'),
@@ -3393,11 +3552,11 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
   return `<a class="back detail-back" href="#evaluation">${n.evaluation}</a>${pageHead(x.title,evaluationLabels[id])}
     <div class="quick-profile"><div class="text-reading"><article class="quick-pane">
      <h2>${t('评审时先问','Review question')}</h2><p>${esc(prompts[id])}</p>
-     <h2>${t('检测局限','Limitations')}</h2><p>${esc(x.rows[1])}</p>
+     <h2>${t('对比依据','Comparator')}</h2><p>${esc(comparison[id])}</p>
      <h2>${t('评价要点','What to evaluate')}</h2><p>${esc(x.rows[3])}</p>
      <details class="profile-disclosure"><summary><span>${esc(x.challenge)}</span></summary><p>${esc(x.answer)}</p></details>
      <h2>${t('对照查阅','Related reading')}</h2><div class="catalog-list">
-      ${bookRow('#development/'+id,n.development,esc(x.title))}${bookRow('#review/'+rev.id,n.review,esc(rev.title[cn?0:1]))}
+      ${bookRow('#development/'+id,n.development,esc(guideData.spec(id).title))}${bookRow('#review/'+rev.id,n.review,esc(rev.title[cn?0:1]))}
       ${['panel','mdro','serology','gi','air'].includes(id)?bookRow('#development/agreement',n['development/agreement'],'PPA · NPA · OPA · 95% CI'):''}
      </div>
      <h2>${t('参考资料','References')}</h2><ul class="source-list">${x.sources.map(k=>db.sources[k]).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.org)}</small></li>`).join('')}</ul>
@@ -4180,9 +4339,9 @@ function updateNavigation(page, section, item) {
   if (item) trail.push([item.title,antibioticTopic ? href(item) : ""]);
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
-  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";trail.push([rd.label(route[1]),""])}
+  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(rd.isCase(route[1]))trail.push([rd.caseTitle,"#development/cases"]);trail.push([rd.label(route[1]),""])}
   if(section==="evaluation"&&route[1]){
-    const point=window.ATLAS.development.find(x=>x.id===route[1]);
+    const point=designGuide(window.ATLAS).cases.find(x=>x.id===route[1]);
     if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
   }
   if(activeKey.includes('/'))trail.splice(0,trail.length,[navigationNames[activeKey],""]);
@@ -5095,7 +5254,7 @@ function libraryPage(tab) {
 }
 function render() {
   const [page,id] = route;
-  const item = ["clinical","development"].includes(page)?null:byId.get(id);
+  const item = ["clinical","development","evaluation"].includes(page)?null:byId.get(id);
   const detail = item && type(item) === page;
   const pages = {evaluation:map.assessment,clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
@@ -5110,7 +5269,7 @@ function render() {
   if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
   const site=window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base";
-  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?window.ATLAS.development.find(x=>x.id===id)?.title:null;
+  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?designGuide(window.ATLAS).cases.find(x=>x.id===id)?.title:null;
   document.title=page==="overview"?site:(pageTitle||navigationNames[map.rootKey(selected,id)]||navigationNames.overview)+" | "+site;
 }
 function routeChange(focus = true) {
@@ -5595,9 +5754,9 @@ function updateNavigation(page, section, item) {
   if (item) trail.push([localizedName(item),antibioticTopic ? href(item) : ""]);
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
-  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";trail.push([rd.label(route[1]),""])}
+  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(rd.isCase(route[1]))trail.push([rd.caseTitle,"#development/cases"]);trail.push([rd.label(route[1]),""])}
   if(section==="evaluation"&&route[1]){
-    const point=window.ATLAS.development.find(x=>x.id===route[1]);
+    const point=designGuide(window.ATLAS).cases.find(x=>x.id===route[1]);
     if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
   }
   if(activeKey.includes('/'))trail.splice(0,trail.length,[navigationNames[activeKey],""]);
@@ -6512,7 +6671,7 @@ function libraryPage(tab) {
 }
 function render() {
   const [page,id] = route;
-  const item = ["clinical","development"].includes(page)?null:byId.get(id);
+  const item = ["clinical","development","evaluation"].includes(page)?null:byId.get(id);
   const detail = item && type(item) === page;
   const pages = {evaluation:map.assessment,clinical:clinic.page,development:rd.page,gallery:figures.gallery,review:review.page,overview,organisms:organismPage,reference:referenceIndex,methods:methodsPage,antibiotics:antibioticsPage,ast:astPage,pathways:pathwaysPage,library:libraryPage,search:searchPage};
   const profiles = {organism:organismDetail,method:methodDetail,antibiotic:antibioticDetail,"ast-method":methodDetail,pathway:pathwayDetail};
@@ -6527,7 +6686,7 @@ function render() {
   if(detail||page==="clinical")prepareOutline(main,window.ATLAS===atlasByLanguage.zh);
   loadPhotos(main);
   const site=window.ATLAS===atlasByLanguage.zh?"微生物诊断产品开发知识库":"Microbiology Diagnostics Product Development Knowledge Base";
-  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?window.ATLAS.development.find(x=>x.id===id)?.title:null;
+  const pageTitle=page==="clinical"?clinic.label(id):page==="development"?rd.label(id):detail?item.title:page==="evaluation"?designGuide(window.ATLAS).cases.find(x=>x.id===id)?.title:null;
   document.title=page==="overview"?site:(pageTitle||navigationNames[map.rootKey(selected,id)]||navigationNames.overview)+" | "+site;
 }
 function routeChange(focus = true) {
