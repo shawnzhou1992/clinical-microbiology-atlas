@@ -26,9 +26,9 @@
 
 ## 产品开发
 
-[研发框架](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development) · [产品案例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/cases) · [快速药敏示例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/brief) · [符合率计算器](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/agreement)
+[研发流程](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development) · [产品案例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/cases) · [快速药敏示例](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/brief) · [符合率计算器](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/agreement)
 
-- 研发框架分为需求与定位、设计与实现、风险与验证及变更三组，包含九个专题。每个专题提供交付物示例、评审问题及关联案例。
+- 研发流程按立项与产品定义、可行性与设计冻结、验证与临床评价、转产与上市后管理四项决策组织。每个阶段均可切换至快速药敏案例，查看交付内容和未通过时的回查路径。九个原有专题汇入[专题索引](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/topics)，按任务独立查阅。
 - 产品案例展示六类临床场景和五类平台或判读问题，分别说明报告边界、设计输入和验收示例。各案例链接到相应的性能评价页，便于核对对比依据和统计口径。
 - [快速药敏项目](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/brief)涵盖立项、原型与冻结、[性能与临床证据](https://shawnzhou1992.github.io/clinical-microbiology-atlas/atlas.html?lang=zh#development/evidence)、转产及上市。模拟数据仅供研发讨论，临床研究及美国审评先例在相应章节单独标注。
 - 从病原体、检测方法或药敏方法的「产品开发」页签查看临床需求、检测局限、产品设计和临床性能评价。完整版条目复用原有临床资料和分类评价框架，重点场景配有专门的评审问题。仅有目录的条目保留提示。

@@ -2576,6 +2576,42 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .ra-stats :is(span,small){font-size:.75rem}
 }
 
+.wf-path{margin:14px 0 24px}
+.wf-node{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-left:9px;padding:0 8px 0 28px}
+.wf-node:before{content:"";position:absolute;left:0;top:0;height:100%;width:2px;background:var(--line)}
+.wf-node:first-child:before{top:30px;height:calc(100% - 30px)}
+.wf-node:last-child:before{height:30px}
+.wf-node:after{content:"";position:absolute;top:25px;left:-5px;width:12px;height:12px;border:3px solid var(--action);background:var(--paper);border-radius:100%;box-sizing:border-box}
+.wf-node>a:first-child{display:grid;gap:6px 16px;grid-template-columns:minmax(142px,26%) 1fr;align-items:baseline;text-decoration:none;color:var(--ink);padding:18px 0;line-height:1.65}
+.wf-node+.wf-node>a:first-child{border-top:1px solid var(--line)}
+.wf-node strong{font-weight:670;font-size:1.02rem}
+.wf-node small{grid-column:2;color:var(--muted);font-size:.875rem}
+.wf-node b{font-weight:400;color:var(--accent);padding:0 4px}
+.wf-node:hover strong,.wf-node:hover:after{color:var(--action)}
+.wf-node:hover:after{background:var(--action)}
+.wf-node>a.wf-case{font-size:.88rem;padding:9px 0 9px 10px;text-decoration:none;font-weight:600}
+.wf-case span{margin-left:4px}
+.wf-switch,.wf-switch nav,.wf-used,.wf-input,.wf-handoff{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.wf-switch{justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0 12px;margin:0 0 18px}
+.wf-switch>strong{font-size:.97rem}
+.wf-switch nav{gap:2px;border:1px solid var(--line);padding:3px;border-radius:10px}
+.wf-switch a,.wf-used a{padding:6px 10px;font-size:.88rem;font-weight:590;text-decoration:none;border-radius:7px;color:var(--muted)}
+.wf-switch a[aria-current],.wf-used a{background:var(--selection);color:var(--action)}
+.wf-used,.wf-input{color:var(--muted);font-size:.925rem}
+.wf-input span{font-weight:650;color:var(--accent)}
+.wf-review{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.main .wf-review h2{background:var(--surface);padding:12px 17px;font-size:1.015rem;margin:0}
+.wf-review>div{display:grid;grid-template-columns:minmax(6em,15%) minmax(0,1fr);gap:5px 15px;padding:13px 17px;font-size:.956rem;line-height:1.75}
+.wf-review>div+div{border-top:1px solid var(--line)}
+.main .wf-review p{margin:0}
+.wf-handoff{padding:16px 0;font-size:.955rem}
+.wf-handoff small{font-size:.88rem;flex-basis:100%;color:var(--muted)}
+.wf-detail .rd-back{margin-bottom:10px}
+.main .wf-detail h1{font-size:clamp(1.3rem,2.2vw,1.8rem)}
+@media(max-width:970px){.wf-node>a:first-child{grid-template-columns:1fr;gap:3px}.wf-node small{grid-column:1}.wf-node{padding-left:19px}}
+@media(max-width:570px){.wf-node{display:block;padding-right:0}.wf-node>a:first-child{padding:15px 0 5px}.wf-node>a.wf-case{display:inline-block;padding:4px 0 12px}.wf-review>div{grid-template-columns:1fr}.wf-switch{gap:10px}.wf-used{gap:6px}}
+.wf-recheck{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:8px;font-size:.89rem;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -2781,12 +2817,77 @@ function clinicalLinks(list,esc){
 }
 
 // The design guide is independent of the clinical dataset. All output examples are illustrative.
+// One order for the general workflow, the case reader and all cross-links.
+function projectFlow(t){
+ const data=t([
+ ['scope','首版值得做吗？应当解决谁的什么问题？','使用现场的延误记录、当前替代方案和用户反馈。','首版产品定义与待验证假设',
+ '确认临床需求','找出谁因缺少哪项信息而延误决策。按同一时间起点比较现有方案，区分技术耗时、人员等待与交接延误。',
+ '界定首版范围','产品、临床和研发共同约定用户、场所、输入、报告边界与排除项。比较采购成本、可覆盖的事件数和临床可接受的等待时间。',
+ '提出一项可以被数据否定的价值假设，写明判断依据、负责人和停止投入的条件。下一阶段只为验证关键假设配置资源。',
+ '如果改进交接就足以解决延误，先评估流程调整的成本和效果。若用户需要的结果超出首版能力，重新界定人群或暂停立项。',
+ '交班前拿到经审核的结果，是否真会改变当班决策？','现场基线与首版范围','立项依据 · 产品定义 · 可行性计划'],
+ ['build','方案可行吗？哪一版可以进入正式评价？','首版产品定义与待验证假设。先按失败后果确定要优先消除的不确定性。','受控样机版本与评价方案',
+ '验证方案可行性','逐项比较候选架构的证据、使用限制、量产成本和关键依赖。优先审查会使整个项目失去价值的假设，记录放弃其他方案的理由。',
+ '集成系统并冻结设计','把用户需求写成可检查的设计输入，分配到仪器、耗材、软件和外部接口。核对异常处理及关键风险后，锁定待评版本和评价口径。',
+ '交付可复现的版本清单、需求与验收条件对应表、风险记录和独立评价计划。任何影响核心声明的未解决问题都要有明确处置。',
+ '若原理成立但接口产生错误报告，返回系统集成。若关键能力无法兑现或成本超出可接受范围，返回产品定义。',
+ '外部鉴定晚于药敏结果时，系统如何避免提前签发？','候选方案与受控版本','可行性证据 · 设计输入 · 版本清单'],
+ ['assess','设计达标了吗？证据支持哪些用途？','受控样机版本与评价方案。确认设计输入、拟声明范围及评价数据的来源。','有证据支持的声明、限制与未决问题',
+ '设计验证','逐项对照设计输入，检查实际输出。记录测试版本、预期与实际结果、偏差、修复和复核结论。每项性能声明都要能追溯到相应证据。',
+ '设计确认与临床评价','由预期用户在代表性情景中完成关键任务，观察误读和使用失败。临床性能按拟声明用途另行评价。用户能操作、结果可靠、临床获益是不同问题。',
+ '按声明逐项给出支持、限制、补证或撤回的结论。将可支持范围同步给软件、说明书、注册和生产团队，并说明剩余风险。',
+ '若规则执行错误，返回设计。若系统符合输入但用户任务失败，回查需求。若证据不足，先补证或缩小声明，不能改动原定分母来通过评审。',
+ '分类符合率较高时，错误方向和分母是否仍支持放行？','验证记录与声明边界','验证与确认记录 · 性能评价 · 声明清单'],
+ ['deliver','能否稳定交付？哪些变化需要重新评估？','有证据支持的声明、限制与未决问题。核对生产配置、市场准入状态和使用现场条件。','发布范围、受控版本与上市后反馈记录',
+ '生产转移与交付','核对量产配置与评价配置的差异。检查供应商变更、批次追溯、现场验收、培训和故障回退。明确哪些市场与站点具备交付条件。',
+ '上市后监测与变更','持续归集投诉、未报告、误读和更正记录，按版本、站点和事件总数解释变化。把问题追溯到需求、设计、生产或使用环境。',
+ '记录放行或暂缓的理由、发布版本、监测责任和风险升级条件。用现场证据更新下一轮需求和变更评估。',
+ '若量产配置与评价版本不一致，先评估差异。若规则更新改变可报告范围，回到设计和证据评审。若用户需求变化，重新立项评估。',
+ '更新后，原有报告能否追溯？每新增一份及时报告花费多少？','生产配置与现场反馈','转产记录 · 发布范围 · 变更评估']
+ ],[
+ ['scope','Whose problem justifies a first release?','Observed delays, existing alternatives and user feedback.','First-release scope and assumptions',
+ 'Identify the clinical need','Find the decision delayed by missing information. Compare alternatives from the same starting point and separate technical delays from queues and handover.',
+ 'Define the first release','Agree on users, setting, inputs, reporting scope and exclusions. Compare cost, addressable episodes and decision deadlines.',
+ 'State a testable value hypothesis, evidence needed, owner and stop condition. Fund the key feasibility questions first.',
+ 'If handover alone explains the delay, assess that alternative. Revisit users and scope if the required result is out of reach.',
+ 'Would a reviewed report before handover change the decision?','Baseline and first-release scope','Business case · Product profile · Feasibility plan'],
+ ['build','Which design is ready for formal evaluation?','First-release scope and assumptions. Prioritize uncertainty by the consequence of failure.','Controlled configuration and evaluation plan',
+ 'Assess feasibility','Compare architectures, evidence, limitations, cost and dependencies. Test assumptions that could invalidate the project and document rejected options.',
+ 'Integrate and freeze the design','Translate needs into verifiable inputs across hardware, consumables, software and interfaces. Resolve critical exceptions and risks before baselining the design and analysis plan.',
+ 'Hand over the version inventory, traceability matrix, risk record and independent evaluation plan. Record a disposition for every unresolved issue affecting core claims.',
+ 'Return interface failures to integration. Revisit scope if a critical capability or cost target is unattainable.',
+ 'How is premature release prevented when external identification arrives late?','Options and baseline','Feasibility evidence · Design inputs · Version list'],
+ ['assess','Which uses does the evidence support?','Controlled configuration and evaluation plan. Confirm requirements, claims and data provenance.','Supported claims, limitations and open issues',
+ 'Verify the design','Compare outputs against inputs. Record versions, actual and expected results, deviations, fixes and repeat checks. Trace each performance claim to evidence.',
+ 'Validate use and assess clinical performance','Observe intended users performing key tasks in representative settings. Evaluate clinical performance separately. Usability, reliability and patient benefit need distinct evidence.',
+ 'Support, restrict, defer or withdraw each claim. Communicate the supported scope and residual risks to software, labeling, regulatory and production teams.',
+ 'Return execution errors to design and unmet needs to scope. Obtain missing evidence or narrow claims without redefining denominators after review.',
+ 'Do error direction and denominators support release despite high agreement?','Verification and scope','V&V records · Performance review · Claims list'],
+ ['deliver','Can the system be delivered and maintained?','Supported claims, limitations and open issues. Check production configuration, market status and site constraints.','Release scope, controlled versions and field feedback',
+ 'Transfer and deploy','Reconcile production and evaluation configurations. Review suppliers, lot traceability, site acceptance, training and fallback arrangements. Identify eligible markets and sites.',
+ 'Monitor and manage changes','Track complaints, missing results, misinterpretation and corrections by version, site and denominator. Trace issues to needs, design, production or use.',
+ 'Document the release decision, versions, monitoring owners and escalation criteria. Feed field evidence into change review and future needs.',
+ 'Assess production deviations first. Revisit design and evidence if new rules affect reporting scope. Reassess the project if user needs change.',
+ 'Are historical reports traceable? What does each extra timely report cost?','Production and feedback','Transfer record · Release scope · Change review']
+ ]);
+ const topics=[['needs','definition','compare','risk','change'],['inputs','system','report','risk','change'],['vv','inputs','risk','change','report'],['change','risk','system','needs']];
+ const cases=astCasePages(t);
+ return data.map(([id,q,input,out,a,workA,b,workB,pass,redo,story,focus,docs],i)=>({id,i,q,input,out,a,b,workA,workB,pass,redo,story,focus,docs,topics:topics[i],title:cases[i][1],caseId:cases[i][0]}));
+}
+function projectBar(t,i,reading){
+ const flow=projectFlow(t),point=flow[i];
+ const to=(x,mode)=>'#development/'+(mode?x.caseId:x.id);
+ const modes=[t('通用流程','Workflow'),t('快速药敏案例','Rapid AST case')];
+ return `<nav class="ra-tabs" aria-label="${t('研发阶段','Development stages')}">${flow.map(x=>`<a href="${to(x,reading)}"${i===x.i?' aria-current="step"':''}>${x.title}</a>`).join('')}</nav>
+ <div class="wf-switch"><strong>${point.focus}</strong><nav aria-label="${t('切换阅读内容','Reading mode')}">${modes.map((s,j)=>`<a href="${to(point,j)}"${reading===!!j?' aria-current="page"':''}>${s}</a>`).join('')}</nav></div>`;
+}
+
 function astCasePages(t){
  return [
  ['brief',t('立项与产品定义','Scope and claims'),'Rapid AST TPP TAT REVEAL RAPIDS-GN'],
- ['engineering',t('样机与设计冻结','Prototype and design freeze'),'PoC EVT DVT LIS ID R-01 R-02 R-03 技术可行性'],
- ['evidence',t('性能与临床证据','Performance and clinical evidence'),'CA EA ME VME ASTar K253573 分母 假敏感'],
- ['release',t('转产与上市','Transfer and launch'),'PVT COGS CAPA 变更 折点 成本']
+ ['engineering',t('可行性与设计冻结','Feasibility and design freeze'),'PoC EVT DVT LIS ID R-01 R-02 R-03 技术可行性'],
+ ['evidence',t('验证与临床评价','Verification and clinical evaluation'),'CA EA ME VME ASTar K253573 分母 假敏感'],
+ ['release',t('转产与上市后管理','Transfer and lifecycle'),'PVT COGS CAPA 变更 折点 成本']
  ];
 }
 function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,list,url}){
@@ -2826,7 +2927,7 @@ function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,
  timeline()+
  read(t('推算可实现的交付时间','Estimate the earliest possible delivery'),t('假设鉴定与药敏并行，分类必须等两者都可用。最早可审核时刻取两条路径的较晚者，再叠加排队、审核和送达耗时。例如鉴定到 05:30 才可用，药敏从 04:00 提前至 02:00，不会改变 05:30 这个起点。这里是另一种模拟瓶颈。','When ID and AST run in parallel and both are required, the later completion sets the earliest review time. Add queueing, review and delivery delays. In a separate example, an ID available at 05:30 makes moving AST completion from 04:00 to 02:00 irrelevant to the start of review.'))+
  decision(t('立项结论 · 有条件进入可行性评估','Decision · Conditional feasibility review'),t('只有在外部鉴定、审核和通知都能赶上临床窗口的站点，仪器提速才可能兑现。先用站点记录估算新增及时报告数，再决定是否投入整机开发。若两组都赶不上交班，先评估流程改变的收益。','Estimate additional on-time reports from site data before committing to a platform. If neither workflow reaches handover, assess staffing and delivery changes first.'))+
- more(t('查阅原有九份交付物示例','View the nine example deliverables'),`<div class="pd-sheet">${list.map(x=>`<section><a href="${url(x.id)}">${esc(x.out)} ↗</a><p>${esc(x.example)}</p></section>`).join('')}</div>`),
+ more(t('按交付物查阅项目示例','Example deliverables by topic'),`<div class="pd-sheet">${list.map(x=>`<section><a href="${url(x.id)}">${esc(x.out)} ↗</a><p>${esc(x.example)}</p></section>`).join('')}</div>`),
  ()=>read(t('先拆开三类失败','Separate three failure modes'),t('原理样机只回答项目是否值得继续。研发与临床先列出失败会改变哪项产品决策，再决定哪些证据要在整机投入前获得。这里用既有脱敏记录、模拟接口消息和版本清单做评审。','A proof of concept should support an investment decision. Use de-identified records, simulated messages and version inventories to distinguish risks before committing to integration.'))+
  table(t('方案选择会改变哪些开发任务？','How architecture changes the work'),z?[
  '待选方案|技术评审要问什么|对下一阶段的影响',
@@ -2914,8 +3015,8 @@ function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,
  `<div class="ra-refs">${ref(5)}</div>`
  ];
  const jump=(i,ar)=>`<a href="${url(pages[i][0])}">${ar?'← ':''}${pages[i][1]}${ar?'':' →'}</a>`;
- return `<div class="rd pd ra">${pageHead(t('快速药敏开发案例','Rapid AST development'),t('模拟项目 · 阳性血培养表型药敏，外部鉴定，首版仅报告分类。','Illustrative project · Phenotypic AST from positive blood cultures, external ID, categories only.'))}${navBar('brief')}
- <nav class="ra-tabs" aria-label="${t('项目评审','Project review')}">${pages.map(([k,name])=>`<a href="${url(k)}"${k===id?' aria-current="page"':''}>${name}</a>`).join('')}</nav>
+ return `<div class="rd pd ra wf-detail"><a class="rd-back" href="#development">← ${t('研发流程','Workflow')}</a>${pageHead(t('快速药敏开发案例','Rapid AST development'),t('模拟项目 · 阳性血培养表型药敏，外部鉴定，首版仅报告分类。','Illustrative project · Phenotypic AST from positive blood cultures, external ID, categories only.'))}
+ ${projectBar(t,idx,true)}
  ${sections[idx]()}
  <nav class="pd-next">${idx?jump(idx-1,true):''}${idx<3?jump(idx+1,false):`<a href="#development/brief">${t('返回立项','Back to scope')} →</a>`}</nav>
  ${rows([card(lookup.get('rapid')),seeEval(lookup.get('rapid'))])}
@@ -2949,9 +3050,9 @@ function designGuide(db){
  ['vv','Design verification validation V&V',
  '设计验证与确认|设计输出符合输入吗？用户能否完成预期任务？|验证与确认矩阵|设计验证逐项核对输出与设计输入。设计确认关注预期用户在代表性环境中能否满足使用需求。产品性能声明另与相应评价证据关联。|验证 R-01 时核对待审核记录在界面、导出和 LIS 的状态。验证 R-02 时核对缺失回执的显示。确认时让代表性夜班用户在模拟交班中辨认可用报告，记录误读、迟疑和任务完成情况。|接口状态全部正确，但用户仍把初报当终报，缺少哪方面证据？|rapid panel',
  'Design verification and validation|Do outputs meet inputs? Can users complete the intended task?|Verification and validation matrix|Verification checks outputs against design inputs. Validation examines intended use and user needs in representative settings. Link performance claims to separate evidence.|Verify R-01 by checking pending status on screen, in exports and in the LIS. Verify R-02 with a missing receipt. Validate with representative night staff identifying usable reports at simulated handover. Record confusion and task outcomes.|If every status is correct but users mistake a preliminary report for a final one, which evidence is missing?|rapid panel'],
- ['change','Lifecycle change control PMS',
- '产品生命周期管理|规则、数据库或软件更新会影响哪些结论？|变更影响评估表|记录变更来源和受影响的版本，追溯到需求、风险、报告及已有证据。明确复核范围、发布条件与后续监测项目。|判读规则版本更新时，列出受影响的报告字段与适用范围，回查 R-01、R-02 和更正流程。历史报告保留原版本，重新判读需单独记录。|升级后能否解释同一条记录为何得到不同的显示结果？|automated id',
- 'Lifecycle management|Which conclusions could change after an update?|Change impact assessment|Trace affected versions to requirements, risks, reports and evidence. Define review scope, release conditions and monitoring.|After a rules update, list affected report fields and scope, revisit R-01, R-02 and corrections, and retain original versions. Record any reinterpretation separately.|Can a reviewer explain why a record looks different after the update?|automated id']
+ ['change','产品生命周期管理 Lifecycle change control PMS',
+ '版本与变更管理|规则、数据库或软件更新会影响哪些结论？|变更影响评估表|记录变更来源和受影响的版本，追溯到需求、风险、报告及已有证据。明确复核范围、发布条件与后续监测项目。|判读规则版本更新时，列出受影响的报告字段与适用范围，回查 R-01、R-02 和更正流程。历史报告保留原版本，重新判读需单独记录。|升级后能否解释同一条记录为何得到不同的显示结果？|automated id',
+ 'Version and change control|Which conclusions could change after an update?|Change impact assessment|Trace affected versions to requirements, risks, reports and evidence. Define review scope, release conditions and monitoring.|After a rules update, list affected report fields and scope, revisit R-01, R-02 and corrections, and retain original versions. Record any reinterpretation separately.|Can a reviewer explain why a record looks different after the update?|automated id']
  ].map(([id,aliases,cn,en],i)=>{const [title,q,out,how,example,check,links]=(zh?cn:en).split('|');return {id,aliases,title,q,out,how,example,check,links:links.split(' '),i}});
  const rapid=db.development.find(x=>x.id==='rapid');
  const auto={...rapid,id:'automated',title:t('全自动药敏系统','Automated AST systems'),aliases:'automated AST LIS MIC 全自动药敏',links:['ast','automated-ast'],
@@ -2974,12 +3075,15 @@ function designGuide(db){
  serology:['report','血清学组合判读|单项结果和完整流程状态分栏，缺少后续资料时明确显示未完成。|移除后续结果，确认原始分项保持可见，组合结论不会变为阴性。','Serology algorithms|Separate individual results from workflow status and flag incomplete follow-up.|Remove a follow-up result. The original finding remains visible and the overall conclusion cannot default to negative.']
  };
  const spec=id=>{const a=specs[id]; const [title,input,accept]=a[zh?1:2].split('|');return {title,input,accept,stage:list.find(s=>s.id===a[0])}};
- const groups=[t('需求与定位','Needs and positioning'),t('设计与实现','Design and implementation'),t('风险、验证与变更','Risk, validation and change')];
- const tabs=[['',t('研发框架','Framework')],['cases',t('产品案例','Cases')],['brief',t('快速药敏示例','Rapid AST example')]];
+ const tabs=[['',t('研发流程','Workflow')],['topics',t('专题索引','Topics')],['cases',t('产品案例','Cases')]];
  const url=id=>'#development'+(id?'/'+id:'');
- const tree=()=>[{url:url(''),label:tabs[0][1],children:list.map(x=>({url:url(x.id),label:x.title}))},{url:url('cases'),label:tabs[1][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title}))},{url:url('brief'),label:tabs[2][1],overview:astCasePages(t)[0][1],children:astCasePages(t).slice(1).map(([key,text])=>({url:url(key),label:text}))}];
- const search=[...list,...astCasePages(t).slice(1).map(([id,title,aliases])=>({id,title,aliases,q:tabs[2][1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:tabs[2][1],aliases:'Rapid AST R-01 TAT',q:t('从夜班交接需求追溯到验收与变更','From handover to acceptance and change control')}];
- return {list,cases,spec,groups,tabs,url,tree,search};
+ const flow=projectFlow(t),ast=t('快速药敏案例','Rapid AST case');
+ const tree=()=>[
+ {url:url(''),label:tabs[0][1],children:flow.map(x=>({url:url(x.id),label:x.title}))},
+ {url:url('topics'),label:tabs[1][1],children:list.map(x=>({url:url(x.id),label:x.title}))},
+ {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:y.title}))}:{})}))}];
+ const search=[...flow.map(x=>({...x,aliases:'研发流程 workflow '+x.a+' '+x.b})),...list,...astCasePages(t).slice(1).map(([id,title,aliases])=>({id,title:ast+' · '+title,aliases,q:flow.find(x=>x.caseId===id).story})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST R-01 TAT',q:t('从夜班交接需求追溯到验收与变更','From handover to acceptance and change control')}];
+ return {list,cases,spec,tabs,url,tree,search};
 }
 
 function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
@@ -3004,7 +3108,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
   <p>${t('仪器提前 120 分钟完成，等待审核的时间却从 190 分钟增至 310 分钟。两次报告均在交班后 15 分钟送达。','The instrument finished 120 minutes earlier. The wait for review grew from 190 to 310 minutes. Both reports arrived 15 minutes after handover.')}</p>
   <p><strong>${t('评审决定','Review decision')}</strong> · ${t('先核实夜班审核与通知安排。以交班前收到已审核结果的比例评价时效，同时记录未签发和未送达的报告。','Review overnight staffing and notifications. Track the proportion of reviewed reports received before handover, including unreleased and undelivered reports in the accounting.')}</p></section>`;
  }
- const {list,spec,groups,tabs,url}=guide;
+ const {list,spec,tabs,url}=guide;
  const stage=id=>list.find(x=>x.id===id);
  const note=t('以下为研发评审示例。实际交付物、适用标准和验收要求随产品与目标市场确定。','Illustrative design reviews. Deliverables, standards and acceptance criteria depend on the device and market.');
  const navBar=key=>`<nav class="pd-tabs" aria-label="${name}">${tabs.map(([id,title])=>`<a href="${url(id)}"${id===key?' aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
@@ -3019,32 +3123,69 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const source=`<details class="rd-refs"><summary>${t('延伸阅读','Further reading')}</summary>
  <a href="https://www.fda.gov/media/116762/download" target="_blank" rel="noopener noreferrer">FDA · Design Controls ${t('（历史培训资料）','(historical training)')} ↗</a>
  <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices" target="_blank" rel="noopener noreferrer">FDA · Applying Human Factors and Usability Engineering to Medical Devices ↗</a></details>`;
+ const flow=projectFlow(t),byPhase=id=>flow.find(p=>p.id===id);
+ const topicSets=[
+  [t('需求与产品定义','Needs and scope'),['needs','compare','definition']],
+  [t('系统与交付物','System design'),['inputs','system','report']],
+  [t('验证与确认','Verification and validation'),['vv']],
+  [t('贯穿全程','Throughout development'),['risk','change']]
+ ];
+ const libraryLabel=t('专题索引','Topic index'),workflowLabel=t('研发流程','Workflow');
+ const stageLink=(x,text=x.title)=>`<a href="${url(x.id)}">${text}</a>`;
+ const listOf=items=>items.map(k=>step(stage(k))).join('');
+ const relatedTopics=(keys)=>`<div class="catalog-list">${listOf(keys)}</div>`;
+ function flowIndex(){
+  return `<div class="wf-path">${flow.map(x=>`<div class="wf-node"><a href="${url(x.id)}"><strong>${x.title}</strong><span>${x.q}</span><small>${x.a} <b>→</b> ${x.b}</small></a><a class="wf-case" href="${url(x.caseId)}" aria-label="${t('快速药敏','Rapid AST')} · ${x.title}">${t('快速药敏','Rapid AST')} <span aria-hidden="true">›</span></a></div>`).join('')}</div>
+  <div class="index-category-groups kb-groups">${bookGroup(t('贯穿全程的工作','Throughout development'),listOf(['risk','change']),2)}</div>
+  <p class="rd-fine">${t('从立项开始记录风险和变更。设计、评价和交付可以并行，证据不够时回到受影响的环节。','Track risks and changes from project start. Work may overlap. Revisit affected decisions when evidence changes.')}</p>`;
+ }
  function index(id=''){
-  const library=id==='cases';
-  const text=library?t('从具体产品查看预期用途、报告边界和验收示例。','Explore scope, reporting limits and acceptance examples by product.'):t('将临床需求写成产品要求，再用可检查的条件判断设计是否满足需求。','Translate clinical needs into product requirements with observable acceptance criteria.');
-  const body=library?`<div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:
-  `<div class="index-category-groups kb-groups">${groups.map((label,i)=>bookGroup(label,list.slice(i*3,i*3+3).map(step).join(''),3)).join('')}</div>
-  ${rows([bookRow(url('cases'),tabs[1][1],t('按产品查阅设计要求与验收示例','Design and acceptance by product')),bookRow(url('brief'),tabs[2][1],t('查看立项、样机、性能与上市评审','Review the project from scope to launch'))])}`;
-  return `<div class="rd pd">${pageHead(name,text)}${navBar(id)}${body}
-  ${rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('查看评价对象、对比依据和统计口径','Review endpoints, comparators and units of analysis')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')])}
+  const library=id==='cases',topics=id==='topics';
+  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('沿着四项决策推进项目。每个阶段都能切换到快速药敏案例。','Follow four project decisions and switch to the corresponding rapid AST case at any stage.');
+  const body=library?`<div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:topics?`<div class="index-category-groups kb-groups">${topicSets.map(([label,keys])=>bookGroup(label,listOf(keys),keys.length)).join('')}</div>`:flowIndex();
+  return `<div class="rd pd wf-index">${pageHead(name,text)}${navBar(id)}${body}
+  ${library?rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('对比依据与统计口径','Comparators and denominators')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')]):''}
   <p class="rd-fine">${note}</p>${source}</div>`;
  }
+ function phase(x){
+  const prev=flow[x.i-1],next=flow[x.i+1];
+  const backTo=[
+    [['needs',t('重查临床需求','Revisit the need')],['compare',t('比较替代方案','Compare alternatives')]],
+    [['scope',t('调整首版范围','Revise scope')],['system',t('检查系统接口','Check interfaces')]],
+    [['scope',t('重查预期用途','Review intended use')],['build',t('回到设计','Revisit design')]],
+    [['build',t('评估设计变更','Assess design changes')],['assess',t('重审受影响的证据','Review affected evidence')]]
+  ][x.i];
+  return `<div class="rd pd ra wf-detail"><a class="rd-back" href="#development">← ${workflowLabel}</a>
+   ${pageHead(x.q)}${projectBar(t,x.i,false)}
+   <div class="wf-input"><span>${t('起点','Start')}</span>${x.input}</div>
+   ${section(x.a,x.workA)}${section(x.b,x.workB)}
+   <div class="wf-review"><h2>${t('评审决定','Review decision')}</h2>
+    <div><strong>${t('继续推进','Proceed')}</strong><p>${x.pass}</p></div>
+    <div><strong>${t('需要回查','Revisit')}</strong><div><p>${x.redo}</p><div class="wf-recheck">${backTo.map(([key,l])=>`<a href="${url(key)}">${l} →</a>`).join('')}</div></div></div>
+   </div>
+   <div class="wf-handoff"><strong>${t('本阶段交付','Handoff')}</strong><span>${x.out}</span><small>${x.docs}</small></div>
+   ${rows([bookRow(url(x.caseId),t('快速药敏案例','Rapid AST case'),x.story),...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品查看评价依据','Comparators by product'))]:[])])}
+   <nav class="pd-next">${prev?stageLink(prev,'← '+prev.title):''}${next?stageLink(next,t('下一阶段','Next')+' · '+next.title+' →'):stageLink(flow[0],t('新需求回到立项','Reassess a new need')+' →')}</nav>
+   <details class="profile-disclosure ra-extra"><summary><span>${t('本阶段参考专题','Related topics')}</span></summary>${relatedTopics(x.topics)}</details>
+   <p class="rd-fine">${note}</p></div>`;
+ }
  function lesson(x){
-  const prev=list[x.i-1],next=list[x.i+1];
-  return `<div class="rd rd-article pd">${back}${pageHead(x.title,x.q)}
+  const uses=flow.filter(p=>p.topics.includes(x.id));
+  const first=uses[0];
+  return `<div class="rd rd-article pd"><a class="rd-back" href="#development/topics">← ${libraryLabel}</a>${pageHead(x.title,x.q)}
+   <nav class="wf-used"><span>${t('适用阶段','Used in')}</span>${uses.map(p=>stageLink(p)).join('')}</nav>
    ${section(t('需要明确的事项','Decisions to document'),x.how)}
-   ${example(t('交付物示例 · ','Example · ')+x.out,x.example,url('brief'),t('查看快速药敏项目全貌','View the full rapid AST example'))}
+   ${example(t('交付物示例 · ','Example · ')+x.out,x.example,url(x.id==='change'?'release':x.id==='risk'?'engineering':first.caseId),t('查看快速药敏案例','View rapid AST case'))}
    ${section(t('评审问题','Review question'),x.check)}
    <h2>${t('相关产品案例','Related cases')}</h2>${examplesByStage(x)}
-   <nav class="pd-next">${prev?`<a href="${url(prev.id)}">← ${prev.title}</a>`:''}<a href="${url(next?.id||'cases')}">${next?.title||tabs[1][1]} →</a></nav>
    <p class="rd-fine">${note}</p>${source}</div>`;
  }
  function article(x){
   const topic=reviewTopics.find(y=>y.id===x.review);
   const nav=[...x.links,x.flow].map(id=>byId.get(id));
   const s=spec(x.id);
-  return `<div class="rd rd-article pd"><a class="rd-back" href="#development/cases">← ${tabs[1][1]}</a>${pageHead(s.title,x.q)}
-   ${x.id==='rapid'?rows([bookRow(url('brief'),tabs[2][1],t('按项目阶段查看决策、证据和返工条件','Follow decisions, evidence and rework by stage'))]):''}
+  return `<div class="rd rd-article pd"><a class="rd-back" href="#development/cases">← ${tabs[2][1]}</a>${pageHead(s.title,x.q)}
+   ${x.id==='rapid'?rows([bookRow(url('brief'),t('快速药敏项目全程','Full rapid AST case'),t('按项目阶段查看决策、证据和返工条件','Follow decisions, evidence and rework by stage'))]):''}
    ${section(t('临床需求','Clinical need'),x.rows[0])}
    ${section(t('报告边界','Reporting limits'),x.rows[1])}
    ${section(t('设计决策','Design decision'),x.rows[2])}
@@ -3058,10 +3199,11 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  function page(id){
   if(id==='agreement')return calculator();
   if(astCasePages(t).some(p=>p[0]===id))return astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,list,url});
+  if(byPhase(id))return phase(byPhase(id));
   if(stage(id))return lesson(stage(id));
   return lookup.has(id)?article(lookup.get(id)):index(tabs.some(v=>v[0]===id)?id:'');
  }
- const label=id=>id==='agreement'?calc:stage(id)?.title||(lookup.has(id)?spec(id).title:null)||tabs.find(v=>v[0]===id&&id)?.[1]||astCasePages(t).find(v=>v[0]===id)?.[1];
+ const label=id=>id==='agreement'?calc:byPhase(id)?.title||stage(id)?.title||(lookup.has(id)?spec(id).title:null)||tabs.find(v=>v[0]===id&&id)?.[1]||astCasePages(t).find(v=>v[0]===id)?.[1];
 
  function entry(i){
   const method=!i.family,related=briefs.filter(x=>x.links.includes(i.id));
@@ -3151,7 +3293,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
   const btn=e.target.closest?.('[data-rd-example]');
   if(btn?.dataset?.rdExample!=null)update(btn.closest('[data-rd-calc]'),Number(btn.dataset.rdExample),true);
  });
- return {name,entry,calc,page,label,isCase:id=>lookup.has(id),caseTitle:tabs[1][1]};
+ return {name,entry,calc,page,label,isCase:id=>lookup.has(id),caseTitle:tabs[2][1],isTopic:id=>!!stage(id),isAst:id=>flow.some(x=>x.caseId===id)};
 }
 
 function atlasGroups(list,key){
@@ -3584,7 +3726,7 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
    ['pathways','pathways',t('按标本和结果查阅 13 条判读流程','13 pathways by specimen and result')],
    ['review','review',t('用 24 个专题练习审核和复核','24 topics with practice cases')]]],
   ['design',t('产品开发与评价','Product development'),[
-   ['development','design',t('研发框架、产品案例与快速药敏项目示例','Design framework, cases and a rapid AST example')],
+   ['development','design',t('研发流程、专题索引与产品案例','Development workflow, topics and cases')],
    ['evaluation','evaluation',t('按产品场景查评价对象和证据要求','Compare evaluation questions across products')],
    ['development/agreement','calc',t('PPA、NPA、OPA 与 95% 置信区间','PPA, NPA, OPA and 95% intervals')]]],
   ['tools',t('资料与收藏','Resources'),[
@@ -4517,7 +4659,7 @@ function updateNavigation(page, section, item) {
   if (item) trail.push([item.title,antibioticTopic ? href(item) : ""]);
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
-  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(["engineering","evidence","release"].includes(route[1]))trail.push([rd.label("brief"),"#development/brief"]);if(rd.isCase(route[1]))trail.push([rd.caseTitle,"#development/cases"]);trail.push([rd.label(route[1]),""])}
+  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(rd.isTopic(route[1]))trail.push([rd.label("topics"),"#development/topics"]);if(rd.isCase(route[1])||rd.isAst(route[1]))trail.push([rd.caseTitle,"#development/cases"]);if(rd.isAst(route[1]))trail.push([rd.label("rapid"),"#development/rapid"]);trail.push([rd.label(route[1]),""])}
   if(section==="evaluation"&&route[1]){
     const point=designGuide(window.ATLAS).cases.find(x=>x.id===route[1]);
     if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
@@ -5932,7 +6074,7 @@ function updateNavigation(page, section, item) {
   if (item) trail.push([localizedName(item),antibioticTopic ? href(item) : ""]);
   if (antibioticTopic) trail.push([reference.textContent.trim(),""]);
   if(page==="clinical" && clinic.label(route[1])){trail[0][1]="#clinical";trail.push([clinic.label(route[1]),""])}
-  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(["engineering","evidence","release"].includes(route[1]))trail.push([rd.label("brief"),"#development/brief"]);if(rd.isCase(route[1]))trail.push([rd.caseTitle,"#development/cases"]);trail.push([rd.label(route[1]),""])}
+  if(page==="development" && rd.label(route[1])){trail[0][1]="#development";if(rd.isTopic(route[1]))trail.push([rd.label("topics"),"#development/topics"]);if(rd.isCase(route[1])||rd.isAst(route[1]))trail.push([rd.caseTitle,"#development/cases"]);if(rd.isAst(route[1]))trail.push([rd.label("rapid"),"#development/rapid"]);trail.push([rd.label(route[1]),""])}
   if(section==="evaluation"&&route[1]){
     const point=designGuide(window.ATLAS).cases.find(x=>x.id===route[1]);
     if(point){trail[0][1]="#evaluation";trail.push([point.title,""])}
