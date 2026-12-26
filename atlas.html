@@ -2853,6 +2853,11 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .main .fw-header h2{font-size:1.02rem}
 .main .fw-download{padding:6px 8px;font-size:.82rem}
 }
+
+.main .std-guide dd span{display:block;color:var(--muted);font-size:.89rem;margin-top:3px}
+.std-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.main .std-guide .std-links,.main .std-guide p+p{margin-top:12px;font-size:.9rem}
+.main .std-guide .std-links a{color:var(--action)}
 </style>
 </head>
 <body>
@@ -3585,7 +3590,7 @@ function projectFlow(t){
    ],
    [
     "设计确认",
-    "由预期用户在代表性条件下完成关键任务，检查产品是否满足用户需求和预期用途。",
+    "用代表性产品确认用户需求和预期用途，结合关键任务表现及适用的临床或性能评价。",
     "设计确认记录",
     "明确任务成功条件、观察方式和援助规则。分别记录误用、迟疑、恢复和后果，追查界面、说明、培训或设计上的原因。",
     "即使设计符合规格，用户是否仍可能误用、误解或无法完成任务？",
@@ -3814,7 +3819,7 @@ function projectFlow(t){
    ],
    [
     "Validate design",
-    "Check whether intended users can accomplish critical tasks under representative conditions and fulfill intended needs.",
+    "Confirm user needs and intended use with representative product, critical tasks and applicable clinical or performance evaluation.",
     "Validation record",
     "Define task success, observation and assistance rules. Record errors, hesitation, recovery and consequences. Investigate design, interface, instructions or training.",
     "Can users still misunderstand results or fail a task when specifications are met?",
@@ -3895,17 +3900,101 @@ function projectFlow(t){
   return {id:['scope','build','assess','deliver'][i],title,q,input,out,pass,redo,steps,i,topics:topics[i],caseId:['brief','engineering','evidence','release'][i]};
  });
 }
+function standardGuide(t,stage){
+ const items=t([
+ ['程序','确定适用的设计开发程序，明确本项目受控的活动。','受控程序及版本'],
+ ['策划','明确阶段、职责权限、资源、评审、验证、确认和转换活动，规定输入与输出的追溯方法。随项目进展更新计划。','开发计划与修订记录'],
+ ['输入','汇总预期用途、功能、性能、安全、可用性、法规、标准、风险管理输出和既往设计信息。消除冲突，评审并批准可核查的要求。','批准的输入清单'],
+ ['输出','逐项满足输入，提供采购、生产、服务所需信息，注明验收准则或引用位置及安全使用所需特性。发布前批准。','规格、图纸、验收准则'],
+ ['评审','按计划在适当阶段评价设计能否满足要求，确定必要措施。相关职能代表和适用的专业人员参加。记录设计标识、日期、人员、结果与措施。','评审记录及措施跟踪'],
+ ['验证','设计输出是否满足输入？按计划明确方法、验收准则、适用的统计技术及样本量理由。涉及连接或接口时覆盖相应要求，记录结果、结论与措施。','验证方案与报告'],
+ ['确认','代表性产品能否满足规定应用或预期用途？记录选取理由、方法、验收准则及适用的统计与样本量依据。覆盖适用接口和法规要求的临床或性能评价，在产品交付使用前完成并记录结论与措施。','确认方案与报告'],
+ ['转换','在输出成为最终生产规范前核实其制造适用性，确认生产能力能够满足产品要求。记录结果与结论。','转换记录、生产能力证据'],
+ ['更改','评估对功能、性能、安全、法规、组成部分、在制品、已交付产品、风险和实现过程的影响。实施前评审、验证、按适用性确认并批准。','影响分析、验证与批准记录'],
+ ['设计开发文档','每种器械类型或产品族建立文档，收录或引用符合设计开发要求的记录及更改记录。','文档索引与版本关联']
+ ],[
+ ['Procedures','Identify the documented design and development procedures that govern the project.','Controlled procedure and revision'],
+ ['Planning','Plan stages, responsibilities, authority, resources, reviews, verification, validation, transfer and input–output traceability. Update the plan as work progresses.','Plan and revision history'],
+ ['Inputs','Cover intended use, function, performance, safety, usability, regulations, standards, risk outputs and relevant prior designs. Resolve conflicts, review and approve testable requirements.','Approved inputs'],
+ ['Outputs','Meet inputs and support purchasing, production and service. Define or reference acceptance criteria and identify essential safe-use characteristics. Approve before release.','Specifications and criteria'],
+ ['Review','At planned stages, assess whether the design can meet requirements and identify actions. Include relevant functions and specialists. Record design identity, date, participants, findings and actions.','Review record and action log'],
+ ['Verification','Do outputs meet inputs? Plan methods, acceptance criteria and applicable statistical techniques with sample-size rationale. Cover relevant interfaces. Record results, conclusions and actions.','Verification plan and report'],
+ ['Validation','Does representative product meet the specified application or intended use? Justify selection, methods, criteria and applicable statistics and sample sizes. Address interfaces and applicable clinical or performance evaluation. Complete before release for use and record conclusions and actions.','Validation plan and report'],
+ ['Transfer','Check suitability for manufacturing before final production specifications are issued. Establish that production can meet product requirements. Record results and conclusions.','Transfer and capability records'],
+ ['Changes','Assess function, performance, safety, regulatory impact, components, work in progress, delivered units, risk and realization processes. Review, verify, validate as appropriate and approve before implementation.','Impact and approval records'],
+ ['Design files','For each device type or family, maintain or reference evidence of conformity to design requirements and records of changes.','File index and revisions']
+ ]);
+ const whole=stage===undefined;
+ const groups=[[1,2,3],[3,4,6],[6,7],[8,9,10]];
+ const summary=whole?t('ISO 13485 第 7.3 条与评审记录','ISO 13485 clause 7.3 and review records'):t('本阶段重点条款','Stage focus')+'　'+groups[stage].map(n=>'7.3.'+n).join(' / ');
+ const intro=whole?t('四个阶段和 20 项任务是本站的组织方式。下表概括条款要点，记录名称和表格样式可按企业程序调整。','The four stages and 20 tasks are an editorial structure. The summaries below suggest records that can be adapted to local procedures.'):t('以下为本阶段重点。策划随进展更新，评审按计划进行，更改按需控制，记录持续归档。','Selected clauses for this stage. Keep plans current, conduct scheduled reviews, control changes and maintain files throughout.');
+ const links=whole?`<p>${t('相关控制涵盖文件和记录（4.2.4、4.2.5）、产品实现风险管理（7.1）、采购和生产（7.4、7.5）、产品放行（8.2.6）、反馈与改进（8.2、8.4、8.5）。风险管理方法可参考 ISO 14971:2019。','Related controls include documents and records (4.2.4–5), risk management (7.1), purchasing and production (7.4–5), product release (8.2.6), feedback and improvement (8.2, 8.4, 8.5). See ISO 14971:2019 for risk management.')}</p>
+ <p>${t('实际应用请核对适用市场法规、受控标准全文和企业程序。','Check applicable regulations, controlled standards and internal procedures.')}</p>
+ <nav class="std-links"><a href="https://www.iso.org/standard/13485">ISO 13485:2016</a><a href="https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=EB58F4DA9166B2A2E05397BE0A0A7D33">GB/T 42061-2022</a><a href="https://www.iso.org/standard/14971">ISO 14971:2019</a><a href="https://www.fda.gov/media/189041/download">${t('FDA 设计开发解读','FDA design and development overview')}</a></nav>`:'';
+ return `<details class="rvw-method fw-fit std-guide"><summary>${summary}</summary><div><p>${intro}</p><dl>${items.map(([title,desc,record],i)=>whole||groups[stage].includes(i+1)?`<dt>7.3.${i+1}　${title}</dt><dd>${desc}<span>${t('参考记录','Suggested record')}　${record}</span></dd>`:'').join('')}</dl>${links}</div></details>`;
+}
+function isoTask(t,i,j){
+ const ref=['7.2.1 / 7.3.3','','7.2.1 / 7.3.3','','7.3.2 / 7.3.3','','7.3.3','7.3.4','7.1 / 7.3.3 / 7.3.6','7.3.4 / 7.3.5','7.3.2 / 7.3.7','7.3.6 / 7.3.7','7.3.6','7.3.7','7.3.5 / 7.3.7','7.3.8','7.3.8 / 7.5.6','8.2.6','8.2.1–8.2.3 / 8.4','7.3.9 / 7.3.10'];
+ const evidence=t([
+ '需求来源能否追溯到预期用户、使用情境和决策？',
+ '记录来源、时间窗和统计口径，说明现状能否代表目标场景。',
+ '核对人群、样本、用户、环境、输出和限制在各文件中是否一致。',
+ '保留备选路线、取舍理由和关键假设，供后续决策复核。',
+ '核对批准的计划、评审节点、职责与资源、追溯方式及需要验证或确认的目标。',
+ '标明可行性证据的适用范围，列出仍会影响选型的假设。',
+ '每项输入均有来源、可核查的判据和批准记录，矛盾已处理。',
+ '从输入编号查到组件规格、接口责任、验收方法和批准版本。',
+ '从风险控制措施追溯到设计要求及其有效性证据，列明未覆盖条件。',
+ '核对输出批准日期、评审版本及后续更改记录，说明评价样品与该版本的关系。',
+ '计划应在早期建立。此处复核每项声明的证据类型、适用法规及缺口。',
+ '核对事先确定的判据、分析单位、样本量依据、缺失值和偏离处理。',
+ '逐条对照输入与输出，涉及接口时查组合使用条件的结果。结论应有原始记录支持。',
+ '核对产品代表性及预期用途证据。关键任务观察只覆盖使用相关问题，还要核查适用的临床或性能评价。',
+ '把每条声明与人群、范围、证据和限制一一对应。记录不支持的部分如何处理。',
+ '核对生产规范定稿前的制造适用性、验收结果和生产能力证明。',
+ '判断后续监视或测量能否充分验证过程输出。对适用过程查确认及再确认依据。',
+ '核对产品符合验收准则的记录和授权放行人员。市场准入另按适用法规核查。',
+ '核对反馈、投诉、适用的监管报告评估、趋势和措施有效性，查风险文件是否需要更新。',
+ '核对受影响版本、库存与已交付产品，以及实施前的评审、验证、适用的确认和批准。'
+ ],[
+ 'Trace the need to users, setting and the affected decision.',
+ 'Check the source, period, definitions and relevance of baseline data.',
+ 'Reconcile population, specimens, users, setting, results and limitations across documents.',
+ 'Retain alternatives, assumptions and the reasons for selection.',
+ 'Check approved plans, reviews, responsibilities, resources, traceability and objectives for verification and validation.',
+ 'Identify limits of feasibility evidence and assumptions that could change selection.',
+ 'Review sources, testable criteria, conflict resolution and approval for each input.',
+ 'Trace each input to specifications, interface ownership, acceptance methods and approved revisions.',
+ 'Link controls to design requirements and effectiveness evidence. Identify uncovered conditions.',
+ 'Check approval dates, reviewed revisions, changes and the relationship of evaluation units to the design.',
+ 'Start planning early. Recheck the evidence, applicable regulations and gaps for each claim here.',
+ 'Check prespecified criteria, analysis units, sample-size rationale, missing data and deviations.',
+ 'Match outputs to inputs, including relevant interface configurations. Trace conclusions to results.',
+ 'Check product representativeness and intended use. User tasks alone address use issues. Review applicable clinical or performance evidence.',
+ 'Link claims to population, scope, evidence and limitations. Resolve unsupported portions.',
+ 'Check manufacturing suitability, acceptance and capability before specifications are finalized.',
+ 'Assess whether later monitoring or measurement can verify outputs. Check validation and revalidation where applicable.',
+ 'Check evidence of acceptance and authorized release personnel. Assess market authorization separately.',
+ 'Check feedback, complaints, reportability, trends, action effectiveness and any need to update risk files.',
+ 'Check impacted versions, stock and delivered units. Review verification, applicable validation and approval before implementation.'
+ ]);
+ const k=i*5+j;
+ return [ref[k]?'ISO 13485:2016 '+ref[k]:t('项目管理建议','Project management suggestion'),evidence[k]];
+}
+
 function reviewSheet(t,phases){
  const header=t(['项目','版本','评审日期','阶段','任务','工作要求','建议交付物','建议责任方','建议记录字段','评审问题','实际负责人','证据编号或链接','判定依据','实际结果','评审结论','缺口及影响','后续行动','完成期限','复核人','关闭依据'],['Project','Version','Review date','Stage','Task','Work','Deliverable','Suggested lead','Suggested fields','Review question','Owner','Evidence ID or URL','Criteria','Observed result','Decision','Gap and impact','Action','Due date','Reviewer','Closure evidence']);
- const rows=phases.flatMap(x=>x.steps.map(([task,work,out,method,check,owner,fields])=>['','','',x.title,task,work,out,owner,fields,check,...Array(10).fill('')]));
+ header.splice(10,0,t('关联条款或建议','Reference or suggestion'),t('核查证据','Evidence check'));
+ const rows=phases.flatMap(x=>x.steps.map(([task,work,out,method,check,owner,fields],j)=>['','','',x.title,task,work,out,owner,fields,check,...isoTask(t,x.i,j),...Array(10).fill('')]));
  const csv=[header,...rows].map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const name='IVD-'+(phases.length===1?phases[0].id:'workflow')+'-'+t('zh','en')+'.csv';
- return `<a class="fw-download" download="${name}" href="data:text/csv;charset=utf-8,%EF%BB%BF${encodeURIComponent(csv)}">${phases.length===1?t('下载本阶段评审表','Stage review sheet'):t('下载全流程评审表','Full review sheet')} <span>CSV ↓</span></a>`;
+ return `<a class="fw-download" download="${name}" href="data:text/csv;charset=utf-8,%EF%BB%BF${encodeURIComponent(csv)}">${phases.length===1?t('下载本阶段评审表','Stage review sheet'):t('全流程任务清单','Task checklist')} <span>CSV ↓</span></a>`;
 }
-function fwRow(t,esc,row){
+function fwRow(t,esc,row,i,j){
+ const [ref,evidence]=isoTask(t,i,j);
  const [task,work,out,method,check,owner,fields]=row;
  return `<details class="fw-row"><summary><strong>${esc(task)}</strong><span>${esc(work)}</span><span class="fw-doc">${esc(out)}</span></summary>
- <dl>${[[t('如何开展','Method'),method],[t('评审时追问','Review'),check],[t('记录字段','Record fields'),fields],[t('建议责任方','Suggested lead'),owner]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`;
+ <dl>${[[t('如何开展','Method'),method],[t('评审时追问','Review'),check],[t('条款关联','Reference'),ref],[t('核查证据','Evidence check'),evidence],[t('记录字段','Record fields'),fields],[t('建议责任方','Suggested lead'),owner]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`;
 }
 function projectBar(t,i,reading){
  const flow=projectFlow(t),to=(x,mode)=>'#development/'+(mode?x.caseId:x.id);
@@ -4142,7 +4231,7 @@ function designGuide(db){
  {url:url('topics'),label:tabs[1][1],children:list.map(x=>({url:url(x.id),label:x.title}))},
  {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:astCasePages(t)[y.i][1]}))}:{})}))}];
  const minutes=designReviews(t),answers=topicReview(t);
- const search=[...flow.map(x=>({...x,aliases:'研发流程 workflow 评审表 '+x.steps.flat().join(' ')}))
+ const search=[...flow.map(x=>({...x,aliases:'研发流程 workflow 评审表 ISO 13485 GB/T 42061 设计开发 '+standardGuide(t,x.i).replace(/<[^>]+>/g,' ')+' '+x.steps.flat().join(' ')}))
 ,...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+['D-17 R-03','E-01 RAPIDS-GN V-17','CR-04 SITE-01'][i]+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST F-01 U-01 R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
  return {list,cases,spec,tabs,url,tree,search};
 }
@@ -4202,7 +4291,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const relatedTopics=(keys)=>`<div class="catalog-list">${listOf(keys)}</div>`;
 function flowIndex(){
  const goal=t(['确定临床价值、使用边界与首版目标。','比较路线，将需求落实为可验收的设计。','分别审查设计要求、用户需求与性能声明。','确认能否稳定交付，确定变更后重审范围。'],['Define clinical value, intended use and targets.','Select an approach and specify a testable design.','Assess requirements, user needs and performance claims separately.','Review delivery readiness and the impact of changes.']);
- return `<div class="fw-header"><h2>${t('从需求到持续交付','From need to ongoing delivery')}</h2>${reviewSheet(t,flow)}</div>
+ return `${standardGuide(t)}<div class="fw-header"><h2>${t('从需求到持续交付','From need to ongoing delivery')}</h2><div class="std-links"><a class="fw-download" href="templates/IVD-design-review-zh.docx" download="IVD设计开发评审表.docx">${t('设计开发评审表','Review form (ZH)')} <span>Word ↓</span></a>${reviewSheet(t,flow)}</div></div>
  <div class="fw-list">
  <div class="fw-head" aria-hidden="true"><span>${t('研发阶段','Stage')}</span><span>${t('核心任务','Key work')}</span><span>${t('交付给下一阶段','Handoff')}</span></div>
  ${flow.map(x=>`<a class="fw-index-row" href="${url(x.id)}"><strong>${esc(x.title)}</strong><span>${goal[x.i]}</span><span class="fw-doc">${esc(x.out)}</span></a>`).join('')}</div>
@@ -4222,7 +4311,7 @@ function flowIndex(){
  }
  function index(id=''){
   const library=id==='cases',topics=id==='topics';
-  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('体外诊断产品研发分为四个阶段。选择阶段查看任务、评审依据和交付要求。','Explore four stages of IVD development. Select a stage for tasks, review criteria and deliverables.');
+  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('以 ISO 13485:2016 第 7.3 条为主线，对照 GB/T 42061-2022。选择阶段查看任务及证据，或展开条款查阅评审要点。','Based on ISO 13485:2016 clause 7.3 and GB/T 42061-2022. Select a stage for tasks and evidence or expand the clause guide.');
   const body=library?`<details class="rvw-method fw-fit"><summary>${t('完整项目 · 快速药敏','Full case · Rapid AST')}</summary>${rows(flow.map(x=>bookRow(url(x.caseId),astCasePages(t)[x.i][1],esc(designReviews(t)[x.i].name))))}</details><div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:topics?`<div class="index-category-groups kb-groups">${topicSets.map(([label,keys])=>bookGroup(label,listOf(keys),keys.length)).join('')}</div>`:flowIndex();
   return `<div class="rd pd wf-index">${pageHead(name,text)}${navBar(id)}${body}
   ${library?rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('对比依据与统计口径','Comparators and denominators')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')]):''}
@@ -4236,10 +4325,10 @@ function phase(x){
    <nav class="ra-tabs" aria-label="${workflowLabel}">${flow.map(p=>`<a href="${url(p.id)}"${x.id===p.id?' aria-current="step"':''}>${stageNames[p.i]}</a>`).join('')}</nav>
    ${pageHead(x.title,x.q)}
    <div class="fw-io"><div><strong>${t('开始前准备','Inputs')}</strong>${esc(x.input)}</div><div><strong>${t('阶段交付','Handoff')}</strong>${esc(x.out)}</div></div>
-   <div class="fw-header"><h2>${t('工作分解','Work breakdown')}</h2>${reviewSheet(t,[x])}</div>
-   <p class="fw-hint">${t('展开任务，查看具体做法、评审问题、记录字段和建议责任方。','Expand a task for methods, review questions, record fields and suggested leads.')}</p>
+   ${standardGuide(t,x.i)}<div class="fw-header"><h2>${t('工作分解','Work breakdown')}</h2>${reviewSheet(t,[x])}</div>
+   <p class="fw-hint">${t('展开任务查看条款关联和证据。任务安排与责任分工可按项目调整。','Expand for references and evidence. Adapt tasks and responsibilities to the project.')}</p>
    <div class="fw-list"><div class="fw-head" aria-hidden="true"><span>${t('任务','Task')}</span><span>${t('工作要求','Work')}</span><span>${t('形成的记录','Record')}</span></div>
-    ${x.steps.map(row=>fwRow(t,esc,row)).join('')}</div>
+    ${x.steps.map((row,j)=>fwRow(t,esc,row,x.i,j)).join('')}</div>
    <div class="cl-check">
     <section><h2>${t('可以推进','Proceed')}</h2><p>${esc(x.pass)}</p></section>
     <section><h2>${t('需要回查','Revisit')}</h2><p>${esc(x.redo)}</p></section>
