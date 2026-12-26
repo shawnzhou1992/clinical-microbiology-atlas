@@ -2796,6 +2796,63 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .main .va-matrix input{padding:2px;font-size:1rem}
 .va-presets button{padding:6px 9px;font-size:.83rem}
 }
+/* Stage decisions and reusable work records */
+.fw-header,.fw-download,.fw-io>div{display:flex;align-items:center;gap:10px 16px}
+.fw-header{justify-content:space-between;flex-wrap:wrap;margin:22px 0 10px}
+.main .fw-header h2{font-size:1.13rem;line-height:1.5;margin:0}
+.main .fw-download{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--action);font-size:.875rem;font-weight:620;line-height:1.5;text-decoration:none;gap:9px}
+.fw-download span{font-size:.78rem;font-weight:570}
+.main .fw-download:hover{background:var(--selection)}
+.fw-list{--widths:minmax(0,22fr) minmax(0,49fr) minmax(0,29fr) 12px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-wrap:anywhere}
+.fw-index .fw-list{--widths:minmax(0,24fr) minmax(0,37fr) minmax(0,39fr) 12px}
+.fw-head,.fw-index-row,.fw-row summary{display:grid;grid-template-columns:var(--widths);gap:7px 20px;align-items:center;line-height:1.65}
+.main .fw-index-row,.main .fw-row summary{padding:16px 14px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink);text-decoration:none;cursor:pointer}
+.fw-row summary{list-style:none}
+.fw-row summary::-webkit-details-marker{display:none}
+.fw-head{padding:9px 14px;background:var(--surface);font-size:.85rem;color:var(--muted);font-weight:600}
+.fw-index-row strong,.fw-row strong{font-size:.985rem;font-weight:660}
+.fw-row summary:after,.fw-index-row:after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 1.7px 1.7px 0;transform:rotate(-45deg);justify-self:center}
+.fw-row summary:after{transform:rotate(45deg)}
+.fw-row[open] summary:after{transform:rotate(225deg)}
+.main .fw-index-row:hover,.main .fw-row summary:hover{background:var(--surface)}
+.main .fw-row[open] summary{background:var(--selection)}
+.main .fw-index-row strong,.main .fw-row[open] strong{color:var(--action)}
+.fw-doc{font-size:.9rem;color:var(--muted)}
+.main .fw-row dl{margin:0;padding:12px 15px 16px}
+.fw-row dl div{display:grid;grid-template-columns:minmax(7.4rem,20%) 1fr;gap:3px 15px;line-height:1.72;font-size:.93rem;padding:6px 0}
+.fw-row dd{margin:0}
+.fw-row dt{font-weight:640}
+.fw-row dl div:nth-child(2) dt{color:var(--action)}
+.main .fw-hint{font-size:.88rem;margin:0 0 12px;color:var(--muted)}
+.fw-io{border-left:3px solid var(--action);padding:12px 16px;display:grid;gap:6px;background:var(--surface);margin-top:16px}
+.fw-io>div{font-size:.93rem;line-height:1.65;align-items:baseline}
+.fw-io strong{min-width:6em;color:var(--action);font-weight:630}
+.main .fw-phase .ra-tabs{margin:3px 0 20px}
+.main .fw-phase .page-head p{font-size:1.02rem;color:var(--muted);margin:6px 0 0}
+.main .fw-exercise{padding:0 15px 6px}
+.main .fw-fit>.pd-rows{margin:0 16px 12px;padding:0}
+.main .fw-phase .cl-check h2{color:var(--ink)}
+.main .fw-phase .cl-check section:first-child h2{color:var(--action)}
+@media(max-width:780px){
+.fw-head{display:none}
+.main .fw-index-row,.main .fw-row summary{grid-template-columns:minmax(0,1fr) 14px;gap:4px 10px;padding:14px 4px}
+.main .fw-row[open] summary{padding-inline:10px}
+.fw-index-row>*,.fw-row summary>*{grid-column:1}
+.fw-row summary:after,.fw-index-row:after{grid-area:1 / 2}
+.fw-doc{font-size:.87rem}
+.fw-doc:lang(zh):before{content:"交付 · "}
+.fw-doc:lang(en):before{content:"Output · "}
+.fw-row dl div{grid-template-columns:minmax(0,1fr)}
+.main .fw-row dl{padding:7px 8px 12px}
+.fw-io>div{display:grid;gap:1px}
+.fw-io{gap:9px}
+.main .fw-download{min-height:39px}
+}
+@media(max-width:480px){
+.fw-header{gap:8px}
+.main .fw-header h2{font-size:1.02rem}
+.main .fw-download{padding:6px 8px;font-size:.82rem}
+}
 </style>
 </head>
 <body>
@@ -3373,60 +3430,482 @@ function practicePanel(t,esc,i){
 }
 
 function projectFlow(t){
- const data=t([
- ['scope','首版值得做吗？应当解决谁的什么问题？','使用现场的延误记录、当前替代方案和用户反馈。','首版产品定义与待验证假设',
- '确认临床需求','找出谁因缺少哪项信息而延误决策。按同一时间起点比较现有方案，区分技术耗时、人员等待与交接延误。',
- '界定首版范围','产品、临床和研发共同约定用户、场所、输入、报告边界与排除项。比较采购成本、可覆盖的事件数和临床可接受的等待时间。',
- '提出一项可以被数据否定的价值假设，写明判断依据、负责人和停止投入的条件。下一阶段只为验证关键假设配置资源。',
- '如果改进交接就足以解决延误，先评估流程调整的成本和效果。若用户需要的结果超出首版能力，重新界定人群或暂停立项。',
- '交班前拿到经审核的结果，是否真会改变当班决策？','现场基线与首版范围','立项依据 · 产品定义 · 可行性计划'],
- ['build','方案可行吗？哪一版可以进入正式评价？','首版产品定义与待验证假设。先按失败后果确定要优先消除的不确定性。','受控样机版本与评价方案',
- '验证方案可行性','逐项比较候选架构的证据、使用限制、量产成本和关键依赖。优先审查会使整个项目失去价值的假设，记录放弃其他方案的理由。',
- '集成系统并冻结设计','把用户需求写成可检查的设计输入，分配到仪器、耗材、软件和外部接口。核对异常处理及关键风险后，锁定待评版本和评价口径。',
- '交付可复现的版本清单、需求与验收条件对应表、风险记录和独立评价计划。任何影响核心声明的未解决问题都要有明确处置。',
- '若原理成立但接口产生错误报告，返回系统集成。若关键能力无法兑现或成本超出可接受范围，返回产品定义。',
- '外部鉴定晚于药敏结果时，系统如何避免提前签发？','候选方案与受控版本','可行性证据 · 设计输入 · 版本清单'],
- ['assess','设计达标了吗？证据支持哪些用途？','受控样机版本与评价方案。确认设计输入、拟声明范围及评价数据的来源。','有证据支持的声明、限制与未决问题',
- '设计验证','逐项对照设计输入，检查实际输出。记录测试版本、预期与实际结果、偏差、修复和复核结论。每项性能声明都要能追溯到相应证据。',
- '设计确认与临床评价','由预期用户在代表性情景中完成关键任务，观察误读和使用失败。临床性能按拟声明用途另行评价。用户能操作、结果可靠、临床获益是不同问题。',
- '按声明逐项给出支持、限制、补证或撤回的结论。将可支持范围同步给软件、说明书、注册和生产团队，并说明剩余风险。',
- '若规则执行错误，返回设计。若系统符合输入但用户任务失败，回查需求。若证据不足，先补证或缩小声明，不能改动原定分母来通过评审。',
- '分类符合率较高时，错误方向和分母是否仍支持放行？','验证记录与声明边界','验证与确认记录 · 性能评价 · 声明清单'],
- ['deliver','能否稳定交付？哪些变化需要重新评估？','有证据支持的声明、限制与未决问题。核对生产配置、市场准入状态和使用现场条件。','发布范围、受控版本与上市后反馈记录',
- '生产转移与交付','核对量产配置与评价配置的差异。检查供应商变更、批次追溯、现场验收、培训和故障回退。明确哪些市场与站点具备交付条件。',
- '上市后监测与变更','持续归集投诉、未报告、误读和更正记录，按版本、站点和事件总数解释变化。把问题追溯到需求、设计、生产或使用环境。',
- '记录放行或暂缓的理由、发布版本、监测责任和风险升级条件。用现场证据更新下一轮需求和变更评估。',
- '若量产配置与评价版本不一致，先评估差异。若规则更新改变可报告范围，回到设计和证据评审。若用户需求变化，重新立项评估。',
- '更新后，原有报告能否追溯？每新增一份及时报告花费多少？','生产配置与现场反馈','转产记录 · 发布范围 · 变更评估']
- ],[
- ['scope','Whose problem justifies a first release?','Observed delays, existing alternatives and user feedback.','First-release scope and assumptions',
- 'Identify the clinical need','Find the decision delayed by missing information. Compare alternatives from the same starting point and separate technical delays from queues and handover.',
- 'Define the first release','Agree on users, setting, inputs, reporting scope and exclusions. Compare cost, addressable episodes and decision deadlines.',
- 'State a testable value hypothesis, evidence needed, owner and stop condition. Fund the key feasibility questions first.',
- 'If handover alone explains the delay, assess that alternative. Revisit users and scope if the required result is out of reach.',
- 'Would a reviewed report before handover change the decision?','Baseline and first-release scope','Business case · Product profile · Feasibility plan'],
- ['build','Which design is ready for formal evaluation?','First-release scope and assumptions. Prioritize uncertainty by the consequence of failure.','Controlled configuration and evaluation plan',
- 'Assess feasibility','Compare architectures, evidence, limitations, cost and dependencies. Test assumptions that could invalidate the project and document rejected options.',
- 'Integrate and freeze the design','Translate needs into verifiable inputs across hardware, consumables, software and interfaces. Resolve critical exceptions and risks before baselining the design and analysis plan.',
- 'Hand over the version inventory, traceability matrix, risk record and independent evaluation plan. Record a disposition for every unresolved issue affecting core claims.',
- 'Return interface failures to integration. Revisit scope if a critical capability or cost target is unattainable.',
- 'How is premature release prevented when external identification arrives late?','Options and baseline','Feasibility evidence · Design inputs · Version list'],
- ['assess','Which uses does the evidence support?','Controlled configuration and evaluation plan. Confirm requirements, claims and data provenance.','Supported claims, limitations and open issues',
- 'Verify the design','Compare outputs against inputs. Record versions, actual and expected results, deviations, fixes and repeat checks. Trace each performance claim to evidence.',
- 'Validate use and assess clinical performance','Observe intended users performing key tasks in representative settings. Evaluate clinical performance separately. Usability, reliability and patient benefit need distinct evidence.',
- 'Support, restrict, defer or withdraw each claim. Communicate the supported scope and residual risks to software, labeling, regulatory and production teams.',
- 'Return execution errors to design and unmet needs to scope. Obtain missing evidence or narrow claims without redefining denominators after review.',
- 'Do error direction and denominators support release despite high agreement?','Verification and scope','V&V records · Performance review · Claims list'],
- ['deliver','Can the system be delivered and maintained?','Supported claims, limitations and open issues. Check production configuration, market status and site constraints.','Release scope, controlled versions and field feedback',
- 'Transfer and deploy','Reconcile production and evaluation configurations. Review suppliers, lot traceability, site acceptance, training and fallback arrangements. Identify eligible markets and sites.',
- 'Monitor and manage changes','Track complaints, missing results, misinterpretation and corrections by version, site and denominator. Trace issues to needs, design, production or use.',
- 'Document the release decision, versions, monitoring owners and escalation criteria. Feed field evidence into change review and future needs.',
- 'Assess production deviations first. Revisit design and evidence if new rules affect reporting scope. Reassess the project if user needs change.',
- 'Are historical reports traceable? What does each extra timely report cost?','Production and feedback','Transfer record · Release scope · Change review']
- ]);
  const topics=[['needs','definition','compare','risk','change'],['inputs','system','report','risk','change'],['vv','inputs','risk','change','report'],['change','risk','system','needs']];
- const cases=astCasePages(t);
- return data.map(([id,q,input,out,a,workA,b,workB,pass,redo,story,focus,docs],i)=>({id,i,q,input,out,a,b,workA,workB,pass,redo,story,focus,docs,topics:topics[i],title:cases[i][1],caseId:cases[i][0]}));
+ const rows=t([
+ [
+  [
+   "立项与产品定义",
+   "什么临床决策需要改进，首版承诺到哪一步？",
+   "现场流程与原始记录、现有方案、用户反馈、目标市场及资源约束。",
+   "预期用途草案、目标产品概况（TPP）和优先验证的假设",
+   "临床需求有可复核的基线，首版范围明确，团队知道哪些证据会改变投入决定。批准可行性研究的范围与预算。",
+   "缺少基线时先补充现场证据。已有方案足以解决问题时重做价值比较。无法界定用途或关键假设无法验证时暂缓立项。"
+  ],
+  [
+   [
+    "界定临床问题",
+    "从一次临床决策往前追溯，找出缺少的信息、受影响的人和现有做法的后果。",
+    "需求记录",
+    "区分使用者、结果接收者与决策者。分别核对实际行为和访谈意见，记录两者冲突之处。",
+    "能否说明哪项决定会因新信息而改变，以及判断改善的依据？",
+    "临床与产品",
+    "决策场景、现行路径、未满足需求、影响人群、证据来源"
+   ],
+   [
+    "建立现状基线",
+    "确定计数单位、纳入范围、观察期和缺失处理。按场景分层，找出主要损失。",
+    "基线分析表",
+    "将每次事件只计入一个主要原因，另记并存因素。估算即使消除可干预因素仍会留下多少问题。",
+    "改善空间能否覆盖目标差距？未知记录会不会改变结论？",
+    "临床与数据分析",
+    "来源、时间窗、分子与分母、缺失比例、分层结果、可改善上限"
+   ],
+   [
+    "限定预期用途",
+    "写明谁在什么场所，对什么人群和标本测量什么，输出如何参与决策。",
+    "预期用途草案",
+    "分别写出检测对象、输出形式、临床用途、必要的外部信息和排除范围。逐句检查是否包含额外的诊断或处置主张。",
+    "每一项声明都有可行的独立评价依据吗？哪些情形不允许解释？",
+    "临床与注册",
+    "用户、场所、人群、标本、被测量、用途、输出、限制"
+   ],
+   [
+    "比较替代方案",
+    "把维持现状、流程改进和新产品放在同一人群、同一起止点和同一成本口径下比较。",
+    "方案比较表",
+    "同时列出可覆盖比例、关键资源、采购与运行成本及实施负担。为不确定的成本和收益给出范围，找出会改变排序的假设。",
+    "在哪些使用量、成本或覆盖条件下，首选方案会改变？",
+    "产品与运营",
+    "候选方案、比较基准、增量收益、全周期成本、敏感因素"
+   ],
+   [
+    "确定首版目标",
+    "将需求转为可量化目标，分开记录最低可接受水平、期望水平和待验证假设。",
+    "目标产品概况",
+    "逐项写明目标依据、证据取得方式和接受标准的制定责任。按失败后果与不确定性排序，限定下一轮投入。",
+    "哪项假设失败会导致缩小范围、改变技术路线或停止投入？",
+    "项目负责人",
+    "目标、单位、依据、优先级、资源上限、停止条件"
+   ]
+  ]
+ ],
+ [
+  [
+   "可行性与设计冻结",
+   "哪种方案能满足要求，哪些设计可以锁定？",
+   "已评审的预期用途、目标产品概况、关键假设、初始风险和资源上限。",
+   "受控设计输出、需求追溯表与正式评价方案",
+   "高风险假设有证据支持，关键需求可验收，待评版本能复现。明确锁定的范围及尚未锁定的部分。",
+   "技术可行但无法达到首版目标时回查定义。关键风险尚未受控时留在设计阶段。版本或判据未锁定时暂不开始依赖它们的正式评价。"
+  ],
+  [
+   [
+    "筛选技术路线",
+    "对每条路线列出关键假设、失败后果和足以停止投入的证据，优先处理可能推翻方案的因素。",
+    "可行性决策表",
+    "在一致的使用条件和成本边界下比较性能潜力、依赖项、供应风险与可制造性。分开记录已证实、推断和未知项。",
+    "选择依据能否复核？次优路线在什么条件下值得重新启用？",
+    "研发与项目管理",
+    "路线、关键假设、证据来源、约束、淘汰依据、备选路线"
+   ],
+   [
+    "形成设计输入",
+    "把每项用户需求拆成可检查的要求，写清适用条件、预期行为、允许偏差和验收方法。",
+    "设计输入清单",
+    "给每项要求分配唯一标识，关联来源需求、风险和验收依据。对冲突的要求记录取舍理由和批准人。",
+    "独立评审者能否根据同一条要求得到一致的通过或失败结论？",
+    "系统与质量",
+    "需求编号、使用条件、指标与单位、限值依据、判据、验证方式"
+   ],
+   [
+    "分配系统责任",
+    "将要求分到适用的试剂、耗材、仪器、软件、人员或外部系统，定义交接条件。",
+    "系统分工与接口表",
+    "逐一标明输入由谁产生、谁接收、何时有效。记录缺失、冲突或超出范围时的状态，指定检测异常和恢复的责任方。",
+    "每项关键要求是否都有承担方？组件各自合格时，整体仍可能在哪里失败？",
+    "系统与各专业负责人",
+    "组件、输入输出、依赖项、失效状态、处置责任、系统验收点"
+   ],
+   [
+    "确定稳健性边界",
+    "识别实际使用和生产中的变异来源，区分可控参数、正常波动和超出适用范围的条件。",
+    "稳健性与风险记录",
+    "从历史分布、供应规格和现场记录确定范围。检查因素间的相互影响，并区分探索性结果和独立确认结果。将关键控制落实到规格或流程。",
+    "哪些波动会改变结果或使用决策？控制措施有效的证据在哪里？",
+    "研发、制造与质量",
+    "变异来源、范围依据、响应指标、风险控制、确认记录、剩余风险"
+   ],
+   [
+    "冻结评价版本",
+    "对照设计输入核查规格、配置、判读逻辑和文件，记录允许进入正式评价的确切版本。",
+    "设计冻结清单",
+    "锁定关键物料、软件与文件版本，列明未决项及其影响。将开发数据与独立评价数据分开管理，约定变更后重审哪些证据。",
+    "能否复现待评产品并追溯每项关键输出？未决偏差是否影响评价解释？",
+    "设计评审组",
+    "配置清单、设计输出、追溯关系、未决项、评价计划、变更触发条件"
+   ]
+  ]
+ ],
+ [
+  [
+   "验证、确认与性能评价",
+   "每项声明有多少证据，哪些范围仍未证实？",
+   "受控产品版本、设计输入、风险记录、拟声明范围和预先约定的评价计划。",
+   "需求验证记录、使用确认记录与逐项声明结论",
+   "每条声明都标明证据、适用范围、限制及剩余风险。只有获得支持的内容进入交付文件。",
+   "设计输出不符时返回设计。用户任务失败时回查使用需求与风险控制。证据不足时补证或缩小声明，保留原方案与结果。"
+  ],
+  [
+   [
+    "规划证据",
+    "逐条拆分拟声明内容，分别判断科学有效性、分析性能、临床性能及使用相关证据的适用性。",
+    "声明与证据矩阵",
+    "区分被测量与临床状态的关联、系统测量能力和预期人群中的临床表现。若另有流程或结局主张，单列终点与比较依据。",
+    "每一条证据具体支持哪句话？是否有一种证据被用来替代另一种？",
+    "临床、研发与注册",
+    "声明、适用范围、所需证据、已有资料、缺口、补证计划"
+   ],
+   [
+    "预设分析规则",
+    "明确对比依据、分析单位、主要终点、判据来源与样本量依据，再确定入组和分析规则。",
+    "评价与统计方案",
+    "根据结论精度或检验目标确定数量需求，逐层检查关键亚组。预设重复观测、无效、缺失、复测与不一致结果的处理。",
+    "能否从纳入总数追溯到每个分母？对比依据是否独立且与声明匹配？",
+    "统计与临床",
+    "分析集、终点、对照、样本量、分层、缺失处理、接受依据"
+   ],
+   [
+    "设计验证",
+    "逐条将设计输出与批准的设计输入比较，记录预期、实测、偏差与复核结果。",
+    "设计验证矩阵",
+    "关联版本和原始记录。对偏差保留首次结果，评估同一缺陷影响的其他要求，说明修订后需要重复验证的范围。",
+    "每项关键输入是否都有适用证据？修复是否引入新的失效？",
+    "验证与质量",
+    "输入编号、版本、验证方法、判据、实测、偏差、复核"
+   ],
+   [
+    "设计确认",
+    "由预期用户在代表性条件下完成关键任务，检查产品是否满足用户需求和预期用途。",
+    "设计确认记录",
+    "明确任务成功条件、观察方式和援助规则。分别记录误用、迟疑、恢复和后果，追查界面、说明、培训或设计上的原因。",
+    "即使设计符合规格，用户是否仍可能误用、误解或无法完成任务？",
+    "使用研究与临床",
+    "用户类型、环境、关键任务、完成情况、使用困难、风险处置"
+   ],
+   [
+    "评价性能与声明",
+    "按预设分析集汇总性能、区间和失败分布，逐条决定支持、限制、补证或撤回。",
+    "性能评价结论表",
+    "按输出性质选择偏差与精密度、分类一致性或诊断准确性等指标。核对适用条件、比较方法局限、重要亚组和版本差异。",
+    "总体结果会不会掩盖关键亚组风险？说明书措辞是否超出证据？",
+    "临床、统计与注册",
+    "声明、分子分母或估计值、不确定性、局限、结论、适用版本"
+   ]
+  ]
+ ],
+ [
+  [
+   "转产、放行与上市后管理",
+   "怎样保证持续交付，变更后哪些证据仍然有效？",
+   "获支持的产品声明、受控设计输出、性能证据、剩余风险及拟交付配置。",
+   "生产与放行依据、监测计划和变更影响记录",
+   "生产与交付配置可追溯，关键差异已评估，适用市场的准入条件已满足。明确发布范围、监测责任和暂停条件。",
+   "生产偏差返回转产评估，功能变化返回设计，证据覆盖变化返回评价。若预期用途改变，从产品定义重新审查。"
+  ],
+  [
+   [
+    "转移设计输出",
+    "把设计要求转成生产、采购、检验和放行文件，明确哪些特性必须持续受控。",
+    "转产对照表",
+    "逐项对应设计规格、物料要求、生产记录和检验方法。确认人员、设备、供应方和文件均与拟转移版本匹配。",
+    "接收团队能否仅凭受控文件交付符合要求的产品？",
+    "研发与制造",
+    "设计规格、生产文件、关键特性、检查方式、接收方、差距"
+   ],
+   [
+    "核查生产一致性",
+    "比较评价版本与拟量产版本，确定物料、制造地点、批次及储运条件变化的影响。",
+    "差异与确认记录",
+    "分别说明哪些结论可复用、哪些需补证。考虑批内与批间差异、稳定性依据、关键供应方变更及不可通过终检充分确认的过程。",
+    "哪些差异可能影响已声明性能？证据是否覆盖实际交付条件？",
+    "制造、供应与质量",
+    "配置差异、影响路径、过程控制、支持证据、未决风险"
+   ],
+   [
+    "划定放行范围",
+    "分别记录设计转移、生产放行、市场准入与现场启用的依据和批准权限。",
+    "发布范围清单",
+    "核对产品版本、标签说明、培训、服务和现场依赖。列明未覆盖的范围、暂停条件，以及谁能决定恢复。",
+    "是否存在已获内部批准但尚未满足其他放行条件的配置？",
+    "质量、注册与实施",
+    "市场、配置、批准依据、适用限制、启用责任、暂停条件"
+   ],
+   [
+    "持续监测",
+    "为投诉、失效和性能偏移定义事件、暴露分母、监测频率及升级路径。",
+    "上市后监测计划",
+    "将事件关联到批次、版本和使用场所。区分总量变化与风险率变化。对潜在严重事件单独评估，及时按适用要求处理。",
+    "谁接收信号、谁评估影响、哪些情况需要立即暂停或升级？",
+    "质量与服务",
+    "事件定义、分母、来源、监测周期、升级依据、责任人"
+   ],
+   [
+    "控制变更",
+    "从变更点追到需求、风险、评价、制造与已交付产品，确定重新评审的范围。",
+    "变更影响评估表",
+    "记录变更前后差异、受影响对象、可复用证据及理由。列出补充验证或确认、必要的注册评估、实施与效果复查安排。",
+    "是否需要限制发布、通知受影响方或回退？关闭后如何确认风险得到控制？",
+    "变更负责人和质量",
+    "变更说明、关联项、证据复用、补证、批准、实施、效果复查"
+   ]
+  ]
+ ]
+],[
+ [
+  [
+   "Needs and product definition",
+   "Which decision needs to improve, and what can the first release promise?",
+   "Workflow records, current alternatives, user feedback, target markets and resource limits.",
+   "Draft intended use, target product profile (TPP) and prioritized assumptions",
+   "A documented baseline supports a clear initial scope. Identify the evidence that would reverse the investment decision. Approve a bounded feasibility study.",
+   "Fill baseline gaps first. Revisit value if existing options solve the problem. Pause if scope or a critical assumption cannot be evaluated."
+  ],
+  [
+   [
+    "Define the need",
+    "Work back from a clinical decision to missing information, affected people and consequences of current practice.",
+    "Needs record",
+    "Distinguish operator, recipient and decision maker. Compare observed behavior with interviews and log conflicts.",
+    "Which decision would change with new information? What would demonstrate improvement?",
+    "Clinical and product",
+    "Decision, current pathway, unmet need, affected population, evidence"
+   ],
+   [
+    "Measure the baseline",
+    "Define the counting unit, eligibility, observation window and missing data rules. Locate losses by setting.",
+    "Baseline analysis",
+    "Assign one primary cause per event and retain overlapping constraints separately. Estimate what remains after removing controllable factors.",
+    "Can the opportunity cover the target gap? Could missing records change the answer?",
+    "Clinical and analytics",
+    "Source, window, counts, missingness, strata, potential gain"
+   ],
+   [
+    "Specify intended use",
+    "State who measures what, for whom, on which specimens, in what setting and for which decision.",
+    "Intended use draft",
+    "List analyte, output, clinical purpose, external dependencies and exclusions. Check every phrase for additional diagnostic or management claims.",
+    "Does each claim have an independent basis for evaluation? When is interpretation excluded?",
+    "Clinical and regulatory",
+    "Users, setting, population, specimen, measurand, purpose, output, limits"
+   ],
+   [
+    "Compare alternatives",
+    "Compare current practice, workflow changes and new products on a common population, time window and cost basis.",
+    "Options appraisal",
+    "Include coverage, dependencies, acquisition and running costs, and implementation effort. Vary uncertain inputs to identify assumptions that change the ranking.",
+    "At what volume, cost or coverage would a different option become preferable?",
+    "Product and operations",
+    "Options, baseline, incremental gain, lifecycle cost, sensitivities"
+   ],
+   [
+    "Set release targets",
+    "Separate minimum acceptable performance, desired performance and untested assumptions.",
+    "Target product profile",
+    "Record rationale, evidence plan and responsibility for each criterion. Prioritize uncertainty and consequences of failure. Limit the next investment.",
+    "Which failures would narrow scope, change the approach or stop investment?",
+    "Project lead",
+    "Target, units, rationale, priority, resource limit, stop rule"
+   ]
+  ]
+ ],
+ [
+  [
+   "Feasibility and design freeze",
+   "Which approach meets the needs, and which design can be fixed for evaluation?",
+   "Reviewed intended use, target product profile, key assumptions, initial risks and resource limits.",
+   "Controlled outputs, traceability matrix and evaluation plan",
+   "Evidence addresses high-risk assumptions. Key requirements are testable and the configuration is reproducible. Specify what is frozen and what remains open.",
+   "Revisit scope if the approach cannot meet the goal. Resolve critical risks in design. Defer affected evaluations until versions and criteria are fixed."
+  ],
+  [
+   [
+    "Screen approaches",
+    "List assumptions, consequences and stop criteria for each option. Start with uncertainties that could invalidate it.",
+    "Feasibility decision",
+    "Compare potential performance, dependencies, supply risks and manufacturability under consistent conditions. Separate observations, inferences and unknowns.",
+    "Is the choice reproducible? What could reopen another option?",
+    "R&D and project lead",
+    "Approach, assumption, evidence, constraints, rejection rationale, fallback"
+   ],
+   [
+    "Write design inputs",
+    "Translate each user need into applicable conditions, expected behavior, permitted deviation and acceptance method.",
+    "Design inputs",
+    "Assign identifiers and link each input to needs, risks and acceptance rationale. Record trade-offs and approvers for competing requirements.",
+    "Would independent reviewers reach the same pass or fail decision?",
+    "Systems and quality",
+    "Requirement, conditions, metric, units, limit rationale, criterion, method"
+   ],
+   [
+    "Assign responsibilities",
+    "Allocate requirements to applicable reagents, consumables, instruments, software, people and external systems.",
+    "System and interface map",
+    "Identify producer, recipient and validity of each input. Specify exception states and ownership for detection and recovery when inputs conflict or are missing.",
+    "Is every critical requirement owned? Where can the system fail even when components pass?",
+    "Systems and domain leads",
+    "Component, input, output, dependencies, failures, owner, system checks"
+   ],
+   [
+    "Define robustness limits",
+    "Identify sources of variation in use and manufacturing. Separate controlled factors, routine variation and excluded conditions.",
+    "Robustness and risk record",
+    "Justify ranges from historical distributions, supplier specifications and field records. Examine interactions and distinguish exploration from independent confirmation. Translate controls into specifications or processes.",
+    "Which variation could alter a result or decision? Where is evidence that controls work?",
+    "R&D, manufacturing and quality",
+    "Source, range rationale, response, control, confirmation, residual risk"
+   ],
+   [
+    "Freeze the configuration",
+    "Check specifications, configurations, interpretation logic and documents against inputs. Identify the exact build for evaluation.",
+    "Design baseline",
+    "Control critical material, software and document revisions. Assess open issues, separate development and independent data, and specify when to revisit evidence.",
+    "Can reviewers reproduce the configuration and trace each critical output? Do open issues affect interpretation?",
+    "Design review team",
+    "Configuration, outputs, trace links, open issues, evaluation plan, change triggers"
+   ]
+  ]
+ ],
+ [
+  [
+   "Verification, validation and performance",
+   "What supports each claim, and what remains unproven?",
+   "Controlled version, inputs, risk records, proposed claims and prespecified evaluation plan.",
+   "Verification records, validation records and conclusions by claim",
+   "Record evidence, scope, limitations and residual risk for each claim. Transfer supported wording to release documentation.",
+   "Return failed requirements to design. Revisit needs and controls for use failures. Fill evidence gaps or narrow claims while preserving original analyses."
+  ],
+  [
+   [
+    "Map evidence",
+    "Separate each proposed claim and consider scientific validity, analytical performance, clinical performance and use-related evidence.",
+    "Claim and evidence matrix",
+    "Separate association with clinical status, measurement capability and performance in intended populations. Assign distinct endpoints and comparators to workflow or outcome claims.",
+    "Which sentence does each record support? Has one type of evidence substituted for another?",
+    "Clinical, R&D and regulatory",
+    "Claim, scope, evidence needed, available data, gaps, plan"
+   ],
+   [
+    "Prespecify analysis",
+    "Define comparator, unit, endpoint, acceptance rationale and sample size basis before setting enrollment and analysis rules.",
+    "Evaluation and analysis plan",
+    "Base numbers on precision or test objectives. Check important strata. Address repeats, invalid or missing results, retests and discordance in advance.",
+    "Can every denominator be traced to enrollment? Is the comparator independent and suitable for the claim?",
+    "Statistics and clinical",
+    "Analysis set, endpoint, comparator, size, strata, missingness, acceptance rationale"
+   ],
+   [
+    "Verify design",
+    "Compare controlled outputs against approved inputs. Record expected and observed results, deviations and repeat checks.",
+    "Verification matrix",
+    "Link versions and primary records. Retain initial results, identify other requirements affected by a defect and justify regression coverage.",
+    "Does evidence cover each critical input? Did a fix introduce another failure?",
+    "Verification and quality",
+    "Input ID, version, method, criterion, observation, deviation, recheck"
+   ],
+   [
+    "Validate design",
+    "Check whether intended users can accomplish critical tasks under representative conditions and fulfill intended needs.",
+    "Validation record",
+    "Define task success, observation and assistance rules. Record errors, hesitation, recovery and consequences. Investigate design, interface, instructions or training.",
+    "Can users still misunderstand results or fail a task when specifications are met?",
+    "Human factors and clinical",
+    "Users, setting, tasks, completion, use difficulties, risk response"
+   ],
+   [
+    "Assess claims",
+    "Summarize performance, uncertainty and failure patterns. Support, restrict, defer or withdraw each claim.",
+    "Performance conclusions",
+    "Select measures such as bias and precision, categorical agreement or diagnostic accuracy to match output. Review comparators, limitations, subgroups and version differences.",
+    "Do aggregate results hide risks? Does labeling extend beyond available evidence?",
+    "Clinical, statistics and regulatory",
+    "Claim, estimate or counts, uncertainty, limitations, decision, version"
+   ]
+  ]
+ ],
+ [
+  [
+   "Transfer, release and monitoring",
+   "How will delivery remain consistent, and which evidence survives a change?",
+   "Supported claims, controlled outputs, performance evidence, residual risks and delivery configuration.",
+   "Production and release basis, monitoring plan and change impact records",
+   "Trace production and delivery configurations, assess differences and meet applicable market requirements. Specify scope, monitoring owners and hold criteria.",
+   "Return production issues to transfer, functional changes to design and evidence gaps to evaluation. Reopen definition for changes to intended use."
+  ],
+  [
+   [
+    "Transfer outputs",
+    "Translate design requirements into production, purchasing, inspection and release documents. Identify critical characteristics.",
+    "Transfer matrix",
+    "Map specifications to material requirements, manufacturing records and checks. Confirm people, equipment, suppliers and documents match the transfer version.",
+    "Can the receiving team deliver conforming product using the controlled documents?",
+    "R&D and manufacturing",
+    "Specification, production record, characteristic, check, recipient, gap"
+   ],
+   [
+    "Check consistency",
+    "Compare evaluated and production versions for changes in materials, location, lots, storage and distribution.",
+    "Difference assessment",
+    "Explain what evidence remains applicable. Address within-lot and between-lot variation, stability, supplier changes and processes not fully assessable at final inspection.",
+    "Which differences could alter claims? Does the evidence cover delivery conditions?",
+    "Manufacturing, supply and quality",
+    "Difference, impact, control, evidence, open risk"
+   ],
+   [
+    "Define release scope",
+    "Record design transfer, production release, market access and site activation as separate decisions with named authorities.",
+    "Release scope",
+    "Reconcile versions, labels, training, service and site dependencies. Specify exclusions, hold conditions and authority to resume.",
+    "Which internally approved configurations still lack other release conditions?",
+    "Quality, regulatory and deployment",
+    "Market, configuration, approval basis, restrictions, activation owner, hold criteria"
+   ],
+   [
+    "Monitor performance",
+    "Define events, exposure denominators, frequency and escalation for complaints, failures and drift.",
+    "Monitoring plan",
+    "Trace events to lot, version and site. Separate volume changes from rate changes. Assess potentially serious events individually under applicable requirements.",
+    "Who receives and assesses signals? What warrants an immediate hold or escalation?",
+    "Quality and service",
+    "Event, denominator, source, interval, escalation rationale, owner"
+   ],
+   [
+    "Control changes",
+    "Trace a change through needs, risks, evaluation, production and delivered units to determine what to reopen.",
+    "Change impact record",
+    "Record differences, affected items and justification for reuse. Plan additional verification or validation, regulatory assessment, deployment and effectiveness review.",
+    "Are restrictions, notifications or rollback needed? How will the team confirm effective control?",
+    "Change owner and quality",
+    "Change, affected items, reuse, further evidence, approval, implementation, review"
+   ]
+  ]
+ ]
+]);
+ return rows.map(([header,steps],i)=>{
+  const [title,q,input,out,pass,redo]=header;
+  return {id:['scope','build','assess','deliver'][i],title,q,input,out,pass,redo,steps,i,topics:topics[i],caseId:['brief','engineering','evidence','release'][i]};
+ });
+}
+function reviewSheet(t,phases){
+ const header=t(['项目','版本','评审日期','阶段','任务','工作要求','建议交付物','建议责任方','建议记录字段','评审问题','实际负责人','证据编号或链接','判定依据','实际结果','评审结论','缺口及影响','后续行动','完成期限','复核人','关闭依据'],['Project','Version','Review date','Stage','Task','Work','Deliverable','Suggested lead','Suggested fields','Review question','Owner','Evidence ID or URL','Criteria','Observed result','Decision','Gap and impact','Action','Due date','Reviewer','Closure evidence']);
+ const rows=phases.flatMap(x=>x.steps.map(([task,work,out,method,check,owner,fields])=>['','','',x.title,task,work,out,owner,fields,check,...Array(10).fill('')]));
+ const csv=[header,...rows].map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const name='IVD-'+(phases.length===1?phases[0].id:'workflow')+'-'+t('zh','en')+'.csv';
+ return `<a class="fw-download" download="${name}" href="data:text/csv;charset=utf-8,%EF%BB%BF${encodeURIComponent(csv)}">${phases.length===1?t('下载本阶段评审表','Stage review sheet'):t('下载全流程评审表','Full review sheet')} <span>CSV ↓</span></a>`;
+}
+function fwRow(t,esc,row){
+ const [task,work,out,method,check,owner,fields]=row;
+ return `<details class="fw-row"><summary><strong>${esc(task)}</strong><span>${esc(work)}</span><span class="fw-doc">${esc(out)}</span></summary>
+ <dl>${[[t('如何开展','Method'),method],[t('评审时追问','Review'),check],[t('记录字段','Record fields'),fields],[t('建议责任方','Suggested lead'),owner]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`;
 }
 function projectBar(t,i,reading){
  const flow=projectFlow(t),to=(x,mode)=>'#development/'+(mode?x.caseId:x.id);
@@ -3596,6 +4075,8 @@ return `<div class="rd pd ra wf-detail cl-case"><a class="rd-back" href="#develo
  <h2 class="rvw-further">${t('评审依据与补充分析','Supporting evidence')}</h2>
  ${idx===2?replayEvidence(t,table):''}
  ${sections[idx]()}
+ ${practicePanel(t,esc,idx)}
+ ${handoffExample(t,idx)}
  <nav class="pd-next">${idx?jump(idx-1,true):''}${idx<3?jump(idx+1,false):`<a href="#development/brief">${t('返回立项','Back to scope')} →</a>`}</nav>
  ${rows([card(lookup.get('rapid')),seeEval(lookup.get('rapid'))])}
  <p class="rd-fine">${t('项目、时间表、性能算例和成本均为教学模拟。引用的美国审评资料只说明对应产品和版本，不能作为其他市场的注册要求。','Project, time, performance and cost examples are fictional. US reviews apply to the named products and versions, not other jurisdictions.')}</p></div>`;
@@ -3605,31 +4086,31 @@ function designGuide(db){
  const zh=db===atlasByLanguage.zh,t=(a,b)=>zh?a:b;
  const list=[
  ['needs','Clinical needs TAT VOC',
- '临床需求分析|谁在等待什么结果，延误发生在哪一段？|临床需求记录|访谈检验人员和报告接收者，分别记录当前流程、等待时间和受影响的决策。区分实际记录与访谈估计。|夜班医生希望交班前收到已审核的药敏结果。需求记录分别列出报阳、仪器完成、审核和临床接收时间，先核实耗时最多的环节。|如果仪器提前完成，审核仍要等到次日，临床获益体现在哪里？|bsi uti',
- 'Clinical needs|Who is waiting for a result, and where is the delay?|Clinical needs record|Interview laboratory staff and recipients. Document the workflow, waiting time and affected decision. Distinguish observed timestamps from estimates.|The night team wants a reviewed AST result before handover. Log the positive alert, instrument completion, release and receipt to locate the delay.|If the instrument finishes earlier but review waits until morning, what changes for the user?|bsi uti'],
+ '临床需求分析|当前决策受什么限制，哪些需求有证据支持？|临床需求记录|访谈检验人员和报告接收者，分别记录当前流程、等待时间和受影响的决策。区分实际记录与访谈估计。|夜班医生希望交班前收到已审核的药敏结果。需求记录分别列出报阳、仪器完成、审核和临床接收时间，先核实耗时最多的环节。|如果仪器提前完成，审核仍要等到次日，临床获益体现在哪里？|bsi uti',
+ 'Clinical needs|What constrains the decision, and what evidence supports the need?|Clinical needs record|Interview laboratory staff and recipients. Document the workflow, waiting time and affected decision. Distinguish observed timestamps from estimates.|The night team wants a reviewed AST result before handover. Log the positive alert, instrument completion, release and receipt to locate the delay.|If the instrument finishes earlier but review waits until morning, what changes for the user?|bsi uti'],
  ['definition','Intended use TPP Target product profile',
  '产品定位与预期用途|谁使用产品，测什么，报告到哪一层？|目标产品概况（TPP）|把预期用户、适用人群、标本、场所、检测对象和报告范围写在同一页。把尚未证实的目标与已获证据支持的用途分开。|拟供医院微生物实验室专业人员使用，针对适用范围内的阳性血培养样本，仅报告已验证菌药组合的药敏分类。本例不输出 MIC，不提供用药建议。|如果将分类报告改为定量 MIC 报告，需要重新论证哪些主张？|mdro air',
  'Positioning and intended use|Who uses the product, what is measured and what can be reported?|Target product profile (TPP)|Specify users, population, specimen, setting, analyte and reporting scope together. Separate targets from supported claims.|Proposed for hospital laboratory staff using eligible positive blood culture samples. Report susceptibility categories only for supported organism–drug pairs. No MIC or prescribing advice.|Which claims need new evidence if quantitative MIC is added?|mdro air'],
  ['compare','Benchmarking comparator',
- '竞品与技术分析|产品之间的时效和覆盖范围可比吗？|竞品对照表|为每个数据点记录资料来源、版本、适用市场和口径。按相同起点、终点与可报告范围对齐，缺失项保留为未知。|方案甲公布上机至读数时间，方案乙公布报阳至签发时间。对照表分列这两个区间，暂不据此给出快慢排名。|比较时是否漏掉了待审核和最终无法报告的样本？|rapid automated',
- 'Technology and alternatives|Can turnaround and coverage be compared fairly?|Comparison matrix|Record source, version, market and definition for each figure. Align endpoints and reporting scope. Keep missing values unknown.|One system quotes instrument start to readout, another quotes positive alert to release. Keep these in separate columns and defer ranking.|Are pending and unreportable results visible in the comparison?|rapid automated'],
+ '竞品与技术分析|不同方案如何按同一口径比较价值与成本？|竞品对照表|为每个数据点记录资料来源、版本、适用市场和口径。按相同起点、终点与可报告范围对齐，缺失项保留为未知。|方案甲公布上机至读数时间，方案乙公布报阳至签发时间。对照表分列这两个区间，暂不据此给出快慢排名。|比较时是否漏掉了待审核和最终无法报告的样本？|rapid automated',
+ 'Technology and alternatives|How can value and cost be compared consistently?|Comparison matrix|Record source, version, market and definition for each figure. Align endpoints and reporting scope. Keep missing values unknown.|One system quotes instrument start to readout, another quotes positive alert to release. Keep these in separate columns and defer ranking.|Are pending and unreportable results visible in the comparison?|rapid automated'],
  ['inputs','User requirements URS Design inputs',
- '用户需求与设计输入|怎样把“更快、更清楚”写成可检查的要求？|用户需求与设计输入追溯表|为每项需求写出触发条件、系统行为、可观察的验收条件和证据来源。时效目标需有基线和使用场景支持。|用户需要区分已审核和待审核结果。设计输入 R-01 规定，待审核结果不得进入正式报告。验收时检查界面、导出文件和 LIS 接收记录，三处均不得显示为已签发。R-02 要求缺少接收回执时显示“送达未确认”，不得用仪器完成时间代填。|如果屏幕显示待审核，接口却发送为最终结果，能否通过验收？|panel automated',
+ '用户需求与设计输入|如何将用户需求转为可验证的设计要求？|用户需求与设计输入追溯表|为每项需求写出触发条件、系统行为、可观察的验收条件和证据来源。时效目标需有基线和使用场景支持。|用户需要区分已审核和待审核结果。设计输入 R-01 规定，待审核结果不得进入正式报告。验收时检查界面、导出文件和 LIS 接收记录，三处均不得显示为已签发。R-02 要求缺少接收回执时显示“送达未确认”，不得用仪器完成时间代填。|如果屏幕显示待审核，接口却发送为最终结果，能否通过验收？|panel automated',
  'User needs and design inputs|How do you turn a request into a testable requirement?|User requirements and traceability matrix|Give each need a trigger, system response, observable acceptance criterion and evidence source. Justify time targets against the baseline and use setting.|Users must distinguish pending results from released results. R-01 excludes pending findings from final reports. The screen, export and LIS must all exclude a final status for such findings. R-02 requires unconfirmed delivery when receipt is missing, with no substitution of instrument time.|Does R-01 pass if the screen shows pending but the interface sends final?|panel automated'],
  ['system','Product architecture interfaces LIS',
- '产品架构与接口|仪器、软件和 LIS 分别承担什么责任？|系统边界与接口表|标出试剂与耗材标识、仪器记录、软件判读、人工审核和 LIS 接收的边界。为每个接口指定数据来源、状态和异常处理责任。|仪器提供运行标识和完成时间，软件管理结果版本与审核状态，LIS 返回接收状态。发送失败时保留原记录，并提示尚未送达。|网络恢复后重复收到同一版本的报告，会不会生成两条最终记录？|id automated',
- 'Architecture and interfaces|Which responsibilities belong to the instrument, software and LIS?|System boundary and interface table|Map consumable identifiers, instrument records, software interpretation, user review and LIS receipt. Assign ownership for each status and exception.|The instrument records run ID and completion time. Software owns revision and release status. The LIS acknowledges receipt. Failed delivery preserves the record and remains visible.|Could a retried transmission create duplicate final reports?|id automated'],
+ '产品架构与接口|各组件与使用者的责任边界在哪里？|系统边界与接口表|标出试剂与耗材标识、仪器记录、软件判读、人工审核和 LIS 接收的边界。为每个接口指定数据来源、状态和异常处理责任。|仪器提供运行标识和完成时间，软件管理结果版本与审核状态，LIS 返回接收状态。发送失败时保留原记录，并提示尚未送达。|网络恢复后重复收到同一版本的报告，会不会生成两条最终记录？|id automated',
+ 'Architecture and interfaces|Where do component and user responsibilities meet?|System boundary and interface table|Map consumable identifiers, instrument records, software interpretation, user review and LIS receipt. Assign ownership for each status and exception.|The instrument records run ID and completion time. Software owns revision and release status. The LIS acknowledges receipt. Failed delivery preserves the record and remains visible.|Could a retried transmission create duplicate final reports?|id automated'],
  ['report','Reporting result LIS',
  '结果与报告设计|哪些信息能签发，哪些状态需要解释？|报告样稿与状态表|为每种输出写出用户可见文字、允许的操作和接口含义。把检测状态、审核状态、送达状态分开，保留更正前后的差异。|示例报告显示“暂无法分类｜待审核｜未发送”。分类栏留空并显示原因，MIC 栏不展示。审核完成也不会自动把无法分类转换成有效分类。|仅看到打印件的接收者能否分辨未检测、无法分类和待审核？|gi bsi serology',
  'Results and reporting|Which findings can be released, and which states need explanation?|Report mock-up and status table|Map each output to display text, permitted actions and interface meaning. Separate test, review and delivery status. Preserve correction history.|Example display “No category available · Pending review · Not sent”. Explain the missing category and omit the MIC field. Review alone cannot turn a no-call into a valid category.|Can a printout distinguish untested, unclassified and pending findings?|gi bsi serology'],
  ['risk','Risk management FMEA',
- '风险管理|哪种误读可能影响决策，怎么检查防护是否有效？|风险记录与控制证据|从可预见的使用情境写到事件、潜在伤害、控制措施及验证证据。记录控制后仍然存在的风险和责任人。|旧版本报告被当成最新结果，可能误导临床判断。将替代关系写入报告和接口，核对更正通知是否送达，另列已打印旧报告无法撤回的风险。|更正通知未被接收时，谁能发现并处理？|mdro fungal',
- 'Risk management|Which misinterpretation matters, and how is the control checked?|Risk record and control evidence|Document the use scenario, sequence of events, possible harm, controls and checks. Assign ownership for residual risks.|An obsolete report could mislead a decision. Link the replacement on screen and in the interface, confirm delivery and record the remaining risk from printed copies.|Who can detect and resolve an unacknowledged correction?|mdro fungal'],
+ '风险管理|如何识别可能的伤害并检查控制措施的有效性？|风险记录与控制证据|从可预见的使用情境写到事件、潜在伤害、控制措施及验证证据。记录控制后仍然存在的风险和责任人。|旧版本报告被当成最新结果，可能误导临床判断。将替代关系写入报告和接口，核对更正通知是否送达，另列已打印旧报告无法撤回的风险。|更正通知未被接收时，谁能发现并处理？|mdro fungal',
+ 'Risk management|What harm could occur and how is control effectiveness checked?|Risk record and control evidence|Document the use scenario, sequence of events, possible harm, controls and checks. Assign ownership for residual risks.|An obsolete report could mislead a decision. Link the replacement on screen and in the interface, confirm delivery and record the remaining risk from printed copies.|Who can detect and resolve an unacknowledged correction?|mdro fungal'],
  ['vv','Design verification validation V&V',
  '设计验证与确认|设计输出符合输入吗？用户能否完成预期任务？|验证与确认矩阵|设计验证逐项核对输出与设计输入。设计确认关注预期用户在代表性环境中能否满足使用需求。产品性能声明另与相应评价证据关联。|验证 R-01 时核对待审核记录在界面、导出和 LIS 的状态。验证 R-02 时核对缺失回执的显示。确认时让代表性夜班用户在模拟交班中辨认可用报告，记录误读、迟疑和任务完成情况。|接口状态全部正确，但用户仍把初报当终报，缺少哪方面证据？|rapid panel',
  'Design verification and validation|Do outputs meet inputs? Can users complete the intended task?|Verification and validation matrix|Verification checks outputs against design inputs. Validation examines intended use and user needs in representative settings. Link performance claims to separate evidence.|Verify R-01 by checking pending status on screen, in exports and in the LIS. Verify R-02 with a missing receipt. Validate with representative night staff identifying usable reports at simulated handover. Record confusion and task outcomes.|If every status is correct but users mistake a preliminary report for a final one, which evidence is missing?|rapid panel'],
  ['change','产品生命周期管理 Lifecycle change control PMS',
- '版本与变更管理|规则、数据库或软件更新会影响哪些结论？|变更影响评估表|记录变更来源和受影响的版本，追溯到需求、风险、报告及已有证据。明确复核范围、发布条件与后续监测项目。|判读规则版本更新时，列出受影响的报告字段与适用范围，回查 R-01、R-02 和更正流程。历史报告保留原版本，重新判读需单独记录。|升级后能否解释同一条记录为何得到不同的显示结果？|automated id',
+ '版本与变更管理|哪些变化会影响已交付产品或既有证据？|变更影响评估表|记录变更来源和受影响的版本，追溯到需求、风险、报告及已有证据。明确复核范围、发布条件与后续监测项目。|判读规则版本更新时，列出受影响的报告字段与适用范围，回查 R-01、R-02 和更正流程。历史报告保留原版本，重新判读需单独记录。|升级后能否解释同一条记录为何得到不同的显示结果？|automated id',
  'Version and change control|Which conclusions could change after an update?|Change impact assessment|Trace affected versions to requirements, risks, reports and evidence. Define review scope, release conditions and monitoring.|After a rules update, list affected report fields and scope, revisit R-01, R-02 and corrections, and retain original versions. Record any reinterpretation separately.|Can a reviewer explain why a record looks different after the update?|automated id']
  ].map(([id,aliases,cn,en],i)=>{const [title,q,out,how,example,check,links]=(zh?cn:en).split('|');return {id,aliases,title,q,out,how,example,check,links:links.split(' '),i}});
  const rapid=db.development.find(x=>x.id==='rapid');
@@ -3659,9 +4140,10 @@ function designGuide(db){
  const tree=()=>[
  {url:url(''),label:tabs[0][1],children:flow.map(x=>({url:url(x.id),label:x.title}))},
  {url:url('topics'),label:tabs[1][1],children:list.map(x=>({url:url(x.id),label:x.title}))},
- {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:y.title}))}:{})}))}];
- const minutes=designReviews(t),practice=designPractice(t),answers=topicReview(t);
- const search=[...flow.map(x=>({...x,practice:practice[x.i],aliases:'研发流程 workflow 交付物示例 '+['U-01 F-01','U-01 R-03 D-17 V-17','E-01 V-17','CR-04'][x.i]+' '+x.a+' '+x.b})),...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+['D-17 R-03','E-01 RAPIDS-GN V-17','CR-04 SITE-01'][i]+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST F-01 U-01 R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
+ {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:astCasePages(t)[y.i][1]}))}:{})}))}];
+ const minutes=designReviews(t),answers=topicReview(t);
+ const search=[...flow.map(x=>({...x,aliases:'研发流程 workflow 评审表 '+x.steps.flat().join(' ')}))
+,...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+['D-17 R-03','E-01 RAPIDS-GN V-17','CR-04 SITE-01'][i]+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST F-01 U-01 R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
  return {list,cases,spec,tabs,url,tree,search};
 }
 
@@ -3690,7 +4172,7 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  }
  const {list,spec,tabs,url}=guide;
  const stage=id=>list.find(x=>x.id===id);
- const note=t('以下为研发评审示例。实际交付物、适用标准和验收要求随产品与目标市场确定。','Illustrative design reviews. Deliverables, standards and acceptance criteria depend on the device and market.');
+ const note=t('阶段划分用于组织研发工作。各项评审可以并行或反复开展，具体交付和批准要求取决于产品范围、风险、目标市场及适用的质量体系。','These stages organize project work. Reviews may overlap and recur. Tailor deliverables and approvals to scope, risk, target markets and the applicable quality system.');
  const navBar=key=>`<nav class="pd-tabs" aria-label="${name}">${tabs.map(([id,title])=>`<a href="${url(id)}"${id===key?' aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
  const section=(title,txt)=>`<section class="pd-section"><h2>${esc(title)}</h2><p>${esc(txt)}</p></section>`;
  const example=(heading,txt,route,label)=>`<section class="pd-sample"><h2>${esc(heading)}</h2><p>${esc(txt)}</p><a href="${route}">${esc(label)} →</a></section>`;
@@ -3701,6 +4183,8 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const examplesByStage=x=>rows(links(x).map(card));
  const seeEval=(x)=>bookRow('#evaluation/'+x.id,t('性能评价','Performance evaluation'),esc(x.title));
  const source=`<details class="rd-refs"><summary>${t('延伸阅读','Further reading')}</summary>
+ <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32017R0746" target="_blank" rel="noopener noreferrer">EU IVDR · ${t('第 56 条及附录 XIII，性能评价','Article 56 and Annex XIII, performance evaluation')} ↗</a>
+ <a href="https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr" target="_blank" rel="noopener noreferrer">FDA · Quality Management System Regulation ↗</a>
  <a href="https://www.fda.gov/media/116762/download" target="_blank" rel="noopener noreferrer">FDA · Design Controls ${t('（历史培训资料）','(historical training)')} ↗</a>
  <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices" target="_blank" rel="noopener noreferrer">FDA · Applying Human Factors and Usability Engineering to Medical Devices ↗</a>
  <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions" target="_blank" rel="noopener noreferrer">FDA · Content of Premarket Submissions for Device Software Functions ↗</a>
@@ -3717,57 +4201,71 @@ function productDevelopment({esc,byId,main,listen,chipLinks,pageHead,href}){
  const listOf=items=>items.map(k=>step(stage(k))).join('');
  const relatedTopics=(keys)=>`<div class="catalog-list">${listOf(keys)}</div>`;
 function flowIndex(){
-  const ask=t(['只提速，能赶上交班吗？','旧报告为何重新生效？','时效改善达到目标了吗？','两家医院能同时上线吗？'],['Can speed alone meet handover?','Why did an old report return?','Was the timing target met?','Can both sites go live?']);
-  const q=t(['谁在等待什么结果？','哪一版可以进入评价？','证据支持哪些声明？','哪些配置可以发布？'],['Who needs which result?','Which version is ready to evaluate?','Which claims are supported?','Which configurations can ship?']);
-  return `<div class="cl-map">
-  <div class="cl-labels" aria-hidden="true"><span>${t('研发阶段','Stage')}</span><span>${t('关键问题与交付物','Decision and deliverables')}</span><span>${t('快速药敏案例','Rapid AST case')}</span></div>
-  ${flow.map(x=>`<div class="cl-stage"><a href="${url(x.id)}"><strong>${x.title}</strong><span>${q[x.i]}<small>${x.docs}</small></span></a><a href="${url(x.caseId)}"><small>${t('快速药敏案例','Rapid AST case')}</small>${ask[x.i]}<b aria-hidden="true">›</b></a></div>`).join('')}</div>
-  <div class="index-category-groups kb-groups">${bookGroup(t('贯穿全程的工作','Throughout development'),listOf(['risk','change']),2)}</div>
-  <p class="rd-fine">${t('从立项开始记录风险和变更。设计、评价和交付可以并行，证据不够时回到受影响的环节。','Track risks and changes from project start. Work may overlap. Revisit affected decisions when evidence changes.')}</p>`;
+ const goal=t(['确定临床价值、使用边界与首版目标。','比较路线，将需求落实为可验收的设计。','分别审查设计要求、用户需求与性能声明。','确认能否稳定交付，确定变更后重审范围。'],['Define clinical value, intended use and targets.','Select an approach and specify a testable design.','Assess requirements, user needs and performance claims separately.','Review delivery readiness and the impact of changes.']);
+ return `<div class="fw-header"><h2>${t('从需求到持续交付','From need to ongoing delivery')}</h2>${reviewSheet(t,flow)}</div>
+ <div class="fw-list">
+ <div class="fw-head" aria-hidden="true"><span>${t('研发阶段','Stage')}</span><span>${t('核心任务','Key work')}</span><span>${t('交付给下一阶段','Handoff')}</span></div>
+ ${flow.map(x=>`<a class="fw-index-row" href="${url(x.id)}"><strong>${esc(x.title)}</strong><span>${goal[x.i]}</span><span class="fw-doc">${esc(x.out)}</span></a>`).join('')}</div>
+ <details class="rvw-method fw-fit"><summary>${t('如何根据项目范围裁剪流程？','How should the workflow be adapted?')}</summary><div><dl>
+ ${t([
+ ['先定边界','列出产品直接负责的测量、处理和输出，再列依赖的外部条件。对每项任务标明适用、不适用或待确认，并记录理由。'],
+ ['按输出选证据','定性输出关注分类依据、不确定结果和错误方向。定量输出关注偏倚、精密度和可报告范围。多项输出还要明确单项与整体结论的关系。'],
+ ['按风险定深度','先审查失效后果、控制措施与证据缺口。优先处理可能改变预期用途、临床决策或技术路线的风险。'],
+ ['按变更定起点','新项目从需求出发。已有产品先比较变更前后差异，回到最早受影响的环节，逐项说明哪些证据仍能复用。']
+ ],[
+ ['Scope','List measurements, processing and outputs under product control, then external dependencies. Mark each task applicable, inapplicable or unresolved and record the rationale.'],
+ ['Output','For qualitative outputs examine category rules, uncertainty and error direction. For quantitative outputs consider bias, precision and reportable range. Relate component results to combined conclusions.'],
+ ['Risk','Review consequences, controls and evidence gaps. Prioritize failures that could change intended use, clinical decisions or technical direction.'],
+ ['Changes','Start new products with needs. For revisions, map differences back to the earliest affected decision and justify reuse of evidence individually.']
+ ]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div></details>
+ <div class="index-category-groups kb-groups">${bookGroup(t('贯穿全程的工作','Throughout development'),listOf(['risk','change']),2)}</div>`;
  }
  function index(id=''){
   const library=id==='cases',topics=id==='topics';
-  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('选择阶段查看推进条件和交付物，或跟随同一个快速药敏项目做四次评审。','Select a stage for its decision criteria and deliverables, or follow one rapid AST project through four reviews.');
-  const body=library?`<div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:topics?`<div class="index-category-groups kb-groups">${topicSets.map(([label,keys])=>bookGroup(label,listOf(keys),keys.length)).join('')}</div>`:flowIndex();
+  const text=library?t('查阅各类产品的设计输入、验收条件与性能评价。','Explore design inputs, acceptance criteria and performance by product.'):topics?t('按当前任务查找交付物示例，进入专题可查看它在哪些阶段使用。','Find a deliverable by task, then check which stages use it.'):t('体外诊断产品研发分为四个阶段。选择阶段查看任务、评审依据和交付要求。','Explore four stages of IVD development. Select a stage for tasks, review criteria and deliverables.');
+  const body=library?`<details class="rvw-method fw-fit"><summary>${t('完整项目 · 快速药敏','Full case · Rapid AST')}</summary>${rows(flow.map(x=>bookRow(url(x.caseId),astCasePages(t)[x.i][1],esc(designReviews(t)[x.i].name))))}</details><div class="index-category-groups kb-groups">${[t('临床场景','Clinical settings'),t('平台与判读','Systems and interpretation')].map((title,i)=>{const cases=briefs.filter(x=>x.group===i);return bookGroup(title,cases.map(card).join(''),cases.length)}).join('')}</div>`:topics?`<div class="index-category-groups kb-groups">${topicSets.map(([label,keys])=>bookGroup(label,listOf(keys),keys.length)).join('')}</div>`:flowIndex();
   return `<div class="rd pd wf-index">${pageHead(name,text)}${navBar(id)}${body}
   ${library?rows([bookRow('#evaluation',t('性能评价','Performance evaluation'),t('对比依据与统计口径','Comparators and denominators')),bookRow('#development/agreement',calc,'PPA · NPA · OPA · 95% CI')]):''}
   <p class="rd-fine">${note}</p>${source}</div>`;
  }
- function phase(x){
+function phase(x){
   const prev=flow[x.i-1],next=flow[x.i+1];
-  const backTo=[
-    [['needs',t('重查临床需求','Revisit the need')],['compare',t('比较替代方案','Compare alternatives')]],
-    [['scope',t('调整首版范围','Revise scope')],['system',t('检查系统接口','Check interfaces')]],
-    [['scope',t('重查预期用途','Review intended use')],['build',t('回到设计','Revisit design')]],
-    [['build',t('评估设计变更','Assess design changes')],['assess',t('重审受影响的证据','Review affected evidence')]]
-  ][x.i];
-return `<div class="rd pd ra wf-detail cl-phase"><a class="rd-back" href="#development">← ${workflowLabel}</a>
-   ${projectBar(t,x.i,false)}${pageHead(x.q)}
-   <div class="cl-handoff"><strong>${t('本阶段交付','Handoff')}</strong><span>${x.out}</span></div>
+  const stageNames=t(['立项定义','设计开发','验证评价','转产与监测'],['Definition','Design','Evaluation','Lifecycle']);
+  return `<div class="rd pd ra wf-detail cl-phase fw-phase">
+   <a class="rd-back" href="#development">← ${workflowLabel}</a>
+   <nav class="ra-tabs" aria-label="${workflowLabel}">${flow.map(p=>`<a href="${url(p.id)}"${x.id===p.id?' aria-current="step"':''}>${stageNames[p.i]}</a>`).join('')}</nav>
+   ${pageHead(x.title,x.q)}
+   <div class="fw-io"><div><strong>${t('开始前准备','Inputs')}</strong>${esc(x.input)}</div><div><strong>${t('阶段交付','Handoff')}</strong>${esc(x.out)}</div></div>
+   <div class="fw-header"><h2>${t('工作分解','Work breakdown')}</h2>${reviewSheet(t,[x])}</div>
+   <p class="fw-hint">${t('展开任务，查看具体做法、评审问题、记录字段和建议责任方。','Expand a task for methods, review questions, record fields and suggested leads.')}</p>
+   <div class="fw-list"><div class="fw-head" aria-hidden="true"><span>${t('任务','Task')}</span><span>${t('工作要求','Work')}</span><span>${t('形成的记录','Record')}</span></div>
+    ${x.steps.map(row=>fwRow(t,esc,row)).join('')}</div>
    <div class="cl-check">
-    <section><h2>${t('继续推进','Proceed')}</h2><p>${x.pass}</p></section>
-    <section><h2>${t('需要回查','Revisit')}</h2><p>${x.redo}</p><div class="wf-recheck">${backTo.map(([key,l])=>`<a href="${url(key)}">${l} →</a>`).join('')}</div></section>
+    <section><h2>${t('可以推进','Proceed')}</h2><p>${esc(x.pass)}</p></section>
+    <section><h2>${t('需要回查','Revisit')}</h2><p>${esc(x.redo)}</p></section>
    </div>
-   <details class="rvw-method"><summary>${t('工作步骤','Tasks')} · ${x.a} → ${x.b}</summary><div>
-    <div class="wf-input"><span>${t('起点','Start')}</span>${x.input}</div>
-    ${section(x.a,x.workA)}${section(x.b,x.workB)}
-    <p class="rvw-last">${x.docs}</p></div></details>
-   ${practicePanel(t,esc,x.i)}
-   ${handoffExample(t,x.i)}
-   ${rows([bookRow(url(x.caseId),t('快速药敏 · 评审练习','Rapid AST · Review exercise'),esc(designReviews(t)[x.i].name)),...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品查看评价依据','Comparators by product'))]:[])])}
-   <nav class="pd-next">${prev?stageLink(prev,'← '+prev.title):''}${next?stageLink(next,t('下一阶段','Next')+' · '+next.title+' →'):stageLink(flow[0],t('新需求回到立项','Reassess a new need')+' →')}</nav>
+   <nav class="pd-next">${prev?stageLink(prev,'← '+prev.title):''}${next?stageLink(next,t('下一阶段','Next')+' · '+next.title+' →'):stageLink(flow[0],t('需求变化时回到立项','Revisit changed needs')+' →')}</nav>
    <details class="profile-disclosure ra-extra"><summary><span>${t('本阶段参考专题','Related topics')}</span></summary>${relatedTopics(x.topics)}</details>
+   ${rows([...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品类型查询评价依据','Comparators by product'))]:[]),bookRow(url('cases'),t('产品案例','Cases'),t('按临床场景或技术平台查阅','Browse by setting or technology'))])}
    ${source}<p class="rd-fine">${note}</p></div>`;
  }
  function lesson(x){
   const uses=flow.filter(p=>p.topics.includes(x.id));
   const first=uses[0];
+  const taskByTopic={needs:[0,0],definition:[0,2],compare:[0,3],inputs:[1,1],system:[1,2],report:[1,2],risk:[1,3],vv:[2,2],change:[3,4]};
+  const [i,j]=taskByTopic[x.id],row=flow[i].steps[j];
+  const extra=t({report:['按结果状态明确显示内容、允许操作和后续责任。将输出边界与证据、权限和变更记录对应。','每个输出状态是否能让用户区分有效性、完成程度与适用限制？','结果状态、适用条件、显示文字、限制、允许操作、通知责任'],risk:['沿着危险、事件序列、危险情况和伤害追溯，分别评估风险控制是否落实、是否有效及是否引入新风险。','控制后仍可能发生何种伤害？剩余风险的判断依据是什么？','危险、事件序列、危险情况、伤害、初始风险、控制、有效性、剩余风险'],vv:['把用户需要、设计输入、设计输出和证据逐项关联。设计验证核查输入是否满足，设计确认核查预期用途与用户需求是否满足。','是否存在满足规格但用户仍无法正确使用的情形？','用户需求、输入、输出、验证记录、确认记录、偏差、状态']},{report:['Map each state to visible content, permitted actions and responsibility. Link outputs to evidence, permissions and revision history.','Can users distinguish validity, completeness and limitations for each state?','State, conditions, wording, limits, allowed actions, notification owner'],risk:['Trace hazards through events and hazardous situations to harm. Check implementation, effectiveness and any new risks.','Which harms remain possible? What supports the residual risk judgment?','Hazard, events, situation, harm, initial risk, control, effectiveness, residual risk'],vv:['Trace needs to inputs, outputs and evidence. Verify inputs are met and validate user needs and intended use.','Could a conforming design still fail in intended use?','Need, input, output, verification, validation, deviation, status']})[x.id]||row.slice(3,6).map((v,k)=>k===2?row[6]:v);
   return `<div class="rd rd-article pd"><a class="rd-back" href="#development/topics">← ${libraryLabel}</a>${pageHead(x.title,x.q)}
    <nav class="wf-used"><span>${t('适用阶段','Used in')}</span>${uses.map(p=>stageLink(p)).join('')}</nav>
-   ${section(t('需要明确的事项','Decisions to document'),x.how)}
+   ${section(t('工作方法','Method'),extra[0])}
+   ${section(t('交付物','Deliverable')+' · '+x.out,extra[2])}
+   ${section(t('评审要点','Review'),extra[1])}
+   <details class="rvw-answer"><summary>${t('补充说明','Further considerations')}</summary><p>${esc(x.how)}</p></details>
+   <details class="rvw-answer"><summary>${t('应用练习 · ','Practice · ')}${x.out}</summary><div class="fw-exercise">
    ${example(t('交付物示例 · ','Example · ')+x.out,x.example,url(x.id==='change'?'release':x.id==='risk'?'engineering':first.caseId),t('查看快速药敏案例','View rapid AST case'))}
    ${section(t('评审问题','Review question'),x.check)}
    <details class="rvw-answer"><summary>${t('查看判断依据','View review rationale')}</summary><p>${esc(topicReview(t)[x.id])}</p></details>
+   </div></details>
    <h2>${t('相关产品案例','Related cases')}</h2>${examplesByStage(x)}
    <p class="rd-fine">${note}</p>${source}</div>`;
  }
