@@ -2728,6 +2728,74 @@ body:has(#dialog[open] .peer-picker){overflow:hidden}
 .cl-case .rvw-choices{gap:7px}
 }
 @media(max-width:385px){.cl-nav:lang(en) .ra-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-stage>a:last-child{grid-template-columns:1fr auto}.cl-stage>a:last-child small{grid-column:1/-1}}
+/* Review figures and paired results */
+.main .va-figure{margin:0 0 12px;padding:16px 20px;background:var(--surface);border-radius:11px;font-variant-numeric:tabular-nums}
+.va-figure figcaption{color:var(--ink);font-size:1rem;font-weight:660;line-height:1.55}
+.va-bars{margin:12px 0;display:grid;gap:9px}
+.va-line{display:grid;grid-template-columns:minmax(9em,21%) 1fr minmax(6em,auto);align-items:center;gap:12px;font-size:.92rem;line-height:1.5}
+.va-line strong{font-weight:620;text-align:right;white-space:nowrap}
+.va-track{display:block;height:10px;border-radius:2px;background:var(--line);position:relative}
+.va-track i{display:block;height:100%;border-radius:2px;background:var(--action)}
+.va-track b{position:absolute;height:18px;border-left:2px solid var(--ink);top:-4px}
+[data-design-review="3"] .va-line:nth-child(odd) i,[data-design-review="2"] .va-line:first-child i{background:var(--muted)}
+[data-design-review="3"] .va-line:nth-child(3){border-top:1px solid var(--line);padding-top:10px}
+.va-key,.va-equation,.main .va-figure p{font-size:.905rem;line-height:1.65}
+.va-equation{padding-top:9px;border-top:1px solid var(--line);font-weight:620}
+.main .rvw .va-figure p{color:var(--muted);margin:6px 0 0;font-size:.89rem;line-height:1.65}
+.va-split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:.88rem;margin:12px 0 8px}
+.va-split div{background:var(--paper);padding:6px 12px;border-radius:6px}
+.va-split strong{display:inline-block;margin-right:8px;font-size:1.04rem}
+.main .va-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:0;margin:13px 0;list-style:none}
+.main .va-path li{position:relative;display:grid;align-content:start;gap:1px;margin:0;padding:10px 12px;background:var(--paper);border-radius:7px;font-size:.89rem;line-height:1.55}
+.va-path time{color:var(--action);font-weight:650}
+.va-path span{color:var(--muted)}
+.va-path li:not(:last-child):after{content:"→";position:absolute;right:-26px;width:26px;top:calc(50% - .8em);color:var(--muted);text-align:center}
+.va-fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.va-fork div{border-inline-start:3px solid var(--muted);padding-inline-start:12px;font-size:.91rem;line-height:1.6}
+.va-fork div+div{border-color:var(--action)}
+.va-fork strong{display:block}
+.va-note{background:var(--surface);margin-top:10px;padding:12px 15px;border-radius:7px}
+.main .rvw .va-note p{font-size:.94rem;margin-top:6px}
+.va-presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.va-presets button{background:var(--paper);border:1px solid var(--strong-line);border-radius:8px;font-size:.9rem;color:var(--ink);padding:8px 13px;min-height:40px;cursor:pointer}
+.va-presets button[aria-pressed=true],.va-presets button:hover{background:var(--selection);color:var(--action);border-color:var(--action)}
+.main .va-matrix table{display:table;border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;font-size:.9rem;color:var(--ink)}
+.main .va-matrix caption{text-align:left;color:var(--muted);font-size:.87rem;padding:0 0 8px}
+.main .va-matrix :is(th,td){padding:6px 8px;border:1px solid var(--line);text-align:center;vertical-align:middle;line-height:1.45}
+.main .va-matrix th{font-weight:640;background:var(--surface)}
+.va-matrix label{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:.82rem;font-weight:600}
+.va-matrix td[data-va-code="CA"]{background:var(--selection)}
+.va-matrix td[data-va-code="CA"] label{color:var(--action)}
+.main .va-matrix input{width:100%;max-width:8em;min-width:0;min-height:36px;padding:4px;text-align:center;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--strong-line);border-radius:6px;font-variant-numeric:tabular-nums}
+.va-matrix input:focus-visible{outline:2px solid var(--action);outline-offset:1px}
+.va-rates{margin:12px 0;font-variant-numeric:tabular-nums}
+.va-rates div{display:grid;grid-template-columns:3.4em 1.1fr 1fr 1.15fr;align-items:baseline;gap:3px 8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.91rem;line-height:1.55}
+.va-rates b{color:var(--action);font-weight:630}
+.va-rates small{font-size:.86rem;color:var(--muted)}
+.main .cl-eval :is(.va-matrix,.va-balance) p{font-size:.93rem;line-height:1.75;margin:10px 0}
+.va-account>div{display:grid;grid-template-columns:minmax(7em,26%) 1fr;gap:5px 12px;line-height:1.65;border-top:1px solid var(--line);padding:11px 0;font-size:.94rem}
+.va-account dt{font-weight:630}
+.va-account dd{margin:0}
+.va-account strong{display:block;color:var(--action);font-variant-numeric:tabular-nums}
+@media(max-width:845px){
+.va-rates div{grid-template-columns:3.5em 1fr}
+.va-rates div :is(b,small){grid-column:2}
+.main .va-path{grid-template-columns:minmax(0,1fr);gap:16px}
+.main .va-path li{grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 10px}
+.va-path span{grid-column:2}
+.va-path li:not(:last-child):after{content:"↓";left:18px;top:auto;bottom:-16px;line-height:16px}
+}
+@media(max-width:650px){
+.main .va-figure{padding:12px}
+.va-line{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;font-size:.88rem}
+.va-track{grid-area:2 / 1 / 3 / -1;height:7px}
+.va-track b{height:13px;top:-3px}
+.va-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.va-fork,.va-account>div{grid-template-columns:1fr}
+.main .va-matrix :is(th,td){padding:4px 2px;font-size:.8rem}
+.main .va-matrix input{padding:2px;font-size:1rem}
+.va-presets button{padding:6px 9px;font-size:.83rem}
+}
 </style>
 </head>
 <body>
@@ -2990,9 +3058,9 @@ function designReviews(t){
  context:'B1.0 在指定接口配置下通过 V-17 的四种回放。团队随后用立项时的 100 个事件回放新流程。结果按患者事件配对，交班前收到当前有效完整报告才算成功。这里的时效数据与下文 200 项分类结果属于不同分析。',
  caption:'流程回放 E-01 · 同一批事件的新旧状态',
  rows:['原流程|新流程及时|新流程未证实及时',
- '及时 35 例|30 例仍及时|5 例失去原有优势',
+ '及时 35 例|30 例仍及时|5 例未证实及时',
  '未证实及时 65 例|20 例新增及时|45 例仍未证实及时',
- '合计 100 例|50 例|50 例中 34 例超时、8 例无回执、8 例未签发'],
+ '合计 100 例|50 例|未证实及时的 50 例中，34 例超时、8 例无回执、8 例未签发'],
  question:'这批记录能支持哪项评审结论？',
  options:['模拟净增 15 例，目标未达','新增 20 例，可以宣称改善 20 个百分点','V-17 通过，临床确认同步完成'],best:0,
  feedback:['20 例改善、5 例退步，净增 15 例。50/100 仍低于预设的 60%。这批记录曾用于立项与方案选择，只支持探索性的流程估计。','漏掉了由及时变为未证实及时的 5 例。用配对结果分别报告改善与退步，并核查这 5 例是否集中于同一班次或站点。','V-17 只覆盖给定配置中的版本行为。真实用户是否识别更正、是否及时收到报告，需要各自独立的使用和临床证据。'],
@@ -3003,7 +3071,7 @@ function designReviews(t){
  {
  name:'同一套系统，两家医院能一起上线吗？',tags:'转产 现场验收 成本 试点 发布决策 回退 变更 站点差异',
  context:'项目组拆开查看 E-01 的 100 个事件。两家医院共享 B1.0，院内接口配置不同。A 使用已完成 V-17 的配置，B 新增了消息转换层。以下仅讨论下一步试点，不推定已取得市场准入。',
- caption:'现场评审 L-01 · 按站点复核相同口径',
+ caption:'现场评审 SITE-01 · 按站点复核相同口径',
  rows:['站点|原流程 → 新流程|影响交付的证据',
  'A · 60 例|25 → 40 例及时|新流程为 66.7%。接口版本与已复核配置一致，仍需独立现场确认。',
  'B · 40 例|10 → 10 例及时|新流程为 25%。8 例回执缺失全部来自 B，新转换层尚未纳入 V-17。',
@@ -3044,7 +3112,7 @@ function designReviews(t){
  name:'Does passing the fix demonstrate the clinical time target?',tags:'V-17 validation verification paired evidence TAT',
  context:'B1.0 passed all four V-17 replays on the specified interface. The team reused the original 100 episodes. Only confirmed receipt of a complete current report by handover qualifies. This analysis is separate from the 200 classifications below.',
  caption:'E-01 · Paired episode replay',
- rows:['Baseline|Now on time|Now unconfirmed or late','35 on time|30 maintained|5 no longer on time','65 unconfirmed or late|20 gained|45 still unconfirmed or late','Total 100|50|34 late, 8 missing receipts, 8 unreleased'],
+ rows:['Baseline|Now on time|Now unconfirmed or late','35 on time|30 maintained|5 no longer confirmed on time','65 unconfirmed or late|20 gained|45 still unconfirmed or late','Total 100|50|34 late, 8 missing receipts, 8 unreleased'],
  question:'What do these records support?',
  options:['Net gain of 15 in replay. Target missed.','Claim 20 percentage points of improvement','V-17 also completes clinical validation'],best:0,
  feedback:['Twenty gains minus five losses gives 15. The 50% result falls below 60%. Reused planning data support only an exploratory estimate.','Count the five losses as well. Review whether they cluster by shift or site.','V-17 concerns version control in one configuration. Report recognition and delivery each need separate evidence.'],
@@ -3055,7 +3123,7 @@ function designReviews(t){
  {
  name:'Can both hospitals launch together?',tags:'site acceptance deployment cost transfer rollback',
  context:'Split the 100 E-01 episodes by hospital. Both use B1.0. Site A matches the V-17 interface. Site B added a message converter. This exercise considers further assessment only and assumes no market authorization.',
- caption:'L-01 · Comparable site summaries',
+ caption:'SITE-01 · Site comparison',
  rows:['Site|Baseline → new|Readiness evidence','A · 60 episodes|25 → 40 on time|66.7%. Configuration matches V-17. Independent site validation remains open.','B · 40 episodes|10 → 10 on time|25%. All eight missing receipts are at B. The new converter was outside V-17.','Combined · 100|35 → 50 on time|All 15 net gains come from A. The pooled result does not demonstrate gains at both sites.'],
  question:'Which work can proceed?',
  options:['Release both sites','Plan controlled confirmation at A and hold B','Exclude B and declare success'],best:1,
@@ -3068,29 +3136,142 @@ function designReviews(t){
 }
 
 function reviewFacts(t,i){
- const facts=t([
- [['交班前收到完整报告','35 / 100 例'],['仅等待药敏','15 例'],['07:00 前送达目标','60 / 100 例']],
- [['06:38 · 鉴定更正','I1 → I2'],['06:44 · 接收端已确认','报告 V2'],['06:46 · V1 回执迟到','接收端回退至 V1']],
- [['原流程及时送达','35 / 100 例'],['新流程及时送达','50 / 100 例'],['预设时效目标','60 / 100 例']],
- [['A 院 · 60 例','25 → 40 例及时'],['B 院 · 40 例','10 → 10 例及时'],['B 院 · 未收到回执','8 例']]
+ const fig=(title,body,note)=>`<figure class="va-figure"><figcaption>${title}</figcaption>${body}<p>${note}</p></figure>`;
+ const bars=(rows,goal=false)=>`<div class="va-bars">${rows.map(([label,n,total,display],j)=>`<div class="va-line"><span>${label}</span><span class="va-track" aria-hidden="true"><i style="width:${100*n/total}%"></i>${goal?'<b style="left:60%"></b>':''}</span><strong>${display||n+' / '+total}</strong></div>`).join('')}</div>`;
+ if(i===0)return fig(t('交班前的报告缺口 · 100 个夜班事件','Before the 07:00 handover · 100 night episodes'),
+  bars([[t('已确认送达','Confirmed on time'),35,100],[t('仅等待药敏','Waiting only for AST'),15,100],[t('鉴定或审核延迟','ID or review late'),28,100],[t('关键结果不全','Incomplete results'),14,100],[t('缺少回执','Receipt missing'),8,100]])+
+  `<div class="va-equation">${t('目标为 60 例，还差 25 例。仅等待药敏的有 15 例。','Target of 60 leaves a gap of 25. Only 15 episodes waited solely for AST.')}</div>`,
+  t('两院按首个限制因素互斥归类。只改变读数时间，其他环节保持原状。未收到回执的事件仍保留在分母中。','Each episode is counted once by its first constraint across both sites. Only readout time changes. Keep missing receipts in the denominator.'));
+ if(i===1)return fig(t('D-17 · 同一事件的报告版本与回执','D-17 · Report revisions and receipts for one episode'),
+  `<ol class="va-path">${t([['06:35','V1 签发','关联鉴定 I1'],['06:38','鉴定改为 I2','V1 待复核'],['06:44','V2 签发并确认','关联鉴定 I2'],['06:46','旧回执到达','回执指向 V1']],[['06:35','V1 released','Linked to ID I1'],['06:38','ID changed to I2','Review V1'],['06:44','V2 acknowledged','Linked to ID I2'],['06:46','Late receipt','Refers to V1']]).map(([time,what,why])=>`<li><time>${time}</time><strong>${what}</strong><span>${why}</span></li>`).join('')}</ol>
+  <div class="va-fork"><div><strong>${t('预期行为','Expected')}</strong>${t('补记 V1 的送达状态，当前报告仍为 V2。','Record receipt for V1. V2 stays current.')}</div><div><strong>${t('实际偏差','Observed')}</strong>${t('仪器仍显示 V2，接收端却重新显示 V1。','The device shows V2 but the receiver reverts to V1.')}</div></div>`,
+  t('B0.9 在断网恢复时出现偏差。回执说明哪一版曾送达，当前有效版本由审核和替代关系决定。','B0.9 failed on reconnection. Receipts identify a delivery. Authorization and supersession determine the current version.'));
+ if(i===2)return fig(t('E-01 · 同一批 100 个事件的配对回放','E-01 · Paired replay of the original 100 episodes'),
+  bars([[t('原流程及时','Baseline on time'),35,100],[t('新流程及时','New workflow on time'),50,100]],true)+
+  `<div class="va-key">${t('竖线为模拟目标 60%。原来的 35 例中有 30 例仍及时，5 例退步，另有 20 例改善。','Vertical line marks the 60% target. Of 35 baseline successes, 30 held and five were lost. Twenty other episodes improved.')}</div>
+  <div class="va-split">${[[50,t('及时','On time')],[34,t('超时','Late')],[8,t('无回执','No receipt')],[8,t('未签发','Unreleased')]].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('')}</div>`,
+  t('新流程按以上四种互斥状态计数。V-17 复核的是指定接口的版本处理。下方 200 项菌药分类另计。','The four new workflow outcomes are mutually exclusive. V-17 checks revision handling on one configuration. The 200 classification pairs below form a separate analysis.'));
+ return fig(t('站点比较 · 交班前确认送达的比例','Site comparison · Confirmed receipt before handover'),
+  bars([[t('A 院 · 原流程','A · Baseline'),25,60,'25/60 · 41.7%'],[t('A 院 · 新流程','A · New'),40,60,'40/60 · 66.7%'],[t('B 院 · 原流程','B · Baseline'),10,40,'10/40 · 25.0%'],[t('B 院 · 新流程','B · New'),10,40,'10/40 · 25.0%']])+
+  `<div class="va-equation">${t('合并结果按事件数计算，原流程 35/100，新流程 50/100。','Pool episode counts across sites. Baseline 35/100, new workflow 50/100.')}</div>`,
+  t('两院共用 B1.0。A 院接口已通过 V-17，B 院新增的转换层尚未复核。新流程的 8 例缺回执都来自 B 院。','Both sites use B1.0. V-17 covered A. The new converter at B remains unverified. All eight missing receipts in the new workflow came from B.'));
+}
+function reviewBridge(t,i){
+ const text=t([
+ ['立项推算能支持多少例？','即使 15 例全部赶上交班，确认及时的也只有 35 + 15 = 50 例。缺回执的 8 例即使全部及时，也只有 58 例。要评估能否达到 60 例，还需调查鉴定和审核环节的可改善时间。','下一步把“及时送达”写成 U-01。明确哪一版算有效报告、谁确认接收、用哪个时间戳。'],
+ ['怎样证明 D-17 已经关闭？','按事件标识把鉴定、审核报告、被替代版本和回执关联起来。对照接收端快照核查当前版本。只看仪器日志，无法发现这次回退。','R-03 是验收要求，D-17 是偏差，V-17 是 B1.0 指定配置的复核记录。三者要能互相追溯。'],
+ ['两次都是 50 例，能否归因于仪器提速？','F-01 假设仅提速就能挽回全部 15 例。E-01 回放得到 30 + 20 = 50 例，净增 20 − 5 = 15 例。没有事件逐条对应表，无法判断这 20 例改善来自哪些原始限制因素。','立项推算、重复使用原数据的探索性回放、独立临床评价要分开记录。未确认送达的 8 例即使全部及时，也只有 58/100。'],
+ ['合并结果为什么不能代替现场确认？','A 院净增 15 例，B 院净增 0 例。即使把 B 院 8 例无回执都算及时，上限也只有 18/40 = 45%。这是缺失情形分析，不能改写主分析。','60% 是合并人群的模拟目标。A 院的 66.7% 只能提出独立确认的假设。B 院须另查 CR-04 的影响，不能把全部延迟归因于接口。']
  ],[
- [['On time at baseline','35 / 100'],['Waiting only for AST','15 episodes'],['Target by 07:00','60 / 100']],
- [['06:38 · ID corrected','I1 → I2'],['06:44 · Receiver confirmed','Report V2'],['06:46 · Late V1 receipt','Receiver reverted to V1']],
- [['On time at baseline','35 / 100'],['New workflow','50 / 100'],['Target','60 / 100']],
- [['Site A · 60 episodes','25 → 40 on time'],['Site B · 40 episodes','10 → 10 on time'],['Missing receipts at B','8 episodes']]
+ ['What can the projection support?','Even recovering all 15 episodes gives 35 + 15 = 50 confirmed successes. Counting all eight missing receipts as timely would only reach 58. Review potentially avoidable ID and review delays before assuming 60 is achievable.','Translate timely receipt into U-01. Specify the valid revision, intended recipient and timestamp.'],
+ ['What closes D-17?','Link ID, signed report, superseded revision and receipt by episode. Check the current version against the receiver snapshot. Device logs alone miss this failure.','Trace R-03 (acceptance requirement) to D-17 (deviation) and V-17 (replay on the specified B1.0 configuration).'],
+ ['Two totals of 50. Was speed the cause?','F-01 assumed speed alone recovered all 15 eligible episodes. E-01 replay yielded 30 + 20 = 50 with a net gain of 20 − 5 = 15. Without episode linkage, the original constraints for the 20 gains are unknown.','Distinguish a projection, exploratory replay and independent evaluation. Even assigning all eight missing receipts to timely delivery gives 58/100.'],
+ ['Why review each site separately?','A gained 15 on net. B gained zero. Even if all eight missing receipts at B were timely, B would reach only 18/40 = 45%. This sensitivity analysis leaves the primary counts intact.','The 60% target was pooled. The result of 66.7% at A warrants independent confirmation. Investigate CR-04 separately at B before attributing delays to the interface.']
  ])[i];
- const note=t([
- '两家医院共 100 个夜班事件。另有 28 例鉴定或审核延迟、14 例关键信息不全、8 例缺少回执。',
- '断网恢复后，仪器仍显示 V2，接收端却显示 V1。按原约定，迟到回执只能更新旧报告的送达记录。',
- '沿用立项时的 100 个事件做配对回放，20 例由未证实及时转为及时，5 例反向变化。V-17 仅复核了指定配置的版本行为。',
- '两院共用 B1.0。A 院接口已通过 V-17 回放，B 院新增的消息转换层尚未复核。两院均未完成现场放行评审。'
+ return `<aside class="va-note"><strong>${text[0]}</strong><p>${text[1]}</p><p>${text[2]}</p></aside>`;
+}
+function handoffExample(t,i){
+ const [title,rows]=t([
+ ['立项单 · U-01 临床需求',[
+ ['需求与用户','夜班检验人员需要在 07:00 交班前，把完整、已审核且当前有效的报告交给约定的临床接收方。'],
+ ['怎么计数','每个符合范围的患者事件计一次。以接收端确认时间为准。未签发、超时或无回执都保留在总数中，分别标注。'],
+ ['评审材料','临床负责人交付 F-01 延迟分布及时间戳定义。产品负责人记录 35/100 的基线、60/100 的模拟目标和只提速的假设。'],
+ ['交给设计团队','把报告有效性和送达确认分开写进设计输入。接口负责人确认回执能指向具体报告版本。']]],
+ ['需求追溯表 · U-01 到 V-17',[
+ ['U-01 用户需求','在交班前收到当前有效的完整报告。时效与报告版本正确性分别评估。'],
+ ['R-03 设计输入','同一事件已有审核通过的更正报告时，旧回执只能补记旧版本的送达状态。'],
+ ['D-17 偏差','B0.9 恢复连接后接收端回退至旧版。保存事件标识、报告版本、发送日志、接收端快照与回执时间。'],
+ ['V-17 验收记录','B1.0 在 A 院配置下回放四种消息情景。记录各自的预期状态、实测状态和关联证据。B 院新转换层须另行评估。']]],
+ ['证据对照表 · 每份材料能回答什么',[
+ ['设计验证','V-17 检查指定配置能否保持正确版本。验收依据为发送记录与接收端状态。'],
+ ['使用确认','代表性用户能否识别更正并找到当前报告？需记录关键任务、操作偏差及后果。现有回放没有观察用户行为。'],
+ ['临床性能','按菌药组合对照独立参比分类，说明缺失、错误方向及区间。仅有分类时无法计算 EA。'],
+ ['流程与临床结局','E-01 估算交班前送达率。若声称促进治疗调整或改善患者结局，需要分别定义终点、对照和随访，另行取证。']]],
+ ['变更单 · CR-04 站点接口',[
+ ['变更范围','B 院新增消息转换层。登记变更前后配置、适用站点、关联版本、变更负责人和生效日期。'],
+ ['影响分析','逐项核对报告标识、替代关系、回执指向和时间戳。区分信息丢失、接收延迟和报告回退。'],
+ ['复审材料','实施团队提供配置差异、双端日志及复核结果。质量负责人记录剩余风险、批准范围和回退责任。'],
+ ['关闭条件','核清受影响记录，确认更正可追溯、回执可关联且旧版不会重新生效。未解决时保持开放，现场放行单独审批。']]]
  ],[
- 'Across 100 night episodes at two sites, 28 had late ID or review, 14 lacked key information and eight lacked receipts.',
- 'After reconnection the instrument still displayed V2. A late receipt should only update the delivery history for V1.',
- 'Replaying the original 100 paired episodes showed 20 gains and five losses. V-17 checked version handling in one configuration.',
- 'Both sites use B1.0. V-17 covered the interface at A. The new message converter at B is unverified. Neither site has completed release review.'
+ ['Project brief · U-01 clinical need',[
+ ['Intended user','Night staff need a complete, reviewed and current report delivered to the intended clinical recipient before 07:00.'],
+ ['Counting rule','Count each eligible episode once by confirmed receipt time. Retain unreleased, late and unconfirmed episodes separately in the total.'],
+ ['Review inputs','The clinical lead supplies F-01 delays and timestamp definitions. Product records a 35/100 baseline, hypothetical 60/100 target and speed-only assumption.'],
+ ['Design handoff','Specify report currency and confirmed delivery independently. Check whether receipts identify a precise revision.']]],
+ ['Traceability · U-01 to V-17',[
+ ['U-01 User need','Receive a complete current report before handover. Assess timing separately from version integrity.'],
+ ['R-03 Design input','After a correction is authorized for an episode, a late receipt may update only the delivery status of its own revision.'],
+ ['D-17 Deviation','The receiver reverted after reconnection on B0.9. Retain event ID, revisions, send log, receiver snapshot and receipt times.'],
+ ['V-17 Verification','Replay four scenarios with B1.0 on the A configuration. Record expected and observed states with evidence. Assess the new converter at B separately.']]],
+ ['Evidence table · What each record supports',[
+ ['Verification','V-17 checks revision integrity on one configuration against send logs and receiver state.'],
+ ['User validation','Can intended users recognize a correction and find the current report? Document critical tasks, use errors and consequences. Replay provides no user observations.'],
+ ['Clinical performance','Compare each pair with independent reference categories and account for missing results, error direction and uncertainty. Categories alone cannot establish EA.'],
+ ['Workflow and outcomes','E-01 estimates timely receipt. Claims about therapy modification or outcomes require distinct endpoints, comparators and follow-up.']]],
+ ['Change record · CR-04 site interface',[
+ ['Scope','Site B adds a message converter. Record prior and new configurations, affected sites, versions, owner and effective date.'],
+ ['Impact','Check identifiers, supersession, receipt linkage and timestamps. Distinguish data loss, delay and reversion.'],
+ ['Review file','Implementation supplies configuration differences, logs from both ends and repeat checks. Quality documents residual risks, release scope and rollback ownership.'],
+ ['Closure','Account for affected records, trace corrections and receipts, and verify that superseded reports stay historical. Keep unresolved changes open. Site release requires separate approval.']]]
  ])[i];
- return `<dl class="cl-facts">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${note}</p>`;
+ return `<details class="rvw-method"><summary>${t('交付物示例','Example record')} · ${title}</summary><div><p>${t('快速药敏模拟项目','Simulated rapid AST project')}</p><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div></details>`;
+}
+function astCounts(v){
+ if(v.length!==9||v.some(x=>!Number.isSafeInteger(x)||x<0||x>999999))return null;
+ const [ss,si,sr,is,ii,ir,rs,ri,rr]=v,n=v.reduce((a,b)=>a+b,0);
+ return [[ss+ii+rr,n],[rs,rs+ri+rr],[sr,ss+si+sr],[si+is+ir+ri,n]].map(([m,d])=>rdRates([m,0,d-m,0])[0]);
+}
+function astSummary(t,v){
+ const rates=astCounts(v);
+ if(!rates)return `<p>${t('每格请填写 0 至 999999 的整数。空白不等于零。','Enter an integer from 0 to 999999 in each cell. A blank is not zero.')}</p>`;
+ const labels=t(['分类符合率','假敏感率','假耐药率','小错误率'],['Agreement','False susceptible','False resistant','Minor error']);
+ const bases=t(['全部配对','参比 R','参比 S','全部配对'],['All pairs','Reference R','Reference S','All pairs']);
+ const pct=x=>(100*x).toFixed(2)+'%';
+ return `<div class="va-rates">${rates.map(({m,n,p,lo,hi},i)=>`<div><strong>${['CA','VME','ME','mE'][i]}</strong><span>${labels[i]} · ${bases[i]}</span><b>${n?m+' / '+n+' = '+pct(p):t('分母为零，无法估计','No denominator')}</b><small>${n?'95% CI '+pct(lo)+' – '+pct(hi):'—'}</small></div>`).join('')}</div>`;
+}
+function astPreset(i){
+ return [[177,0,3,0,0,0,2,0,18],[167,3,2,1,5,2,2,1,17],[0,0,0,0,0,0,0,0,0]][i];
+}
+function astMatrix(t){
+ const cats=['S','I','R'],codes=['CA','mE','ME','mE','CA','mE','VME','mE','CA'];
+ const ref=t('参比','Reference'),dev=t('本品','Device'),v=astPreset(0);
+ return `<details class="profile-disclosure va-matrix"><summary><span>${t('分类误差计算器 · 试算 CA、VME、ME 和 mE','Classification calculator · CA, VME, ME and mE')}</span></summary>
+ <div data-va-calc>
+ <p>${t('行看参比，列看本品。每格填写该菌药组合的配对结果数。点选示例或直接修改数字。','Rows show reference results, columns show device results. Enter paired counts for one organism–drug combination or choose an example.')}</p>
+ <div class="va-presets">${t(['原案例 · S/R','另例 · S/I/R','全部归零'],['Original · S/R','Separate example · S/I/R','Reset to zero']).map((s,i)=>`<button type="button" data-va-preset="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div>
+ <table><caption>${t('分类交叉表 · 仅含可评价配对','Classification matrix · Evaluable pairs only')}</caption>
+ <thead><tr><th scope="col">${ref} ↓<br>${dev} →</th>${cats.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
+ <tbody>${cats.map((row,r)=>`<tr><th scope="row">${row}</th>${cats.map((col,c)=>{const k=r*3+c;return `<td data-va-code="${codes[k]}"><label><span>${codes[k]}</span><input aria-label="${ref} ${row}, ${dev} ${col}, ${codes[k]}" data-va-cell type="text" inputmode="numeric" value="${v[k]}" maxlength="6" autocomplete="off"></label></td>`}).join('')}</tr>`).join('')}</tbody></table>
+ <div data-va-result role="status" aria-live="polite" aria-atomic="true">${astSummary(t,v)}</div>
+ <p>${t('对角线均为分类一致。参比 R、本品 S 计为 VME，反向计为 ME。仅一方为 I 时计为 mE。四类的计数合计为全部配对数，各比率分母不同，不能直接相加。','Diagonal cells agree. Reference R with device S is a VME. The reverse is an ME. Exactly one I counts as mE. The counts add up to all pairs. The rates have different denominators.')}</p>
+ <p>${t('仅演示传统 S/I/R 三分类。I 是有效分类，不能填入无效、未报告或缺少参比的记录。其他判读体系或特殊类别需另定规则。区间为独立配对假设下的双侧 95% Wilson 区间，同一患者重复记录的相关性未校正。','For conventional S/I/R categories only. I is a valid category. Keep invalid, missing and unpaired results outside the matrix. Other systems or categories require separate rules. Two-sided 95% Wilson intervals assume independent pairs and do not adjust for repeats within patients.')}</p>
+ <p>${t('仅在本页试算，修改不会覆盖案例。分类数据不能反算 MIC 或 EA。','Edits stay on this page and leave the example intact. Categories cannot recover MIC or EA.')}</p>
+ <a href="https://www.fda.gov/files/Guidance-for-Industry-and-FDA--Class-II-Special-Controls-Guidance-Document--Antimicrobial-Susceptibility-Test-%28AST%29-Systems.pdf#page=25" target="_blank" rel="noopener noreferrer">FDA · AST Systems · Glossary ↗</a>
+ </div></details>`;
+}
+function updateAstMatrix(root,t,preset){
+ const inputs=[...root.querySelectorAll('[data-va-cell]')];
+ if(preset!=null)inputs.forEach((el,j)=>{el.value=astPreset(preset)[j]});
+ root.querySelectorAll('[data-va-preset]').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===preset)));
+ const counts=inputs.map(el=>/^[0-9]{1,6}$/.test(el.value)?Number(el.value):NaN);
+ root.querySelector('[data-va-result]').innerHTML=astSummary(t,counts);
+}
+function astBalance(t){
+ const lines=t([
+ ['应报告','220 项','同一组合，独立模拟队列。入组后保留所有记录。'],
+ ['首轮可报告','198 / 220 = 90.0%','22 项首轮无结果。保留首轮失败记录。'],
+ ['按预案复测后可报告','210 / 220 ≈ 95.5%','22 项中有 12 项补回结果，10 项仍无结果。'],
+ ['最终可配对','200 / 220 ≈ 90.9%','210 项中有 10 项缺有效参比。其余 200 项可用于最终配对分析。']
+ ],[
+ ['Expected','220','One pair in a separate simulated cohort. Retain all enrolled records.'],
+ ['First reportable','198 / 220 = 90.0%','Retain all 22 initial failures.'],
+ ['Reportable after planned repeats','210 / 220 ≈ 95.5%','12 of 22 failures recovered, leaving 10 unresolved.'],
+ ['Final evaluable pairs','200 / 220 ≈ 90.9%','10 of the 210 lack a valid comparator. The remaining 200 qualify for the final paired analysis.']
+ ]);
+ return `<details class="profile-disclosure va-balance"><summary><span>${t('分母核对 · 首轮失败、复测和缺失参比如何计数？','Accounting for initial failures, repeat results and missing comparators')}</span></summary>
+ <div><p>${t('独立教学示例。与上方分类算例没有样本对应关系。这里预先约定分别报告首轮表现和复测后的最终表现。','A separate exercise with no linkage to the classification example. First-pass and final performance are prespecified as distinct analyses.')}</p>
+ <dl class="va-account">${lines.map(([a,b,c])=>`<div><dt>${a}</dt><dd><strong>${b}</strong>${c}</dd></div>`).join('')}</dl>
+ <p>${t('核账式为 220 = 200 项可配对 + 10 项本品无结果 + 10 项本品有结果但缺有效参比。还不知道 200 项中有多少分类一致，因此不能计算 CA。也无法由汇总数推算首轮 CA。','Reconcile 220 as 200 paired, 10 without a device result and 10 with a device result but no valid comparator. Agreement counts are unknown, so neither final nor first-pass CA can be inferred.')}</p></div></details>`;
 }
 function reviewBox(t,esc,idx,table){
  const m=designReviews(t)[idx];
@@ -3101,6 +3282,7 @@ function reviewBox(t,esc,idx,table){
   <fieldset><legend>${esc(m.question)}</legend><div class="rvw-choices">${m.options.map((o,i)=>`<button type="button" aria-pressed="false" data-design-choice="${i}">${esc(o)}</button>`).join('')}</div></fieldset>
   <div class="rvw-response" role="status" aria-live="polite"></div>
   <details class="rvw-minutes"><summary>${t('查看评审纪要与后续责任','Review minutes and owners')}</summary>
+   ${reviewBridge(t,idx)}
    <dl>${[t('本轮决定','Decision'),t('责任与复审','Follow-up'),t('证据边界','Limits')].map((k,i)=>`<dt>${k}</dt><dd>${esc([m.decision,m.follow,m.note][i])}</dd>`).join('')}</dl>
   </details>
  </section>`;
@@ -3347,7 +3529,7 @@ function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,
  '问题|分析单位与依据|需要单列的失败',
  '分类是否一致|以可评价的配对菌药结果为单位，按适用的独立参比结果及同一判读依据对照。|分组合列出错误方向、分子、分母和区间。处理同一患者及同一菌株的相关性。',
  '系统能否给出结果|按范围内应报告的组合统计首轮可报告比例，另按患者统计关键结果齐全率。|整份无效、单项无结果、缺鉴定、重测救回和仍未解决分列。首轮失败保留。',
- '患者是否及时获益|按符合事先定义的患者事件计算窗口内收到关键审核报告的比例。治疗调整和患者结局另设终点。|缺回执、未审核和未及时报告不能从应评价事件中消失。缺失与明确超时分开呈现。'
+ '报告是否及时送达|按符合事先定义的患者事件计算窗口内收到关键审核报告的比例。治疗调整和患者结局另设终点。|缺回执、未审核和未及时报告不能从应评价事件中消失。缺失与明确超时分开呈现。'
  ]:[
  'Question|Unit and comparator|Account for',
  'Classification agreement|Evaluable paired results for each organism–drug combination, using the same applicable interpretation and independent reference.|Report error directions, counts and intervals. Account for correlated results.',
@@ -3365,8 +3547,19 @@ function astProject({t,esc,id,navBar,pageHead,rows,card,seeEval,lookup,timeline,
  more(t('公开证据 · ASTar 与 RAPIDS-GN','Published evidence · ASTar and RAPIDS-GN'),
  read(t('美国公开审评先例 · ASTar','US review precedent · ASTar'),t('K253573 的新增药物性能章节明确回顾，前次提交的部分声明未获支持。补充证据后，仍有组合需要限制报告或不列入适用范围。审评结论可以细到组合和报告限制。上方数字均为另设模拟案例。','K253573 revisits previously unsupported claims. Additional data still led to reporting restrictions or exclusions for certain combinations. The numerical example above is independent of that review.'))+
  `<div class="ra-refs">${ref(2)}${ref(4)}</div>`+
- read(t('更早出报告能支持哪种临床主张？','What does faster reporting establish?'),t('RAPIDS-GN 随机研究在抗菌药物管理团队参与下评价快速鉴定与表型药敏。首次调整任一抗菌药物的中位时间为快速组 8.6 小时、常规组 14.9 小时。研究未观察到两组患者结局差异。这项证据针对整套干预，不能单独归功于某台仪器。','In RAPIDS-GN, rapid ID and phenotypic AST with stewardship shortened median time to first antibiotic modification from 14.9 to 8.6 hours. Patient outcomes did not differ significantly. This is evidence about a combined intervention, not a device alone.'))+
- `<div class="ra-refs">${ref(3)}</div>`),
+ read(t('更早出报告能支持哪种临床主张？','What does faster reporting establish?'),t('RAPIDS-GN 随机研究比较两种流程，两组均有抗菌药物管理团队参与。主要终点为随机分组后 72 小时内首次调整抗菌药物的时间。纳入分析的 448 人中，首次调整任一抗菌药物的中位时间为快速组 8.6 小时、常规组 14.9 小时。研究未观察到两组患者结局差异。这项证据针对整套干预，不能单独归功于某台仪器。','RAPIDS-GN analyzed 448 participants. Both arms included stewardship. The primary endpoint was measured within 72 hours of randomization. Rapid ID and phenotypic AST shortened median time to first antibiotic modification from 14.9 to 8.6 hours. Patient outcomes did not differ significantly. This is evidence about a combined intervention, not a device alone.'))+
+ `<div class="ra-refs">${ref(3)}</div>`+
+ table(t('从报告送达到临床结局 · 不能跨级推断','From delivery to patient outcomes'),z?[
+ '问题|起点与终点|能支持的结论',
+ '是否及时送达|本例按夜班报阳事件入组，统计交班前有接收确认的完整审核报告。|E-01 是重复使用原事件的流程回放，仅用于估算送达比例。',
+ '治疗是否更早调整|RAPIDS-GN 从随机分组起算，考察 72 小时内首次抗菌药物调整。|两组中位数相差 6.3 小时，不能解释为每名患者都提前 6.3 小时。',
+ '患者结局是否改善|按研究预设的患者结局及随访期分析。|未观察到组间差异，不能由此证明两组等效。'
+ ]:[
+ 'Question|Endpoint|Inference',
+ 'Timely receipt|In this example, night alerts with a complete reviewed report acknowledged before handover.|E-01 reuses baseline episodes and estimates workflow performance only.',
+ 'Earlier treatment change|RAPIDS-GN measured first antibiotic modification within 72 hours of randomization.|The difference between group medians was 6.3 hours. Individual effects vary.',
+ 'Patient outcomes|Analyze prespecified outcomes over the study follow-up.|No difference was detected. Equivalence was not established.'
+ ])),
  ()=>more(t('上市准备与责任分工','Release readiness and owners'),
  read(t('从研发样机转到可交付系统','From prototype to deliverable system'),t('一台样机表现良好，仍需回答能否稳定生产、跨站点部署、支持异常处理和持续更新。生产、质量、服务与注册需要从设计阶段就参与，以下按放行决策整理。','Manufacturing, quality, service and regulatory teams participate from design onward. The following reviews cover production consistency, installation, incident handling and updates.'))+
  table(t('上市准备 · 每一项都要有负责人和证据','Launch readiness · Owners and evidence'),z?[
@@ -3468,7 +3661,7 @@ function designGuide(db){
  {url:url('topics'),label:tabs[1][1],children:list.map(x=>({url:url(x.id),label:x.title}))},
  {url:url('cases'),label:tabs[2][1],children:cases.map(x=>({url:url(x.id),label:spec(x.id).title,...(x.id==='rapid'?{children:flow.map(y=>({url:url(y.caseId),label:y.title}))}:{})}))}];
  const minutes=designReviews(t),practice=designPractice(t),answers=topicReview(t);
- const search=[...flow.map(x=>({...x,practice:practice[x.i],aliases:'研发流程 workflow '+x.a+' '+x.b})),...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
+ const search=[...flow.map(x=>({...x,practice:practice[x.i],aliases:'研发流程 workflow 交付物示例 '+['U-01 F-01','U-01 R-03 D-17 V-17','E-01 V-17','CR-04'][x.i]+' '+x.a+' '+x.b})),...list.map(x=>({...x,rationale:answers[x.id]})),...astCasePages(t).slice(1).map(([id,title,aliases],i)=>({id,title:ast+' · '+title,aliases:aliases+' '+['D-17 R-03','E-01 RAPIDS-GN V-17','CR-04 SITE-01'][i]+' '+minutes[i+1].tags,q:minutes[i+1].name,record:minutes[i+1]})),...cases.map(x=>({...x,...spec(x.id),aliases:x.title+' '+x.aliases})),{id:'brief',title:ast,aliases:'Rapid AST F-01 U-01 R-01 TAT '+minutes[0].tags,q:minutes[0].name,record:minutes[0]}];
  return {list,cases,spec,tabs,url,tree,search};
 }
 
@@ -3560,6 +3753,7 @@ return `<div class="rd pd ra wf-detail cl-phase"><a class="rd-back" href="#devel
     ${section(x.a,x.workA)}${section(x.b,x.workB)}
     <p class="rvw-last">${x.docs}</p></div></details>
    ${practicePanel(t,esc,x.i)}
+   ${handoffExample(t,x.i)}
    ${rows([bookRow(url(x.caseId),t('快速药敏 · 评审练习','Rapid AST · Review exercise'),esc(designReviews(t)[x.i].name)),...(x.i===2?[bookRow('#evaluation',t('性能评价','Performance evaluation'),t('按产品查看评价依据','Comparators by product'))]:[])])}
    <nav class="pd-next">${prev?stageLink(prev,'← '+prev.title):''}${next?stageLink(next,t('下一阶段','Next')+' · '+next.title+' →'):stageLink(flow[0],t('新需求回到立项','Reassess a new need')+' →')}</nav>
    <details class="profile-disclosure ra-extra"><summary><span>${t('本阶段参考专题','Related topics')}</span></summary>${relatedTopics(x.topics)}</details>
@@ -3718,7 +3912,7 @@ function makeFinder({all,byId,esc,hash,href,type,entryRow,sourceRow,referenceRow
         titles.get(item.id).push(item.title,item.aliases);
       }
     }
-    return [...designGuide(window.ATLAS).cases.map(x=>pack("evaluation",[x.title],x.aliases+" 性能评价 统计 evaluation performance",x.rows[3],()=>`<div class="panel"><div><h3><a href="#evaluation/${x.id}">${labels.evaluation} · ${esc(x.title)}</a></h3><span class="meta">${esc(x.rows[3])}</span></div></div>`)),...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...designGuide(window.ATLAS).search,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("报告审核与自测","Report review and quizzes")+'</span></div></div>')),...all.map(item=>{
+    return [...designGuide(window.ATLAS).cases.map(x=>pack("evaluation",[x.title],x.aliases+" 性能评价 统计 evaluation performance"+(x.id==="rapid"?" CA VME ME mE S/I/R 交叉表 假敏感 分母 首轮 复测 Wilson 计算器 matrix calculator":""),x.rows[3],()=>`<div class="panel"><div><h3><a href="#evaluation/${x.id}">${labels.evaluation} · ${esc(x.title)}</a></h3><span class="meta">${esc(x.rows[3])}</span></div></div>`)),...window.ATLAS.syndromes.map(x=>pack("clinical",[x.title],x.aliases+" 临床感染与诊断 Clinical syndromes",textFields(x),()=>'<div class="panel"><div><h3><a href="#clinical/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q)+'</span></div></div>')),...[...designGuide(window.ATLAS).search,{id:"agreement",title:t("符合率计算器","Agreement calculator"),aliases:"PPA NPA OPA Wilson 95% CI 置信区间"}].map(x=>pack("development",[x.title],x.aliases+" 产品开发 研发 IVD Product development",textFields(x),()=>'<div class="panel"><div><h3><a href="#development/'+x.id+'">'+esc(x.title)+'</a></h3><span class="meta">'+esc(x.q||"PPA · NPA · OPA")+'</span></div></div>')),...reviewTopics.map(x=>pack("review",[...x.title],x.id.replace(/-/g," "),textFields([x.rows,x.case,x.summary,x.answer,x.hint||[],x.sample||[]]),()=>'<div class="panel"><div><h3><a href="'+hash("review",x.id)+'">'+esc(x.title[zh?0:1])+'</a></h3><span class="meta">'+t("报告审核与自测","Report review and quizzes")+'</span></div></div>')),...all.map(item=>{
       const category=type(item)==="ast-method"?"method":type(item);
       return {...pack(category,[item.title,atlasByLanguage.zh.localizedNames[item.id],...(titles.get(item.id)??[])],item.aliases,textFields(item),()=>entryRow(item)),url:href(item)};
     }),...Object.entries(window.ATLAS.sources).map(([id,item])=>pack("source",[item.title],item.org,textFields(item),()=>sourceRow(id)))];
@@ -4111,6 +4305,11 @@ function clinicalPaths({pathways,byId,href,esc,pageHead,detailLayout,chipLinks,r
 function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n}){
  const db=window.ATLAS,cn=db===atlasByLanguage.zh,t=(a,b)=>cn?a:b;
  const guideData=designGuide(db),dev=guideData.cases,topics=db.syndromes;
+ listen(main,'input',e=>{if(e.target.matches?.('[data-va-cell]'))updateAstMatrix(e.target.closest('[data-va-calc]'),t)});
+ listen(main,'click',e=>{
+  const b=e.target.closest?.('[data-va-preset]');
+  if(b?.dataset?.vaPreset!=null)updateAstMatrix(b.closest('[data-va-calc]'),t,Number(b.dataset.vaPreset));
+ });
  const rows=[
   ['care',t('临床与病原体','Clinical context'),[
    ['clinical','pathways',t('按感染部位和临床问题查阅 12 个专题','12 topics by syndrome and site')],
@@ -4230,7 +4429,7 @@ function knowledgeMap({esc,byId,main,listen,sidebar,pageHead,navigationNames:n})
  }
  const evaluationLabels={
  automated:t('版本追溯与传输一致性','Revision history and transmission integrity'),
- bsi:t('阳性瓶、患者与报告时效','Bottle, patient and reporting time'),uti:t('菌尿与症状性感染','Bacteriuria and symptomatic infection'),air:t('靶标检出与肺炎判断','Target detection and pneumonia'),gi:t('单一检出与共同检出','Single and multiple findings'),mdro:t('基因检出与筛查声明','Gene detection and screening claims'),fungal:t('标志物与疾病判定','Markers and clinical disease'),rapid:t('分类一致性与错误方向','Categorical agreement and error direction'),panel:t('逐靶标符合率与分母','Agreement and denominators by target'),id:t('鉴定准确性与分辨率','Identification accuracy and resolution'),serology:t('单项反应与组合判读','Single results and combined interpretation')};
+ bsi:t('阳性瓶、患者与报告时效','Bottle, patient and reporting time'),uti:t('菌尿与症状性感染','Bacteriuria and symptomatic infection'),air:t('靶标检出与肺炎判断','Target detection and pneumonia'),gi:t('单一检出与共同检出','Single and multiple findings'),mdro:t('基因检出与筛查声明','Gene detection and screening claims'),fungal:t('标志物与疾病判定','Markers and clinical disease'),rapid:t('分类误差计算器 · 分母与时效','Classification calculator, denominators and timing'),panel:t('逐靶标符合率与分母','Agreement and denominators by target'),id:t('鉴定准确性与分辨率','Identification accuracy and resolution'),serology:t('单项反应与组合判读','Single results and combined interpretation')};
  function assessment(id){
   const x=dev.find(y=>y.id===id);
   if(!x)return pageHead(n.evaluation,t('从产品要回答的问题出发，核对评价对象、统计口径和结果解释。','Check the claim, unit of analysis and interpretation for each product.'),`<a class="button" href="#development/agreement">${n['development/agreement']}</a>`)+
@@ -4271,7 +4470,7 @@ const units={
    air:t('标本中的各个靶标与患者的肺炎诊断','Individual respiratory targets and patient-level pneumonia diagnosis'),
    gi:t('每个靶标和每份标本的检出组合','Individual targets and combinations per specimen'),
    mdro:t('覆盖的耐药基因与目标人群的携带状态','Covered resistance genes and carriage in the intended population'),
-   rapid:t('按菌种与药物组合评分类，按患者事件评时效','Classification by organism–drug pair and timing by patient episode'),
+   rapid:t('按菌种与药物组合评价分类一致性，按患者事件评价报告时效','Classification by organism–drug pair and timing by patient episode'),
    automated:t('报告版本与各次传输记录','Report revisions and individual transmissions'),
    panel:t('每个靶标、每份标本和整份报告','Individual targets, specimens and complete reports'),
    fungal:t('标志物结果和独立判定的病例','Marker results and independently adjudicated cases'),
@@ -4286,9 +4485,10 @@ const units={
      <div><p>${t('同一菌药组合共 200 项，仅有 S 和 R 两类。参比 R 中有 2 项报成 S，参比 S 中有 3 项报成 R。','One pair, 200 comparisons and only S and R. Two reference R results were reported S and three reference S results were reported R.')}</p>
      <dl class="cl-criteria">${[[t('分类符合率','Agreement'),'CA',t('全部可评价结果','All evaluable results'),'195 / 200 = 97.5%'],[t('假敏感','False susceptible'),'VME',t('参比耐药','Reference R'),'2 / 20 = 10.0%'],[t('假耐药','False resistant'),'ME',t('参比敏感','Reference S'),'3 / 180 ≈ 1.67%']].map(([k,code,d,v])=>`<div><dt>${code} · ${k}</dt><dd>${d}　<strong>${v}</strong></dd></div>`).join('')}</dl>
      <p>${t('若用全部 200 项作分母，2 项假敏感只占 1%。评估漏报耐药的风险，要看参比耐药的 20 项。','The two false susceptible results represent 1% of all comparisons. The relevant denominator for VME is the 20 reference-resistant results.')}</p></div></details>`:''}
+     ${id==='rapid'?astMatrix(t)+astBalance(t):''}
      <details class="profile-disclosure"><summary><span>${esc(x.challenge)}</span></summary><p>${esc(x.answer)}</p></details>
      <h2>${t('对照查阅','Related reading')}</h2><div class="catalog-list">
-      ${id==='rapid'?bookRow('#development/evidence',t('模拟性能评审','Worked review'),t('CA 为 97.5% 时，为何仍需复核？','Why review a CA of 97.5%?')):''}
+      ${id==='rapid'?bookRow('#development/evidence',t('模拟性能评审','Worked review'),t('配对回放、分类算例与公开临床证据','Paired replay, classification example and clinical evidence')):''}
       ${bookRow('#development/'+id,n.development,esc(guideData.spec(id).title))}${bookRow('#review/'+rev.id,n.review,esc(rev.title[cn?0:1]))}
       ${['panel','mdro','serology','gi','air'].includes(id)?bookRow('#development/agreement',n['development/agreement'],'PPA · NPA · OPA · 95% CI'):''}
      </div>
